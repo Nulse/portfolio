@@ -4,30 +4,32 @@ type ProjectProps = {
   title: string;
   meta: string;
   children: ReactNode;
-  headingLevel?: "h3" | "h4";
+  placeholder?: string;
+  size?: "main" | "short";
 };
 
-// One project inside a step: main project (h3) or short card (h4).
+// Main project (h3, with a visual) or short card (h4, text only).
 export function Project({
   title,
   meta,
   children,
-  headingLevel = "h3",
+  placeholder,
+  size = "main",
 }: ProjectProps) {
-  const Heading = headingLevel;
-  const isMain = headingLevel === "h3";
+  const Heading = size === "main" ? "h3" : "h4";
 
   return (
-    <article className={isMain ? "space-y-3" : "space-y-2 border-t pt-4"}>
-      <header>
-        <Heading
-          className={isMain ? "text-2xl font-semibold" : "font-semibold"}
-        >
-          {title}
-        </Heading>
-        <p className="text-sm opacity-70">{meta}</p>
+    <article className={`project project--${size} reveal`}>
+      <header className="project-header">
+        <Heading className="project-title">{title}</Heading>
+        <p className="label project-meta">{meta}</p>
       </header>
-      {children}
+      {placeholder && (
+        <div className="project-visual" role="img" aria-label={placeholder}>
+          <span className="label">{placeholder}</span>
+        </div>
+      )}
+      <div className="project-text">{children}</div>
     </article>
   );
 }
@@ -36,8 +38,8 @@ type NoteProps = { label: string; children: ReactNode };
 
 export function Note({ label, children }: NoteProps) {
   return (
-    <p className="text-sm">
-      <span className="font-medium">{label}</span> {children}
+    <p className="note">
+      <span className="label">{label}</span> {children}
     </p>
   );
 }

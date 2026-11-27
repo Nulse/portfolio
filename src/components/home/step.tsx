@@ -1,20 +1,22 @@
 import type { ReactNode } from "react";
 
 type StepProps = {
-  index: number;
+  id: string;
   label: string;
   children: ReactNode;
 };
 
-export function Step({ index, label, children }: StepProps) {
-  const headingId = `step-${index}`;
+// A step of the work. The label is plain text, not a numbered card:
+// the projects carry the step.
+export function Step({ id, label, children }: StepProps) {
+  const headingId = `step-${id}`;
 
   return (
-    <section aria-labelledby={headingId} className="space-y-6">
-      <h2 id={headingId} className="text-sm uppercase tracking-wide">
-        <span className="tabular-nums">0{index}</span> {label}
+    <section aria-labelledby={headingId} className="step">
+      <h2 id={headingId} className="step-label">
+        {label}
       </h2>
-      {children}
+      <div className="step-body">{children}</div>
     </section>
   );
 }

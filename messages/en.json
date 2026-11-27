@@ -9,7 +9,8 @@
       "role": "Senior Front-End Developer / Design Engineer",
       "tagline": "I get to know a line of work from the inside, then turn it into an interface that I design and build, now with AI agents.",
       "location": "Geneva and Annecy",
-      "portraitAlt": "Portrait of Aurélien Ravier"
+      "portraitAlt": "Portrait of Aurélien Ravier",
+      "nameLines": ["Aurélien", "Ravier"]
     },
     "links": {
       "linkedin": "LinkedIn",
@@ -72,7 +73,8 @@
         "credit": "Clint Agency for the art direction.",
         "linkLabel": "Read the accessibility statement (in French)"
       },
-      "caseStudyLabel": "Read the case study"
+      "caseStudyLabel": "Read the case study",
+      "placeholder": "Screenshot to come"
     },
     "ludotheque": {
       "title": "The whole path, on one project",
@@ -135,6 +137,7 @@
       "title": "Contact",
       "body": "Does your team need someone between design and code? Twenty minutes is enough to see whether my profile fits.",
       "email": "contact@aurelienravier.com"
-    }
+    },
+    "skipLink": "Skip to content"
   }
 }
