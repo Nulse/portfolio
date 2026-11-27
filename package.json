@@ -11,18 +11,19 @@
   },
   "dependencies": {
     "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next-intl": "4.16.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.2",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@biomejs/biome": "2.6.9",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tailwindcss": "4.3.5",
+    "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@11.10.0"
 }
