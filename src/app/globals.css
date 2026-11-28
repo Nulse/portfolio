@@ -1,113 +1,164 @@
 @import "tailwindcss";
 
 /*
- * Exploration stage: three visual directions share one markup.
- * html[data-variant] picks the direction, html[data-motif] the generative
- * line motif. Once a direction is chosen, its tokens become the defaults and
- * the other blocks go.
+ * Exploration stage: one markup, several independent axes, each set on
+ * <html> by the development panel:
+ *   data-type      title family
+ *   data-hero      opening composition
+ *   data-palette   colours (three tones per palette for the section fades)
+ *   data-photo     colour or duotone portrait
+ *   data-sections  how the four steps are presented
+ * Once the choices are made, the chosen values become the defaults and the
+ * other blocks go.
  */
 
-/* ---------- Tokens: direction A, Papier (default) ---------- */
+/* ---------- Shared tokens ---------- */
 :root {
-  --bg: oklch(94.5% 0.012 85);
-  --bg-alt: oklch(91.5% 0.016 85);
-  --ink: oklch(22% 0.012 75);
-  --muted: oklch(45% 0.014 75);
-  --accent: oklch(47% 0.19 266);
-  --rule: oklch(22% 0.012 75 / 0.18);
-  --lines: oklch(22% 0.012 75 / 0.42);
-
-  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
   --font-text: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-label: var(--font-plex-mono), ui-monospace, monospace;
+  --font-label: var(--font-plex-condensed), system-ui, sans-serif;
 
-  --display-weight: 400;
-  --display-tracking: -0.02em;
-  --display-case: none;
-  --name-size: clamp(4.5rem, 12vw, 11rem);
+  --label-size: 0.78rem;
+  --label-tracking: 0.12em;
+
+  --name-size: clamp(5rem, 13.5vw, 13rem);
   --name-indent: 0;
   --tagline-size: clamp(1.5rem, 2.6vw, 2.4rem);
-  --section-title-size: clamp(2.5rem, 6vw, 5.5rem);
-  --project-title-size: clamp(2rem, 4vw, 3.5rem);
-  --step-label-size: 0.75rem;
-  --step-label-font: var(--font-label);
-  --step-label-color: var(--muted);
-  --step-label-stroke: 0;
-
-  --label-size: 0.75rem;
-  --label-tracking: 0.08em;
-  --label-case: uppercase;
+  --section-title-size: clamp(3rem, 8vw, 7.5rem);
+  --step-label-size: clamp(3rem, 8vw, 7.5rem);
+  --project-title-size: clamp(2.25rem, 4.5vw, 4.25rem);
 
   --grain-opacity: 0.55;
   --grain-blend: overlay;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
   --space-section: clamp(5rem, 12vw, 11rem);
+  --gutter: clamp(1rem, 2vw, 2rem);
 
   color-scheme: light;
 }
 
-/* ---------- Direction B, Nuit ---------- */
-html[data-variant="b"] {
-  --bg: oklch(20.5% 0.006 20);
-  --bg-alt: oklch(24.5% 0.008 30);
-  --ink: oklch(90% 0.022 80);
-  --muted: oklch(72% 0.018 80);
-  --accent: oklch(72% 0.11 45);
-  --rule: oklch(90% 0.022 80 / 0.16);
-  --lines: oklch(90% 0.022 80 / 0.3);
-
+/* ---------- Title families ---------- */
+:root,
+html[data-type="newsreader"] {
   --font-display: var(--font-newsreader), Georgia, serif;
-  --font-text: var(--font-newsreader), Georgia, serif;
-  --font-label: var(--font-plex-condensed), system-ui, sans-serif;
-
   --display-weight: 300;
   --display-tracking: -0.025em;
-  --name-size: clamp(4.5rem, 12vw, 11.5rem);
-  --step-label-size: clamp(2.75rem, 7vw, 6.5rem);
-  --step-label-font: var(--font-display);
-  --step-label-color: transparent;
-  --step-label-stroke: 1px;
-  --label-tracking: 0.12em;
-
-  --grain-opacity: 0.16;
-  --grain-blend: screen;
-
-  color-scheme: dark;
+  --display-settings: normal;
 }
 
-/* ---------- Direction C, Échelle ---------- */
-html[data-variant="c"] {
-  --bg: oklch(92% 0.008 90);
-  --bg-alt: oklch(88.5% 0.012 90);
-  --ink: oklch(37% 0.19 266);
-  --muted: oklch(37% 0.19 266 / 0.78);
-  --accent: oklch(37% 0.19 266);
-  --rule: oklch(37% 0.19 266 / 0.35);
-  --lines: oklch(37% 0.19 266 / 0.42);
+html[data-type="fraunces"] {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --display-weight: 300;
+  --display-tracking: -0.02em;
+  --display-settings: "SOFT" 0, "WONK" 1;
+}
 
-  --font-display: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-text: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-label: var(--font-plex-mono), ui-monospace, monospace;
+html[data-type="bricolage"] {
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --display-weight: 450;
+  --display-tracking: -0.045em;
+  --display-settings: normal;
+}
 
+html[data-type="funnel"] {
+  --font-display: var(--font-funnel), system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-settings: normal;
+}
+
+html[data-type="familjen"] {
+  --font-display: var(--font-familjen), system-ui, sans-serif;
   --display-weight: 500;
   --display-tracking: -0.045em;
-  --name-size: clamp(5rem, 17vw, 17rem);
-  --name-indent: 18vw;
-  --section-title-size: clamp(3rem, 9vw, 8.5rem);
-  --step-label-size: clamp(3rem, 10vw, 9.5rem);
-  --step-label-font: var(--font-display);
-  --step-label-color: var(--ink);
-  --label-size: 0.75rem;
+  --display-settings: normal;
+}
 
-  --grain-opacity: 0.5;
-  --grain-blend: overlay;
+/* ---------- Palettes ---------- */
+/* Papier cobalt: warm paper, near-black ink, one cobalt accent. */
+:root,
+html[data-palette="papier"] {
+  --tone-1: oklch(94.5% 0.012 85);
+  --tone-2: oklch(91.5% 0.02 80);
+  --tone-3: oklch(93.5% 0.012 250);
+  --ink: oklch(22% 0.012 75);
+  --muted: oklch(45% 0.014 75);
+  --accent: oklch(47% 0.19 266);
+  --accent-text: oklch(47% 0.19 266);
+  --duo: oklch(47% 0.19 266);
+  --lines: oklch(22% 0.012 75 / 0.42);
+}
+
+/* mymind "Wes Sanderson": cream and a Swiss red. */
+html[data-palette="wes"] {
+  --tone-1: #efe8d8;
+  --tone-2: #f6f1e6;
+  --tone-3: #f4e0d8;
+  --ink: #2b2420;
+  --muted: #6b5f57;
+  --accent: #ff4552;
+  --accent-text: #c8212f;
+  --duo: #c8212f;
+  --lines: rgb(255 69 82 / 0.5);
+}
+
+/* mymind "Cozy Sweater": cream with navy as the only ink. */
+html[data-palette="cozy"] {
+  --tone-1: #fbeccf;
+  --tone-2: #f4e2bf;
+  --tone-3: #efe8da;
+  --ink: #112378;
+  --muted: rgb(17 35 120 / 0.74);
+  --accent: #112378;
+  --accent-text: #112378;
+  --duo: #112378;
+  --lines: rgb(17 35 120 / 0.38);
+}
+
+/* mymind "Swan Dive": ivory and a soft teal. */
+html[data-palette="swan"] {
+  --tone-1: #f9f7e8;
+  --tone-2: #eef2e4;
+  --tone-3: #e0efe9;
+  --ink: #1d2b29;
+  --muted: #55625f;
+  --accent: #62bfad;
+  --accent-text: #23806f;
+  --duo: #23806f;
+  --lines: rgb(98 191 173 / 0.85);
+}
+
+/* mymind "Old Diary": lavender grey, navy ink, a coral accent. */
+html[data-palette="diary"] {
+  --tone-1: #e6e7ed;
+  --tone-2: #dcdee6;
+  --tone-3: #f3e2e4;
+  --ink: #012f63;
+  --muted: rgb(1 47 99 / 0.74);
+  --accent: #fe667b;
+  --accent-text: #c93a52;
+  --duo: #012f63;
+  --lines: rgb(254 102 123 / 0.6);
+}
+
+:root {
+  --rule: color-mix(in oklch, var(--ink) 18%, transparent);
+  --placeholder: color-mix(in oklch, var(--ink) 6%, transparent);
+  --page-bg: var(--tone-1);
+}
+
+html[data-tone="2"] {
+  --page-bg: var(--tone-2);
+}
+
+html[data-tone="3"] {
+  --page-bg: var(--tone-3);
 }
 
 /* ---------- Base ---------- */
 @layer base {
   html {
-    background: var(--bg);
+    background: var(--tone-1);
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
   }
@@ -117,15 +168,16 @@ html[data-variant="c"] {
     font-family: var(--font-text);
     font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
     line-height: 1.6;
-    background: var(--bg);
+    background-color: var(--page-bg);
     color: var(--ink);
+    transition: background-color 1.4s var(--ease-out);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Paper or film grain, drawn by an SVG turbulence filter: no bitmap.
-     Grayscale noise at full contrast, blended over the page and jittered a
-     few times per second. */
+  /* Paper grain, drawn by an SVG turbulence filter: no bitmap. Grayscale
+     noise at full contrast, blended over the page and jittered a few times
+     per second. */
   body::after {
     content: "";
     position: fixed;
@@ -151,11 +203,11 @@ html[data-variant="c"] {
 
   a:hover {
     text-underline-offset: 0.36em;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--accent-text);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-text);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -165,13 +217,16 @@ html[data-variant="c"] {
   h3,
   h4,
   p,
+  ol,
   ul,
   dl,
   dd,
-  figure {
+  figure,
+  blockquote {
     margin: 0;
   }
 
+  ol,
   ul {
     padding: 0;
     list-style: none;
@@ -207,8 +262,9 @@ html[data-variant="c"] {
 .label {
   font-family: var(--font-label);
   font-size: var(--label-size);
+  font-weight: 500;
   letter-spacing: var(--label-tracking);
-  text-transform: var(--label-case);
+  text-transform: uppercase;
   line-height: 1.5;
 }
 
@@ -228,7 +284,7 @@ html[data-variant="c"] {
   z-index: 60;
   padding: 0.5rem 0.75rem;
   background: var(--ink);
-  color: var(--bg);
+  color: var(--tone-1);
   transform: translateY(-200%);
 }
 
@@ -236,21 +292,39 @@ html[data-variant="c"] {
   transform: none;
 }
 
-.section-title {
+.section-title,
+.hero-name,
+.step-label,
+.project-title,
+.index-project,
+.steps-rail a {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
-  font-size: var(--section-title-size);
+  font-variation-settings: var(--display-settings);
   letter-spacing: var(--display-tracking);
+}
+
+.section-title {
+  font-size: var(--section-title-size);
   line-height: 0.95;
   text-wrap: balance;
 }
 
-.lede {
+/* Large paragraphs take the title family; small text stays sans serif. */
+.lede,
+.hero-tagline,
+.result,
+.quote {
   font-family: var(--font-display);
-  font-size: var(--tagline-size);
-  line-height: 1.2;
-  max-width: 34ch;
+  font-variation-settings: var(--display-settings);
+  font-weight: 400;
+  line-height: 1.22;
   text-wrap: pretty;
+}
+
+.lede {
+  font-size: var(--tagline-size);
+  max-width: 34ch;
 }
 
 /* ---------- Hero ---------- */
@@ -259,7 +333,7 @@ html[data-variant="c"] {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto 1fr auto;
-  column-gap: clamp(1rem, 2vw, 2rem);
+  column-gap: var(--gutter);
   min-height: 100svh;
   padding-block: 1.5rem clamp(2rem, 5vw, 4rem);
 }
@@ -287,10 +361,7 @@ html[data-variant="c"] {
   grid-column: 1 / span 8;
   grid-row: 2;
   align-self: end;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
   font-size: var(--name-size);
-  letter-spacing: var(--display-tracking);
   line-height: 0.88;
   padding-block: 0.1em 0.05em;
 }
@@ -324,14 +395,11 @@ html[data-variant="c"] {
 .hero-tagline {
   position: relative;
   z-index: 2;
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 6;
   grid-row: 3;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   max-width: 30ch;
-  font-family: var(--font-display);
   font-size: var(--tagline-size);
-  line-height: 1.2;
-  text-wrap: pretty;
   animation: fade 1.2s var(--ease-out) 0.5s both;
 }
 
@@ -346,10 +414,10 @@ html[data-variant="c"] {
   }
 }
 
-/* Portrait: full photo, the motif behind it bleeding out of the frame */
+/* Portrait: full photo, the topography behind it bleeding out of the frame */
 .portrait {
   position: relative;
-  grid-column: 7 / -1;
+  grid-column: 8 / -1;
   grid-row: 2 / span 2;
   align-self: end;
 }
@@ -365,15 +433,56 @@ html[data-variant="c"] {
 }
 
 .portrait-motif {
+  --motif-x: 0.24;
+  --motif-y: 0.42;
   position: absolute;
   inset: -18% -12% -6% -38%;
   width: 150%;
   height: 124%;
   color: var(--lines);
-  --motif-x: 0.24;
-  --motif-y: 0.42;
   -webkit-mask-image: radial-gradient(closest-side, black 68%, transparent);
   mask-image: radial-gradient(closest-side, black 68%, transparent);
+}
+
+html[data-photo="duo"] .portrait-photo {
+  filter: grayscale(1) contrast(1.15);
+}
+
+html[data-photo="duo"] .portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--duo);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Échelle: the name runs across the photo */
+html[data-hero="echelle"] {
+  --name-size: clamp(5rem, 17vw, 17rem);
+  --name-indent: 18vw;
+}
+
+html[data-hero="echelle"] .hero-name {
+  grid-column: 1 / -1;
+  text-transform: uppercase;
+  line-height: 0.82;
+}
+
+html[data-hero="echelle"] .portrait {
+  grid-column: 1 / span 5;
+  align-self: center;
+  z-index: 1;
+}
+
+html[data-hero="echelle"] .portrait-motif {
+  --motif-x: 0.72;
+  inset: -18% -60% -6% -12%;
+  width: 172%;
+}
+
+html[data-hero="echelle"] .hero-tagline {
+  grid-column: 7 / -1;
 }
 
 /* ---------- Steps ---------- */
@@ -387,24 +496,26 @@ html[data-variant="c"] {
   margin-bottom: clamp(3rem, 8vw, 6rem);
 }
 
+.steps-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.steps-list {
+  grid-column: 1 / -1;
+}
+
 .step {
+  position: relative;
   display: grid;
   gap: clamp(2rem, 4vw, 3.5rem);
   padding-block: clamp(3rem, 8vw, 7rem);
 }
 
-.step + .step {
-  border-top: 1px solid var(--rule);
-}
-
 .step-label {
-  font-family: var(--step-label-font);
   font-size: var(--step-label-size);
-  font-weight: 400;
-  letter-spacing: var(--label-tracking);
-  text-transform: var(--label-case);
-  color: var(--step-label-color);
-  -webkit-text-stroke: var(--step-label-stroke) var(--ink);
+  line-height: 0.95;
 }
 
 .step-body {
@@ -412,11 +523,185 @@ html[data-variant="c"] {
   gap: clamp(3.5rem, 7vw, 6rem);
 }
 
+/* Index: an opening table of the four steps, preview on hover */
+.steps-index,
+.steps-rail {
+  display: none;
+}
+
+html[data-sections="index"] .steps-index {
+  display: block;
+  margin-bottom: clamp(3rem, 8vw, 7rem);
+}
+
+.steps-index li {
+  border-top: 1px solid var(--rule);
+}
+
+.steps-index li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.steps-index a {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: baseline;
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+  text-decoration: none;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.index-step {
+  grid-column: 1 / span 3;
+  color: var(--muted);
+}
+
+.index-project {
+  grid-column: 4 / span 6;
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  transition: translate 0.7s var(--ease-out);
+}
+
+.index-meta {
+  grid-column: 10 / -1;
+  justify-self: end;
+  text-align: end;
+  color: var(--muted);
+}
+
+.steps-index ol:hover a:not(:hover) {
+  opacity: 0.35;
+}
+
+.steps-index a:hover .index-project,
+.steps-index a:focus-visible .index-project {
+  translate: 0.75rem 0;
+}
+
+.index-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: grid;
+  align-content: space-between;
+  width: min(24rem, 30vw);
+  aspect-ratio: 16 / 10;
+  margin: -6rem 0 0 2rem;
+  padding: 1rem;
+  background: var(--page-bg);
+  background-image: linear-gradient(var(--placeholder), var(--placeholder));
+  color: var(--muted);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.92;
+  transition:
+    opacity 0.35s var(--ease-out),
+    scale 0.5s var(--ease-out);
+}
+
+.index-preview[data-visible="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Rail: the steps listed beside the content, the current one marked */
+html[data-sections="rail"] .steps-rail {
+  display: block;
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: 35vh;
+  align-self: start;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+html[data-sections="rail"] .steps-list {
+  grid-column: 4 / -1;
+}
+
+html[data-sections="rail"] .step-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.steps-rail ol {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.25rem;
+}
+
+.steps-rail ol::before,
+.steps-rail ol::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.steps-rail ol::after {
+  background: var(--accent);
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+
+.steps-rail a {
+  display: block;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  line-height: 1.3;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 0.5s var(--ease-out),
+    translate 0.6s var(--ease-out);
+}
+
+.steps-rail a[aria-current="step"] {
+  color: var(--ink);
+  translate: 0.5rem 0;
+}
+
+/* Chapters: each step opens on its name alone, the project then slides
+   over it */
+html[data-sections="chapters"] {
+  --step-label-size: clamp(4rem, 13vw, 13rem);
+}
+
+html[data-sections="chapters"] .step {
+  gap: 0;
+  padding-block: 0;
+}
+
+html[data-sections="chapters"] .step-label {
+  position: sticky;
+  top: 12vh;
+  z-index: 0;
+  padding-bottom: 38vh;
+  line-height: 0.9;
+}
+
+html[data-sections="chapters"] .step-body {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(5rem, 10vw, 9rem);
+  background-color: var(--page-bg);
+  transition: background-color 1.4s var(--ease-out);
+}
+
 /* ---------- Projects ---------- */
 .project {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
+  column-gap: var(--gutter);
   row-gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
@@ -429,10 +714,7 @@ html[data-variant="c"] {
 }
 
 .project-title {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
   font-size: var(--project-title-size);
-  letter-spacing: var(--display-tracking);
   line-height: 0.95;
   text-wrap: balance;
 }
@@ -463,7 +745,7 @@ html[data-variant="c"] {
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
-  background: var(--bg-alt);
+  background: var(--placeholder);
   color: var(--muted);
 }
 
@@ -479,7 +761,7 @@ html[data-variant="c"] {
 }
 
 .project--short .project-title {
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
 }
 
 .shorts {
@@ -505,32 +787,48 @@ html[data-variant="c"] {
   font-weight: 500;
 }
 
+.quote {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--accent);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+}
+
+.quote p::before {
+  content: open-quote;
+}
+
+.quote p::after {
+  content: close-quote;
+}
+
+:lang(fr) .quote {
+  quotes: "«\00a0" "\00a0»";
+}
+
+.quote figcaption {
+  color: var(--muted);
+}
+
 .result {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  line-height: 1.25;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
 }
 
-/* ---------- Ludothèque band, how this site was made ---------- */
-.band {
-  margin-top: var(--space-section);
+/* ---------- Ludothèque, how this site was made ---------- */
+.ludotheque {
   padding-block: var(--space-section);
-  background: var(--bg-alt);
 }
 
-.band-inner {
+.ludotheque-inner {
   display: grid;
   gap: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.band .project-visual {
-  background: var(--bg);
 }
 
 .how-made {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
+  column-gap: var(--gutter);
   row-gap: 2rem;
   padding-block: var(--space-section);
 }
@@ -603,14 +901,14 @@ html[data-variant="c"] {
 }
 
 .contact .contact-motif {
+  --motif-x: 0.6;
+  --motif-y: 0.55;
   position: absolute;
   top: 0;
   right: -10%;
   width: min(62rem, 80vw);
   height: 100%;
   color: var(--lines);
-  --motif-x: 0.6;
-  --motif-y: 0.55;
   -webkit-mask-image: radial-gradient(closest-side, black 50%, transparent);
   mask-image: radial-gradient(closest-side, black 50%, transparent);
 }
@@ -624,81 +922,10 @@ html[data-variant="c"] {
 
 .contact-email {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-settings);
   font-size: clamp(1.75rem, 4.5vw, 4rem);
   letter-spacing: var(--display-tracking);
-}
-
-/* ---------- Direction B specifics ---------- */
-html[data-variant="b"] .hero-name-line:nth-child(3) {
-  font-style: italic;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
-}
-
-html[data-variant="b"] .step-label {
-  font-style: italic;
-  letter-spacing: var(--display-tracking);
-  text-transform: none;
-  line-height: 1;
-}
-
-html[data-variant="b"] .portrait-photo {
-  filter: grayscale(0.55) contrast(1.05) brightness(0.92);
-}
-
-/* ---------- Direction C specifics ---------- */
-html[data-variant="c"] .hero-name {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  text-transform: uppercase;
-  line-height: 0.82;
-}
-
-html[data-variant="c"] .portrait {
-  grid-column: 1 / span 5;
-  grid-row: 2 / span 2;
-  align-self: center;
-  z-index: 1;
-}
-
-html[data-variant="c"] .portrait-motif {
-  inset: -18% -60% -6% -12%;
-  width: 172%;
-  --motif-x: 0.72;
-}
-
-html[data-variant="c"] .portrait-photo {
-  filter: grayscale(1) contrast(1.15);
-}
-
-html[data-variant="c"] .portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-html[data-variant="c"] .hero-tagline {
-  grid-column: 7 / -1;
-}
-
-html[data-variant="c"] .step-label {
-  text-transform: none;
-  letter-spacing: var(--display-tracking);
-  font-weight: var(--display-weight);
-  line-height: 0.9;
-}
-
-html[data-variant="c"] .project-visual {
-  background-color: var(--bg-alt);
-  background-image: radial-gradient(
-    circle at center,
-    var(--rule) 0.9px,
-    transparent 1.1px
-  );
-  background-size: 7px 7px;
 }
 
 /* ---------- Scroll reveal (CSS only, where supported) ---------- */
@@ -722,7 +949,7 @@ html[data-variant="c"] .project-visual {
 
   .hero-name,
   .hero-tagline,
-  html[data-variant="c"] .hero-tagline {
+  html[data-hero="echelle"] .hero-tagline {
     grid-column: 1 / -1;
   }
 
@@ -731,10 +958,9 @@ html[data-variant="c"] .project-visual {
   }
 
   .portrait,
-  html[data-variant="c"] .portrait {
+  html[data-hero="echelle"] .portrait {
     grid-column: 3 / -1;
     grid-row: 3;
-    margin-bottom: 0;
   }
 
   .hero-tagline {
@@ -746,9 +972,22 @@ html[data-variant="c"] .project-visual {
   .project-notes,
   .project-visual,
   .how-made .section-title,
-  .how-made-text {
+  .how-made-text,
+  html[data-sections="rail"] .steps-list {
     grid-column: 1 / -1;
     grid-row: auto;
+  }
+
+  html[data-sections="rail"] .steps-rail {
+    display: none;
+  }
+
+  .index-step,
+  .index-project,
+  .index-meta {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: start;
   }
 
   .career li {

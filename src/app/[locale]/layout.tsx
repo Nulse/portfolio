@@ -1,51 +1,64 @@
 import type { Metadata } from "next";
 import {
-  IBM_Plex_Mono,
+  Bricolage_Grotesque,
+  Familjen_Grotesk,
+  Fraunces,
+  Funnel_Display,
   IBM_Plex_Sans_Condensed,
   Instrument_Sans,
-  Instrument_Serif,
   Newsreader,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { VariantPanel } from "@/components/dev/variant-panel";
+import { AXES, defaultValue, variantScript } from "@/components/dev/variants";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Exploration fonts (all under the SIL Open Font License). Once a direction
-// is chosen, the unused families go.
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-});
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
-});
+// Exploration fonts (all under the SIL Open Font License). Titles are
+// compared in five families; text and labels are settled. Once a title
+// family is chosen, the others go.
 const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-newsreader",
 });
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-plex-mono",
+  axes: ["opsz", "SOFT", "WONK"],
+  variable: "--font-fraunces",
+});
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
+});
+const funnel = Funnel_Display({
+  subsets: ["latin"],
+  variable: "--font-funnel",
+});
+const familjen = Familjen_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-familjen",
+});
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
 });
 const plexCondensed = IBM_Plex_Sans_Condensed({
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-plex-condensed",
 });
 
 const fontVariables = [
-  instrumentSerif,
-  instrumentSans,
   newsreader,
-  plexMono,
+  fraunces,
+  bricolage,
+  funnel,
+  familjen,
+  instrumentSans,
   plexCondensed,
 ]
   .map((font) => font.variable)
@@ -53,8 +66,9 @@ const fontVariables = [
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
-// Applies ?v= and ?m= before first paint, so switching variants never flashes.
-const variantScript = `(function(){try{var q=new URLSearchParams(location.search);var v=q.get('v');if(!/^[abc]$/.test(v||''))v='a';var m=q.get('m');if(!/^(topo|flow|rings)$/.test(m||''))m='topo';var d=document.documentElement.dataset;d.variant=v;d.motif=m;}catch(e){}})();`;
+const defaultAttributes = Object.fromEntries(
+  AXES.map((axis) => [`data-${axis}`, defaultValue(axis)]),
+);
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -74,8 +88,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={fontVariables}
-      data-variant="a"
-      data-motif="topo"
+      {...defaultAttributes}
       suppressHydrationWarning
     >
       <head>

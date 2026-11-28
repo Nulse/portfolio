@@ -12,7 +12,7 @@ export function Step({ id, label, children }: StepProps) {
   const headingId = `step-${id}`;
 
   return (
-    <section aria-labelledby={headingId} className="step">
+    <section id={id} aria-labelledby={headingId} className="step">
       <h2 id={headingId} className="step-label">
         {label}
       </h2>

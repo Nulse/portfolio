@@ -1,34 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MOTIFS, type Motif } from "@/components/graphics/motif-field";
+import { AXES, type Axis, defaultValue, VARIANT_AXES } from "./variants";
 
-// Development-only switcher between visual directions. The choice lives in
-// the URL (?v=a|b|c&m=topo|flow|rings) so a variant can be shared as a link.
-// Never rendered in production builds.
+// Development-only switcher between visual variants. Each choice lives in
+// the URL so a combination can be shared as a link. Never rendered in
+// production builds.
 
-const DIRECTIONS = [
-  { id: "a", label: "A · Papier" },
-  { id: "b", label: "B · Nuit" },
-  { id: "c", label: "C · Échelle" },
-] as const;
+type Settings = Record<Axis, string>;
 
-const MOTIF_LABELS: Record<Motif, string> = {
-  topo: "Topographie",
-  flow: "Flux",
-  rings: "Anneaux",
-};
-
-type Settings = { variant: string; motif: string };
+function readSettings(): Settings {
+  const dataset = document.documentElement.dataset;
+  return Object.fromEntries(
+    AXES.map((axis) => [axis, dataset[axis] ?? defaultValue(axis)]),
+  ) as Settings;
+}
 
 function applySettings(settings: Settings) {
   const root = document.documentElement;
-  root.dataset.variant = settings.variant;
-  root.dataset.motif = settings.motif;
   const url = new URL(window.location.href);
-  url.searchParams.set("v", settings.variant);
-  url.searchParams.set("m", settings.motif);
-  url.searchParams.delete("p");
+  for (const axis of AXES) {
+    root.dataset[axis] = settings[axis];
+    url.searchParams.set(VARIANT_AXES[axis].param, settings[axis]);
+  }
   window.history.replaceState(null, "", url);
 }
 
@@ -37,8 +31,7 @@ export function VariantPanel() {
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    const { variant = "a", motif = "topo" } = document.documentElement.dataset;
-    setSettings({ variant, motif });
+    setSettings(readSettings());
 
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key === "g") {
@@ -52,39 +45,29 @@ export function VariantPanel() {
 
   if (!settings || !open) return null;
 
-  const update = (next: Settings) => {
+  const update = (axis: Axis, value: string) => {
+    const next = { ...settings, [axis]: value };
     applySettings(next);
     setSettings(next);
   };
 
   return (
     <aside className="variant-panel" aria-label="Variantes (développement)">
-      <fieldset>
-        <legend>Direction</legend>
-        {DIRECTIONS.map((direction) => (
-          <button
-            key={direction.id}
-            type="button"
-            aria-pressed={settings.variant === direction.id}
-            onClick={() => update({ ...settings, variant: direction.id })}
-          >
-            {direction.label}
-          </button>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend>Motif</legend>
-        {MOTIFS.map((motif) => (
-          <button
-            key={motif}
-            type="button"
-            aria-pressed={settings.motif === motif}
-            onClick={() => update({ ...settings, motif })}
-          >
-            {MOTIF_LABELS[motif]}
-          </button>
-        ))}
-      </fieldset>
+      {AXES.map((axis) => (
+        <fieldset key={axis}>
+          <legend>{VARIANT_AXES[axis].label}</legend>
+          {Object.entries(VARIANT_AXES[axis].options).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={settings[axis] === value}
+              onClick={() => update(axis, value)}
+            >
+              {label}
+            </button>
+          ))}
+        </fieldset>
+      ))}
       <p>⌘G / Ctrl+G : masquer</p>
     </aside>
   );

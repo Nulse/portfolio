@@ -3,30 +3,28 @@
 import { useEffect, useRef } from "react";
 import { createNoise3D, type NoiseFunction3D } from "simplex-noise";
 
-// Generative line motif drawn on a canvas: one colour (the element's CSS
-// `color`), animated slowly, frozen under prefers-reduced-motion and paused
-// off screen. The active motif comes from html[data-motif] while the
-// direction is being explored.
-
-export const MOTIFS = ["topo", "flow", "rings"] as const;
-export type Motif = (typeof MOTIFS)[number];
+// Topographic lines drawn on a canvas: one colour (the element's CSS
+// `color`), slow drift, a light push in the direction the pointer moves.
+// Frozen under prefers-reduced-motion, paused off screen. The centre of the
+// relief comes from the CSS custom properties --motif-x and --motif-y.
 
 type MotifFieldProps = { className?: string; seed?: number };
 
-type DrawContext = {
-  ctx: CanvasRenderingContext2D;
-  width: number;
-  height: number;
-  time: number;
-  noise: NoiseFunction3D;
-  random: () => number;
-  // Centre of the motif, as fractions of the canvas (CSS --motif-x/-y).
-  focusX: number;
-  focusY: number;
-};
+type Impulse = { x: number; y: number; vx: number; vy: number; born: number };
+
+type FieldStyle = { color: string; focusX: number; focusY: number };
 
 const FRAME_INTERVAL = 1000 / 30;
-const SPEED: Record<Motif, number> = { topo: 0.07, flow: 0.06, rings: 0.1 };
+const DRIFT_SPEED = 0.03;
+const CELL = 7;
+const LEVELS = 34;
+
+// Pointer push: how far, how wide and how long a movement bends the lines.
+const PUSH_STRENGTH = 0.35;
+const PUSH_MAX = 28;
+const PUSH_RADIUS = 110;
+const PUSH_LIFETIME = 1400;
+const MAX_IMPULSES = 16;
 
 function mulberry32(seed: number) {
   let state = seed;
@@ -38,16 +36,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function isMotif(value: string | undefined): value is Motif {
-  return MOTIFS.some((motif) => motif === value);
-}
-
-function readMotif(): Motif {
-  const value = document.documentElement.dataset.motif;
-  return isMotif(value) ? value : "topo";
-}
-
-function readStyle(canvas: HTMLCanvasElement) {
+function readStyle(canvas: HTMLCanvasElement): FieldStyle {
   const computed = getComputedStyle(canvas);
   const fraction = (name: string) => {
     const value = Number.parseFloat(computed.getPropertyValue(name));
@@ -60,54 +49,95 @@ function readStyle(canvas: HTMLCanvasElement) {
   };
 }
 
-/* ---------- Topographic map: marching squares over a noise hill ---------- */
-
-const TOPO_CELL = 7;
-const TOPO_LEVELS = 34;
-
-function topoField(
+function elevation(
   noise: NoiseFunction3D,
-  x: number,
-  y: number,
+  nx: number,
+  ny: number,
   time: number,
-  size: number,
   focus: [number, number],
 ) {
-  const nx = x / size;
-  const ny = y / size;
   const hill = 1.1 - Math.hypot(nx - focus[0], ny - focus[1]) * 2.2;
-  const detail =
+  return (
+    hill +
     noise(nx * 1.6, ny * 1.6, time) * 0.55 +
     noise(nx * 3.4, ny * 3.4, time * 1.3 + 7) * 0.22 +
-    noise(nx * 7, ny * 7, time * 1.7 + 13) * 0.07;
-  return hill + detail;
+    noise(nx * 7, ny * 7, time * 1.7 + 13) * 0.07
+  );
 }
+
+// Sum of the recent pointer movements around a point, fading with
+// distance and age.
+function displacement(
+  x: number,
+  y: number,
+  impulses: Impulse[],
+  now: number,
+): [number, number] {
+  let dx = 0;
+  let dy = 0;
+  for (const impulse of impulses) {
+    const age = (now - impulse.born) / PUSH_LIFETIME;
+    if (age >= 1) continue;
+    const distance2 = (x - impulse.x) ** 2 + (y - impulse.y) ** 2;
+    const falloff =
+      Math.exp(-distance2 / (2 * PUSH_RADIUS ** 2)) * (1 - age) ** 2;
+    dx += impulse.vx * falloff;
+    dy += impulse.vy * falloff;
+  }
+  const length = Math.hypot(dx, dy);
+  if (length > PUSH_MAX) {
+    dx = (dx / length) * PUSH_MAX;
+    dy = (dy / length) * PUSH_MAX;
+  }
+  return [dx, dy];
+}
+
+type DrawInput = {
+  ctx: CanvasRenderingContext2D;
+  width: number;
+  height: number;
+  time: number;
+  now: number;
+  noise: NoiseFunction3D;
+  style: FieldStyle;
+  impulses: Impulse[];
+};
 
 function drawTopo({
   ctx,
   width,
   height,
   time,
+  now,
   noise,
-  focusX,
-  focusY,
-}: DrawContext) {
-  const columns = Math.ceil(width / TOPO_CELL) + 1;
-  const rows = Math.ceil(height / TOPO_CELL) + 1;
+  style,
+  impulses,
+}: DrawInput) {
+  const columns = Math.ceil(width / CELL) + 1;
+  const rows = Math.ceil(height / CELL) + 1;
   const size = Math.max(width, height);
   const focus: [number, number] = [
-    (focusX * width) / size,
-    (focusY * height) / size,
+    (style.focusX * width) / size,
+    (style.focusY * height) / size,
   ];
+  const pushing = impulses.length > 0;
+
   const values = new Float32Array(columns * rows);
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
-      values[row * columns + column] = topoField(
+      let x = column * CELL;
+      let y = row * CELL;
+      if (pushing) {
+        // Sampling behind the movement drags the lines along with it.
+        const [dx, dy] = displacement(x, y, impulses, now);
+        x -= dx;
+        y -= dy;
+      }
+      values[row * columns + column] = elevation(
         noise,
-        column * TOPO_CELL,
-        row * TOPO_CELL,
+        x / size,
+        y / size,
         time,
-        size,
         focus,
       );
     }
@@ -117,8 +147,8 @@ function drawTopo({
   const thick = new Path2D();
   const at = (column: number, row: number) => values[row * columns + column];
 
-  for (let level = 0; level < TOPO_LEVELS; level++) {
-    const threshold = -0.9 + (level / TOPO_LEVELS) * 2.4;
+  for (let level = 0; level < LEVELS; level++) {
+    const threshold = -0.9 + (level / LEVELS) * 2.4;
     const path = level % 5 === 0 ? thick : thin;
     for (let row = 0; row < rows - 1; row++) {
       for (let column = 0; column < columns - 1; column++) {
@@ -126,26 +156,20 @@ function drawTopo({
         const b = at(column + 1, row);
         const c = at(column + 1, row + 1);
         const d = at(column, row + 1);
+        const x = column * CELL;
+        const y = row * CELL;
         const crossings: [number, number][] = [];
-        const x = column * TOPO_CELL;
-        const y = row * TOPO_CELL;
         if (a < threshold !== b < threshold)
-          crossings.push([x + ((threshold - a) / (b - a)) * TOPO_CELL, y]);
+          crossings.push([x + ((threshold - a) / (b - a)) * CELL, y]);
         if (b < threshold !== c < threshold)
-          crossings.push([
-            x + TOPO_CELL,
-            y + ((threshold - b) / (c - b)) * TOPO_CELL,
-          ]);
+          crossings.push([x + CELL, y + ((threshold - b) / (c - b)) * CELL]);
         if (c < threshold !== d < threshold)
           crossings.push([
-            x + TOPO_CELL - ((threshold - c) / (d - c)) * TOPO_CELL,
-            y + TOPO_CELL,
+            x + CELL - ((threshold - c) / (d - c)) * CELL,
+            y + CELL,
           ]);
         if (d < threshold !== a < threshold)
-          crossings.push([
-            x,
-            y + TOPO_CELL - ((threshold - d) / (a - d)) * TOPO_CELL,
-          ]);
+          crossings.push([x, y + CELL - ((threshold - d) / (a - d)) * CELL]);
         for (let index = 0; index + 1 < crossings.length; index += 2) {
           path.moveTo(crossings[index][0], crossings[index][1]);
           path.lineTo(crossings[index + 1][0], crossings[index + 1][1]);
@@ -160,109 +184,6 @@ function drawTopo({
   ctx.stroke(thick);
 }
 
-/* ---------- Flow field: streamlines following a noise angle grid ---------- */
-
-const FLOW_CELL = 12;
-const FLOW_SPACING = 11;
-const FLOW_STEPS = 46;
-const FLOW_STEP_LENGTH = 3.2;
-
-function drawFlow({ ctx, width, height, time, noise, random }: DrawContext) {
-  const columns = Math.ceil(width / FLOW_CELL) + 2;
-  const rows = Math.ceil(height / FLOW_CELL) + 2;
-  const size = Math.max(width, height);
-  const angles = new Float32Array(columns * rows);
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      const nx = (column * FLOW_CELL) / size;
-      const ny = (row * FLOW_CELL) / size;
-      angles[row * columns + column] =
-        (noise(nx * 1.3, ny * 1.3, time) +
-          noise(nx * 3, ny * 3, time + 5) * 0.3) *
-        Math.PI *
-        1.4;
-    }
-  }
-
-  const angleAt = (x: number, y: number) => {
-    const column = Math.min(
-      columns - 1,
-      Math.max(0, Math.round(x / FLOW_CELL)),
-    );
-    const row = Math.min(rows - 1, Math.max(0, Math.round(y / FLOW_CELL)));
-    return angles[row * columns + column];
-  };
-
-  const path = new Path2D();
-  for (let y = 0; y < height; y += FLOW_SPACING) {
-    for (let x = 0; x < width; x += FLOW_SPACING) {
-      let px = x + random() * FLOW_SPACING;
-      let py = y + random() * FLOW_SPACING;
-      path.moveTo(px, py);
-      for (let step = 0; step < FLOW_STEPS; step++) {
-        const angle = angleAt(px, py);
-        px += Math.cos(angle) * FLOW_STEP_LENGTH;
-        py += Math.sin(angle) * FLOW_STEP_LENGTH;
-        if (px < 0 || py < 0 || px > width || py > height) break;
-        path.lineTo(px, py);
-      }
-    }
-  }
-  ctx.lineWidth = 0.8;
-  ctx.stroke(path);
-}
-
-/* ---------- Growth rings: concentric lines deformed by noise ---------- */
-
-const RING_COUNT = 46;
-const RING_POINTS = 220;
-
-function drawRings({
-  ctx,
-  width,
-  height,
-  time,
-  noise,
-  focusX,
-  focusY,
-}: DrawContext) {
-  const centerX = width * focusX;
-  const centerY = height * focusY;
-  const maxRadius = Math.hypot(width, height) * 0.6;
-  const thin = new Path2D();
-  const thick = new Path2D();
-
-  for (let ring = 0; ring < RING_COUNT; ring++) {
-    const progress = (ring + 1) / RING_COUNT;
-    const radius = progress ** 1.15 * maxRadius;
-    const path = ring % 6 === 0 ? thick : thin;
-    for (let step = 0; step <= RING_POINTS; step++) {
-      const angle = (step / RING_POINTS) * Math.PI * 2;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
-      const wobble =
-        noise(cos * 1.2, sin * 1.2, time + progress * 1.4) * 0.16 +
-        noise(cos * 3.5, sin * 3.5, time * 1.4 + progress * 3) * 0.04;
-      const r = radius * (1 + wobble);
-      const x = centerX + cos * r;
-      const y = centerY + sin * r;
-      if (step === 0) path.moveTo(x, y);
-      else path.lineTo(x, y);
-    }
-  }
-
-  ctx.lineWidth = 1;
-  ctx.stroke(thin);
-  ctx.lineWidth = 2;
-  ctx.stroke(thick);
-}
-
-const DRAW: Record<Motif, (context: DrawContext) => void> = {
-  topo: drawTopo,
-  flow: drawFlow,
-  rings: drawRings,
-};
-
 export function MotifField({ className, seed = 7 }: MotifFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -273,32 +194,29 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
 
     const noise = createNoise3D(mulberry32(seed));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let motif = readMotif();
+    const startedAt = performance.now();
     let style = readStyle(canvas);
+    let impulses: Impulse[] = [];
+    let lastPointer: { x: number; y: number } | null = null;
     let width = 0;
     let height = 0;
     let visible = false;
     let frame = 0;
     let lastDraw = 0;
-    const startedAt = performance.now();
 
     const draw = (now: number) => {
-      const seconds = reducedMotion.matches ? 0 : (now - startedAt) / 1000;
+      const time = reducedMotion.matches
+        ? 0
+        : ((now - startedAt) / 1000) * DRIFT_SPEED;
+      impulses = impulses.filter(
+        (impulse) => now - impulse.born < PUSH_LIFETIME,
+      );
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = style.color;
       ctx.lineCap = "round";
-      DRAW[motif]({
-        ctx,
-        width,
-        height,
-        time: seconds * SPEED[motif],
-        noise,
-        random: mulberry32(seed),
-        focusX: style.focusX,
-        focusY: style.focusY,
-      });
+      drawTopo({ ctx, width, height, time, now, noise, style, impulses });
     };
 
     const loop = (now: number) => {
@@ -324,6 +242,25 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       draw(performance.now());
     };
 
+    const onPointerMove = (event: PointerEvent) => {
+      if (!visible || reducedMotion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const inside = x > 0 && y > 0 && x < rect.width && y < rect.height;
+      if (lastPointer && inside) {
+        impulses.push({
+          x,
+          y,
+          vx: (x - lastPointer.x) * PUSH_STRENGTH,
+          vy: (y - lastPointer.y) * PUSH_STRENGTH,
+          born: performance.now(),
+        });
+        if (impulses.length > MAX_IMPULSES) impulses.shift();
+      }
+      lastPointer = inside ? { x, y } : null;
+    };
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
@@ -333,17 +270,13 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     });
     intersectionObserver.observe(canvas);
 
-    // Direction or motif switched from the development panel.
+    // Palette or layout switched from the development panel.
     const attributeObserver = new MutationObserver(() => {
-      motif = readMotif();
       style = readStyle(canvas);
-      draw(performance.now());
     });
-    attributeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-motif", "data-variant"],
-    });
+    attributeObserver.observe(document.documentElement, { attributes: true });
 
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     reducedMotion.addEventListener("change", start);
 
     return () => {
@@ -351,6 +284,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       attributeObserver.disconnect();
+      window.removeEventListener("pointermove", onPointerMove);
       reducedMotion.removeEventListener("change", start);
     };
   }, [seed]);

@@ -10,7 +10,10 @@
       "tagline": "I get to know a line of work from the inside, then turn it into an interface that I design and build, now with AI agents.",
       "location": "Geneva and Annecy",
       "portraitAlt": "Portrait of Aurélien Ravier",
-      "nameLines": ["Aurélien", "Ravier"]
+      "nameLines": [
+        "Aurélien",
+        "Ravier"
+      ]
     },
     "links": {
       "linkedin": "LinkedIn",
@@ -20,14 +23,14 @@
     "steps": {
       "title": "How I work",
       "intro": "Four steps, from the first workshop to the audit. For each one, the project that shows it best.",
-      "alsoLabel": "On this project, also:",
+      "alsoLabel": "Other step:",
       "creditLabel": "With:",
       "understand": {
-        "label": "Understand the work",
+        "label": "Understand a domain",
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
         "body": "SPAF tracked sick leave, disability and payroll filings with its client companies through letters and spreadsheets. In workshops with its head of digital operations and a case manager, we learned how that work is done. I then supervised the wireframes and mockups, produced with a freelance designer, and designed what each role is allowed to see.",
-        "also": "build, with part of the visual layer in Next.js (tables, badges, combobox). Delivered in June 2026.",
+        "also": "build part of the visual layer in Next.js (tables, badges, combobox), delivered in June 2026.",
         "credit": "Matthieu Guirlinger (CTO) for the API, authentication and permissions."
       },
       "design": {
@@ -35,19 +38,20 @@
         "project": "Cockpit Medical",
         "meta": "AstraZeneca France · 2024",
         "body": "The brief: \"a fresh coat of paint\" on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
-        "also": "understand the work, through sessions with the experts.",
+        "also": "understand a domain, through sessions with the experts.",
         "short": {
           "project": "Lusset, an internal licence-tracking tool",
           "meta": "2023 – 2024",
           "body": "The whole UX/UI of an app built around shared workspaces (invitations, onboarding, notifications, subscriptions), and its visual layer in code. The CTO wrote most of the components and the data layer."
-        }
+        },
+        "quote": "It's beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
+        "quoteSource": "The client, AstraZeneca France, December 2024"
       },
       "build": {
         "label": "Build",
         "project": "Ligier configurator",
         "meta": "Online sales · 2023, theme updated in 2026",
-        "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I built the whole visual and interactive front end. In the code running today, 97% of the styles and 45% of the components are mine.",
-        "also": "the theme in code, up to the brand colour update in 2026.",
+        "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I built the whole visual and interactive front end, then kept the theme up to date in code through the 2026 brand colour update.",
         "credit": "Lonsdale for the design, Matthieu Guirlinger for the architecture and microservices.",
         "linkLabel": "See the live configurator",
         "short": {
@@ -69,12 +73,13 @@
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
         "body": "A heavily animated events web app that also had to pass an RGAA audit (the French WCAG-based standard) by an independent firm. As the only front-end developer, working on Clint Agency's art direction, I designed the animations to pass the audit. The first report showed that most issues came from the content: I fixed it and trained the contributors. Compliance went from 44.4% to 69.8% between the two audits.",
-        "also": "build, with the GSAP animations and the app's visual layer.",
+        "also": "build the GSAP animations and the app's visual layer.",
         "credit": "Clint Agency for the art direction.",
         "linkLabel": "Read the accessibility statement (in French)"
       },
       "caseStudyLabel": "Read the case study",
-      "placeholder": "Screenshot to come"
+      "placeholder": "Screenshot to come",
+      "navLabel": "The four steps"
     },
     "ludotheque": {
       "title": "The whole path, on one project",
@@ -135,7 +140,7 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "Does your team need someone between design and code? Twenty minutes is enough to see whether my profile fits.",
+      "body": "I'm looking for a design engineer or senior front-end developer role starting in January 2027. Email is the quickest way to reach me.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Skip to content"
