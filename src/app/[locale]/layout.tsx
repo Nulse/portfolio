@@ -53,8 +53,8 @@ const fontVariables = [
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
-// Applies ?v= and ?p= before first paint, so switching variants never flashes.
-const variantScript = `(function(){try{var q=new URLSearchParams(location.search);var v=q.get('v');if(!/^[abc]$/.test(v||''))v='a';var p=q.get('p');if(p!=='cutout'&&p!=='photo')p=v==='a'?'cutout':'photo';var d=document.documentElement.dataset;d.variant=v;d.portrait=p;}catch(e){}})();`;
+// Applies ?v= and ?m= before first paint, so switching variants never flashes.
+const variantScript = `(function(){try{var q=new URLSearchParams(location.search);var v=q.get('v');if(!/^[abc]$/.test(v||''))v='a';var m=q.get('m');if(!/^(topo|flow|rings)$/.test(m||''))m='topo';var d=document.documentElement.dataset;d.variant=v;d.motif=m;}catch(e){}})();`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -75,7 +75,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={fontVariables}
       data-variant="a"
-      data-portrait="cutout"
+      data-motif="topo"
       suppressHydrationWarning
     >
       <head>

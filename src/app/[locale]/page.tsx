@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ContourLines } from "@/components/graphics/contour-lines";
+import { MotifField } from "@/components/graphics/motif-field";
 import { Portrait } from "@/components/home/portrait";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
@@ -80,14 +80,18 @@ export default function HomePage() {
               title={t("steps.understand.project")}
               meta={t("steps.understand.meta")}
               placeholder={placeholder}
+              notes={
+                <>
+                  <Note label={t("steps.alsoLabel")}>
+                    {t("steps.understand.also")}
+                  </Note>
+                  <Note label={t("steps.creditLabel")}>
+                    {t("steps.understand.credit")}
+                  </Note>
+                </>
+              }
             >
               <p>{t("steps.understand.body")}</p>
-              <Note label={t("steps.alsoLabel")}>
-                {t("steps.understand.also")}
-              </Note>
-              <Note label={t("steps.creditLabel")}>
-                {t("steps.understand.credit")}
-              </Note>
             </Project>
           </Step>
 
@@ -96,9 +100,13 @@ export default function HomePage() {
               title={t("steps.design.project")}
               meta={t("steps.design.meta")}
               placeholder={placeholder}
+              notes={
+                <Note label={t("steps.alsoLabel")}>
+                  {t("steps.design.also")}
+                </Note>
+              }
             >
               <p>{t("steps.design.body")}</p>
-              <Note label={t("steps.alsoLabel")}>{t("steps.design.also")}</Note>
               <p className="project-links">
                 <Link href="/cockpit-medical">{t("steps.caseStudyLabel")}</Link>
               </p>
@@ -119,12 +127,18 @@ export default function HomePage() {
               title={t("steps.build.project")}
               meta={t("steps.build.meta")}
               placeholder={placeholder}
+              notes={
+                <>
+                  <Note label={t("steps.alsoLabel")}>
+                    {t("steps.build.also")}
+                  </Note>
+                  <Note label={t("steps.creditLabel")}>
+                    {t("steps.build.credit")}
+                  </Note>
+                </>
+              }
             >
               <p>{t("steps.build.body")}</p>
-              <Note label={t("steps.alsoLabel")}>{t("steps.build.also")}</Note>
-              <Note label={t("steps.creditLabel")}>
-                {t("steps.build.credit")}
-              </Note>
               <p className="project-links">
                 <a href="https://store.ligier.fr/">
                   {t("steps.build.linkLabel")}
@@ -157,12 +171,18 @@ export default function HomePage() {
               title={t("steps.verify.project")}
               meta={t("steps.verify.meta")}
               placeholder={placeholder}
+              notes={
+                <>
+                  <Note label={t("steps.alsoLabel")}>
+                    {t("steps.verify.also")}
+                  </Note>
+                  <Note label={t("steps.creditLabel")}>
+                    {t("steps.verify.credit")}
+                  </Note>
+                </>
+              }
             >
               <p>{t("steps.verify.body")}</p>
-              <Note label={t("steps.alsoLabel")}>{t("steps.verify.also")}</Note>
-              <Note label={t("steps.creditLabel")}>
-                {t("steps.verify.credit")}
-              </Note>
               <p className="project-links">
                 <Link href="/archie">{t("steps.caseStudyLabel")}</Link>
                 <a href="https://archie.parisladefense.com/accessibilite">
@@ -233,7 +253,7 @@ export default function HomePage() {
         </div>
 
         <section aria-labelledby="contact-title" className="contact shell">
-          <ContourLines className="contact-lines" rings={26} seed={4} />
+          <MotifField className="contact-motif" seed={4} />
           <h2 id="contact-title" className="section-title reveal">
             {t("contact.title")}
           </h2>
