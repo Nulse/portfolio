@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import {
-  Bricolage_Grotesque,
-  Familjen_Grotesk,
   Fraunces,
-  Funnel_Display,
   IBM_Plex_Sans_Condensed,
   Instrument_Sans,
-  Newsreader,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -15,32 +11,11 @@ import { AXES, defaultValue, variantScript } from "@/components/dev/variants";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Exploration fonts (all under the SIL Open Font License). Titles are
-// compared in five families; text and labels are settled. Once a title
-// family is chosen, the others go.
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-});
+// All under the SIL Open Font License.
 const fraunces = Fraunces({
   subsets: ["latin"],
   axes: ["opsz", "SOFT", "WONK"],
   variable: "--font-fraunces",
-});
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage",
-});
-const funnel = Funnel_Display({
-  subsets: ["latin"],
-  variable: "--font-funnel",
-});
-const familjen = Familjen_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-familjen",
 });
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -52,15 +27,7 @@ const plexCondensed = IBM_Plex_Sans_Condensed({
   variable: "--font-plex-condensed",
 });
 
-const fontVariables = [
-  newsreader,
-  fraunces,
-  bricolage,
-  funnel,
-  familjen,
-  instrumentSans,
-  plexCondensed,
-]
+const fontVariables = [fraunces, instrumentSans, plexCondensed]
   .map((font) => font.variable)
   .join(" ");
 
@@ -89,6 +56,7 @@ export default async function LocaleLayout({
       lang={locale}
       className={fontVariables}
       {...defaultAttributes}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

@@ -1,10 +1,13 @@
 import { useTranslations } from "next-intl";
 import { MotifField } from "@/components/graphics/motif-field";
+import {
+  type OtherProject,
+  OtherProjects,
+} from "@/components/home/other-projects";
 import { Portrait } from "@/components/home/portrait";
 import { Note, Project } from "@/components/home/project";
 import { SectionTones } from "@/components/home/section-tones";
 import { Step } from "@/components/home/step";
-import { type StepRow, StepsIndex } from "@/components/home/steps-index";
 import { StepsRail } from "@/components/home/steps-rail";
 import { Link } from "@/i18n/navigation";
 
@@ -22,20 +25,35 @@ const SKILL_KEYS = [
   "tools",
 ] as const;
 
+// Each project with the steps it covers.
+const OTHER_PROJECTS = [
+  { key: "villa", steps: ["design", "build"] },
+  { key: "lusset", steps: ["design", "build"] },
+  { key: "centreSud", steps: ["build"] },
+] as const;
+
 type CareerItem = { years: string; body: string };
 
 export default function HomePage() {
   const t = useTranslations("Home");
   const nameLines = t.raw("hero.nameLines") as string[];
+  const roleLines = t.raw("hero.roleLines") as string[];
   const careerItems = t.raw("career.items") as CareerItem[];
   const email = t("contact.email");
   const placeholder = t("steps.placeholder");
-  const stepRows: StepRow[] = STEP_KEYS.map((key) => ({
+  const railItems = STEP_KEYS.map((key) => ({
     id: key,
     label: t(`steps.${key}.label`),
-    project: t(`steps.${key}.project`),
-    meta: t(`steps.${key}.meta`),
   }));
+  const otherProjects: OtherProject[] = OTHER_PROJECTS.map(
+    ({ key, steps }) => ({
+      id: key,
+      label: steps.map((step) => t(`steps.${step}.label`)).join(" · "),
+      project: t(`others.${key}.project`),
+      meta: t(`others.${key}.meta`),
+      body: t(`others.${key}.body`),
+    }),
+  );
 
   return (
     <>
@@ -44,28 +62,12 @@ export default function HomePage() {
       </a>
 
       <header className="hero shell" data-section-tone="1">
-        <div className="hero-top">
-          <p className="label">
-            {t("hero.role")} · {t("hero.location")}
-          </p>
-          <ul className="hero-links label">
-            <li>
-              <a href={LINKEDIN_URL}>{t("links.linkedin")}</a>
-            </li>
-            <li>
-              <a href={GITHUB_URL}>{t("links.github")}</a>
-            </li>
-            <li>
-              <a href={`mailto:${email}`}>{t("links.email")}</a>
-            </li>
-          </ul>
-        </div>
         <h1 className="hero-name">
           <span className="sr-only">{t("hero.name")}</span>
           {nameLines.map((line, index) => (
             <span
               key={line}
-              className="hero-name-line"
+              className="hero-line"
               aria-hidden="true"
               style={{ "--i": index } as React.CSSProperties}
             >
@@ -73,8 +75,38 @@ export default function HomePage() {
             </span>
           ))}
         </h1>
+        <p className="label hero-role">
+          {t("hero.role")}
+          <br />
+          {t("hero.location")}
+        </p>
+        <ul className="hero-links label">
+          <li>
+            <a href={LINKEDIN_URL}>{t("links.linkedin")}</a>
+          </li>
+          <li>
+            <a href={GITHUB_URL}>{t("links.github")}</a>
+          </li>
+          <li>
+            <a href={`mailto:${email}`}>{t("links.email")}</a>
+          </li>
+        </ul>
+        <p className="hero-roles">
+          {roleLines.map((line, index) => (
+            <span
+              key={line}
+              className="hero-line"
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <span>{line} </span>
+            </span>
+          ))}
+        </p>
         <Portrait alt={t("hero.portraitAlt")} />
-        <p className="hero-tagline">{t("hero.tagline")}</p>
+        <p className="hero-tagline">
+          <span className="tagline-lead">{t("hero.taglineLead")}</span>{" "}
+          <span className="tagline-tail">{t("hero.taglineTail")}</span>
+        </p>
       </header>
 
       <main id="content">
@@ -91,14 +123,8 @@ export default function HomePage() {
             <p className="lede">{t("steps.intro")}</p>
           </header>
 
-          <StepsIndex
-            rows={stepRows}
-            label={t("steps.navLabel")}
-            placeholder={placeholder}
-          />
-
           <div className="steps-layout">
-            <StepsRail items={stepRows} label={t("steps.navLabel")} />
+            <StepsRail items={railItems} label={t("steps.navLabel")} />
             <div className="steps-list">
               <Step id="understand" label={t("steps.understand.label")}>
                 <Project
@@ -146,15 +172,6 @@ export default function HomePage() {
                     </Link>
                   </p>
                 </Project>
-                <div className="shorts">
-                  <Project
-                    size="short"
-                    title={t("steps.design.short.project")}
-                    meta={t("steps.design.short.meta")}
-                  >
-                    <p>{t("steps.design.short.body")}</p>
-                  </Project>
-                </div>
               </Step>
 
               <Step id="build" label={t("steps.build.label")}>
@@ -175,25 +192,6 @@ export default function HomePage() {
                     </a>
                   </p>
                 </Project>
-                <div className="shorts">
-                  <Project
-                    size="short"
-                    title={t("steps.build.short.villa.project")}
-                    meta={t("steps.build.short.villa.meta")}
-                  >
-                    <p>{t("steps.build.short.villa.body")}</p>
-                    <Note label={t("steps.alsoLabel")}>
-                      {t("steps.build.short.villa.also")}
-                    </Note>
-                  </Project>
-                  <Project
-                    size="short"
-                    title={t("steps.build.short.centreSud.project")}
-                    meta={t("steps.build.short.centreSud.meta")}
-                  >
-                    <p>{t("steps.build.short.centreSud.body")}</p>
-                  </Project>
-                </div>
               </Step>
 
               <Step id="verify" label={t("steps.verify.label")}>
@@ -243,6 +241,17 @@ export default function HomePage() {
               <p className="result">{t("ludotheque.result")}</p>
             </Project>
           </div>
+        </section>
+
+        <section
+          aria-labelledby="others-title"
+          className="others shell"
+          data-section-tone="1"
+        >
+          <h2 id="others-title" className="section-title reveal">
+            {t("others.title")}
+          </h2>
+          <OtherProjects projects={otherProjects} placeholder={placeholder} />
         </section>
 
         <section

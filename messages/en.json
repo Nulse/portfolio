@@ -7,13 +7,12 @@
     "hero": {
       "name": "Aurélien Ravier",
       "role": "Senior Front-End Developer / Design Engineer",
-      "tagline": "I get to know a line of work from the inside, then turn it into an interface that I design and build, now with AI agents.",
       "location": "Geneva and Annecy",
       "portraitAlt": "Portrait of Aurélien Ravier",
-      "nameLines": [
-        "Aurélien",
-        "Ravier"
-      ]
+      "nameLines": ["Aurélien", "Ravier"],
+      "taglineLead": "I get to know a line of work from the inside, then turn it into an interface",
+      "taglineTail": "that I design and build, now with AI agents.",
+      "roleLines": ["Web designer,", "front-end developer,", "design engineer."]
     },
     "links": {
       "linkedin": "LinkedIn",
@@ -37,14 +36,9 @@
         "label": "Design",
         "project": "Cockpit Medical",
         "meta": "AstraZeneca France · 2024",
-        "body": "The brief: \"a fresh coat of paint\" on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
+        "body": "The brief: “a fresh coat of paint” on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
         "also": "understand a domain, through sessions with the experts.",
-        "short": {
-          "project": "Lusset, an internal licence-tracking tool",
-          "meta": "2023 – 2024",
-          "body": "The whole UX/UI of an app built around shared workspaces (invitations, onboarding, notifications, subscriptions), and its visual layer in code. The CTO wrote most of the components and the data layer."
-        },
-        "quote": "It's beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
+        "quote": "It’s beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
         "quoteSource": "The client, AstraZeneca France, December 2024"
       },
       "build": {
@@ -53,27 +47,14 @@
         "meta": "Online sales · 2023, theme updated in 2026",
         "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I built the whole visual and interactive front end, then kept the theme up to date in code through the 2026 brand colour update.",
         "credit": "Lonsdale for the design, Matthieu Guirlinger for the architecture and microservices.",
-        "linkLabel": "See the live configurator",
-        "short": {
-          "villa": {
-            "project": "Villa Beausoleil",
-            "meta": "Scroll-driven story site · 2026 · never released",
-            "body": "Art direction, narrative concept, GSAP animations and front end: all mine. I also gave the copywriter directions so the text would follow the animations. The site was never released; the video is recorded from my local copy.",
-            "also": "design, from the concept to the art direction."
-          },
-          "centreSud": {
-            "project": "Centre Sud Le Mans",
-            "meta": "Shopping centre touchscreen kiosk",
-            "body": "The centre's Illustrator map turned into a graph, with Dijkstra's algorithm to draw the route between two shops, and no mapping library. Art direction by the client."
-          }
-        }
+        "linkLabel": "See the live configurator"
       },
       "verify": {
         "label": "Verify",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "A heavily animated events web app that also had to pass an RGAA audit (the French WCAG-based standard) by an independent firm. As the only front-end developer, working on Clint Agency's art direction, I designed the animations to pass the audit. The first report showed that most issues came from the content: I fixed it and trained the contributors. Compliance went from 44.4% to 69.8% between the two audits.",
-        "also": "build the GSAP animations and the app's visual layer.",
+        "body": "A heavily animated events web app that also had to pass an RGAA audit (the French WCAG-based standard) by an independent firm. As the only front-end developer, working on Clint Agency’s art direction, I designed the animations to pass the audit. The first report showed that most issues came from the content: I fixed it and trained the contributors. Compliance went from 44.4% to 69.8% between the two audits.",
+        "also": "build the GSAP animations and the app’s visual layer.",
         "credit": "Clint Agency for the art direction.",
         "linkLabel": "Read the accessibility statement (in French)"
       },
@@ -87,6 +68,24 @@
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
       "body": "The teams tracked their game loans in several spreadsheets that never stayed in sync. I watched how they work, designed the bare minimum (loans, returns, tracking) and directed Claude Code, which wrote the code. I reviewed every change and refined the front end. The interface uses shadcn with no visual work: all the effort went into how it is used.",
       "result": "In use since March 2026 by 20 staff across 3 teams."
+    },
+    "others": {
+      "title": "Other projects",
+      "villa": {
+        "project": "Villa Beausoleil",
+        "meta": "Scroll-driven story site · 2026 · never released",
+        "body": "Art direction, narrative concept, GSAP animations and front end: all mine. I also gave the copywriter directions so the text would follow the animations. The site was never released; the video is recorded from my local copy."
+      },
+      "lusset": {
+        "project": "Lusset",
+        "meta": "Internal licence-tracking tool · 2023 – 2024",
+        "body": "The whole UX/UI of an app built around shared workspaces (invitations, onboarding, notifications, subscriptions), and its visual layer in code. The CTO wrote most of the components and the data layer."
+      },
+      "centreSud": {
+        "project": "Centre Sud Le Mans",
+        "meta": "Shopping centre touchscreen kiosk",
+        "body": "The centre’s Illustrator map turned into a graph, with Dijkstra’s algorithm to draw the route between two shops, and no mapping library. Art direction by the client."
+      }
     },
     "howMade": {
       "title": "How this site was made",
@@ -129,18 +128,18 @@
         },
         {
           "years": "2015",
-          "body": "Digital Communication Management, master's level, IIM"
+          "body": "Digital Communication Management, master’s level, IIM"
         },
         {
           "years": "2013",
-          "body": "Licence professionnelle (bachelor's level) in web and mobile development, Université de Cergy-Pontoise"
+          "body": "Licence professionnelle (bachelor’s level) in web and mobile development, Université de Cergy-Pontoise"
         }
       ],
       "cv": "CV on request."
     },
     "contact": {
       "title": "Contact",
-      "body": "I'm looking for a design engineer or senior front-end developer role starting in January 2027. Email is the quickest way to reach me.",
+      "body": "I’m looking for a design engineer or senior front-end developer role. Email is the quickest way to reach me.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Skip to content"

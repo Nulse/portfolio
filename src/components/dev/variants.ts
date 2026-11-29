@@ -3,42 +3,22 @@
 // chosen values become the CSS defaults and this file goes.
 
 export const VARIANT_AXES = {
-  type: {
-    param: "t",
-    label: "Titres",
-    options: {
-      newsreader: "Newsreader",
-      fraunces: "Fraunces",
-      bricolage: "Bricolage",
-      funnel: "Funnel",
-      familjen: "Familjen",
-    },
-  },
   hero: {
     param: "h",
     label: "Accueil",
-    options: { papier: "Papier", echelle: "Échelle" },
+    options: { phrase: "Phrase", metiers: "Métiers", nom: "Nom" },
   },
   palette: {
     param: "c",
     label: "Palette",
     options: {
-      papier: "Papier cobalt",
-      wes: "Crème rouge",
-      cozy: "Crème marine",
-      swan: "Ivoire sarcelle",
-      diary: "Gris corail",
+      marine: "Crème marine",
+      ivoire: "Ivoire encre",
+      bouteille: "Lin bouteille",
+      aubergine: "Ivoire aubergine",
+      brume: "Brume safran",
+      argile: "Argile bleu",
     },
-  },
-  photo: {
-    param: "ph",
-    label: "Photo",
-    options: { color: "Couleur", duo: "Bichromie" },
-  },
-  sections: {
-    param: "s",
-    label: "Étapes",
-    options: { index: "Index", rail: "Rail", chapters: "Chapitres" },
   },
 } as const;
 

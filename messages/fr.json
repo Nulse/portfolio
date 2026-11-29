@@ -1,18 +1,21 @@
 {
   "Metadata": {
     "title": "Aurélien Ravier, développeur front-end senior et design engineer",
-    "description": "Je m'imprègne d'un métier de l'intérieur, puis je le traduis en interface, que je conçois et construis aujourd'hui avec des agents IA."
+    "description": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface, que je conçois et construis aujourd’hui avec des agents IA."
   },
   "Home": {
     "hero": {
       "name": "Aurélien Ravier",
       "role": "Développeur front-end senior / Design engineer",
-      "tagline": "Je m'imprègne d'un métier de l'intérieur, puis je le traduis en interface, que je conçois et construis aujourd'hui avec des agents IA.",
       "location": "Genève et Annecy",
-      "portraitAlt": "Portrait d'Aurélien Ravier",
-      "nameLines": [
-        "Aurélien",
-        "Ravier"
+      "portraitAlt": "Portrait d’Aurélien Ravier",
+      "nameLines": ["Aurélien", "Ravier"],
+      "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface,",
+      "taglineTail": "que je conçois et construis aujourd’hui avec des agents IA.",
+      "roleLines": [
+        "Web designer,",
+        "développeur front-end,",
+        "design engineer."
       ]
     },
     "links": {
@@ -22,75 +25,75 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Quatre étapes, du premier atelier à l'audit. Pour chacune, le projet qui la montre le mieux.",
+      "intro": "Quatre étapes, du premier atelier à l’audit. Pour chacune, le projet qui la montre le mieux.",
       "alsoLabel": "Autre étape :",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
-        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l'invalidité et les déclarations sociales par courrier et par tableurs. En ateliers avec son responsable des opérations numériques et un gestionnaire, nous avons appris ce métier. J'ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
+        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l’invalidité et les déclarations sociales par courrier et par tableurs. En ateliers avec son responsable des opérations numériques et un gestionnaire, nous avons appris ce métier. J’ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
         "also": "construire une partie de la couche visuelle en Next.js (tableaux, badges, combobox), livrée en juin 2026.",
-        "credit": "Matthieu Guirlinger (CTO) pour l'API, l'authentification et les droits."
+        "credit": "Matthieu Guirlinger (CTO) pour l’API, l’authentification et les droits."
       },
       "design": {
         "label": "Concevoir",
         "project": "Cockpit Medical",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « un coup de peinture » sur les tableaux de bord Power BI de l'équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j'ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l'information. L'équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n'aient rien à deviner.",
+        "body": "La demande : « un coup de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
         "also": "comprendre un métier, au fil des séances avec les experts.",
-        "short": {
-          "project": "Lusset, outil interne de suivi de licences",
-          "meta": "2023 – 2024",
-          "body": "Toute l'UX/UI d'une application à espaces de travail partagés (invitations, onboarding, notifications, abonnements), et sa couche visuelle en code. Le CTO a écrit l'essentiel des composants et la couche données."
-        },
-        "quote": "C'est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
+        "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
       },
       "build": {
         "label": "Construire",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne · 2023, thème mis à jour en 2026",
-        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l'agence Lonsdale, j'ai construit tout le front visuel et interactif, puis tenu le thème à jour en code jusqu'aux nouvelles couleurs de marque en 2026.",
-        "credit": "Lonsdale pour le design, Matthieu Guirlinger pour l'architecture et les microservices.",
-        "linkLabel": "Voir le configurateur en ligne",
-        "short": {
-          "villa": {
-            "project": "Villa Beausoleil",
-            "meta": "Site en récit animé · 2026 · jamais mis en ligne",
-            "body": "Direction artistique, concept narratif, animations GSAP et front : tout est de moi. J'ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n'est pas sorti ; la vidéo est tournée sur ma copie locale.",
-            "also": "concevoir, du concept à la direction artistique."
-          },
-          "centreSud": {
-            "project": "Centre Sud Le Mans",
-            "meta": "Borne tactile de centre commercial",
-            "body": "Le plan Illustrator du centre transformé en graphe, et l'algorithme de Dijkstra pour tracer l'itinéraire entre deux boutiques, sans bibliothèque de cartographie. Direction artistique fournie par le client."
-          }
-        }
+        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l’agence Lonsdale, j’ai construit tout le front visuel et interactif, puis tenu le thème à jour en code jusqu’aux nouvelles couleurs de marque en 2026.",
+        "credit": "Lonsdale pour le design, Matthieu Guirlinger pour l’architecture et les microservices.",
+        "linkLabel": "Voir le configurateur en ligne"
       },
       "verify": {
         "label": "Vérifier",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application web d'événements très animée, qui devait aussi passer l'audit RGAA d'un cabinet indépendant. Seul développeur front sur la direction artistique de Clint Agency, j'ai conçu les animations pour qu'elles passent l'audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : je les ai corrigés et j'ai formé les contributeurs. Le taux de conformité est passé de 44,4 % à 69,8 % entre les deux audits.",
-        "also": "construire les animations GSAP et la couche visuelle de l'application.",
+        "body": "Une application web d’événements très animée, qui devait aussi passer l’audit RGAA d’un cabinet indépendant. Seul développeur front sur la direction artistique de Clint Agency, j’ai conçu les animations pour qu’elles passent l’audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : je les ai corrigés et j’ai formé les contributeurs. Le taux de conformité est passé de 44,4 % à 69,8 % entre les deux audits.",
+        "also": "construire les animations GSAP et la couche visuelle de l’application.",
         "credit": "Clint Agency pour la direction artistique.",
-        "linkLabel": "Lire la déclaration d'accessibilité"
+        "linkLabel": "Lire la déclaration d’accessibilité"
       },
-      "caseStudyLabel": "Lire l'étude de cas",
+      "caseStudyLabel": "Lire l’étude de cas",
       "placeholder": "Capture à venir",
       "navLabel": "Les quatre étapes"
     },
     "ludotheque": {
       "title": "Le parcours entier, sur un seul projet",
       "project": "Ludothèque",
-      "meta": "Aide sociale à l'enfance d'Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J'ai observé comment elles travaillent, conçu le strict nécessaire (prêts, retours, suivi) et piloté Claude Code, qui a écrit le code. J'ai relu chaque changement et retouché le front. L'interface reprend shadcn sans travail visuel : tout l'effort est allé à l'usage.",
+      "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, conçu le strict nécessaire (prêts, retours, suivi) et piloté Claude Code, qui a écrit le code. J’ai relu chaque changement et retouché le front. L’interface reprend shadcn sans travail visuel : tout l’effort est allé à l’usage.",
       "result": "En service depuis mars 2026 : 20 professionnels de 3 services."
+    },
+    "others": {
+      "title": "Autres projets",
+      "villa": {
+        "project": "Villa Beausoleil",
+        "meta": "Site en récit animé · 2026 · jamais mis en ligne",
+        "body": "Direction artistique, concept narratif, animations GSAP et front : tout est de moi. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale."
+      },
+      "lusset": {
+        "project": "Lusset",
+        "meta": "Outil interne de suivi de licences · 2023 – 2024",
+        "body": "Toute l’UX/UI d’une application à espaces de travail partagés (invitations, onboarding, notifications, abonnements), et sa couche visuelle en code. Le CTO a écrit l’essentiel des composants et la couche données."
+      },
+      "centreSud": {
+        "project": "Centre Sud Le Mans",
+        "meta": "Borne tactile de centre commercial",
+        "body": "Le plan Illustrator du centre transformé en graphe, et l’algorithme de Dijkstra pour tracer l’itinéraire entre deux boutiques, sans bibliothèque de cartographie. Direction artistique fournie par le client."
+      }
     },
     "howMade": {
       "title": "Comment ce site a été fait",
-      "body": "J'ai conçu et construit ce site avec des agents IA. Cette page dit ce que je leur ai confié, et où j'ai dû reprendre la main.",
+      "body": "J’ai conçu et construit ce site avec des agents IA. Cette page dit ce que je leur ai confié, et où j’ai dû reprendre la main.",
       "linkLabel": "Lire la fabrication du site"
     },
     "skills": {
@@ -105,11 +108,11 @@
       },
       "quality": {
         "label": "Qualité",
-        "body": "Accessibilité (RGAA et WCAG, clavier, lecteurs d'écran, animations désactivables), performance web"
+        "body": "Accessibilité (RGAA et WCAG, clavier, lecteurs d’écran, animations désactivables), performance web"
       },
       "design": {
         "label": "Design et animation",
-        "body": "Figma, UX/UI d'outils métier, direction artistique, GSAP, Three.js"
+        "body": "Figma, UX/UI d’outils métier, direction artistique, GSAP, Three.js"
       },
       "tools": {
         "label": "Méthodes et outils",
@@ -140,7 +143,7 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "Je cherche un poste de design engineer ou de développeur front-end senior à partir de janvier 2027. Le plus rapide pour me joindre, c'est un e-mail.",
+      "body": "Je cherche un poste de design engineer ou de développeur front-end senior. Le plus rapide pour me joindre, c’est un e-mail.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Aller au contenu"
