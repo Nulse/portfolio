@@ -1,0 +1,45 @@
+import { useTranslations } from "next-intl";
+import { Project } from "@/components/home/project";
+import { Callout } from "@/components/ui/callout";
+import { Heading } from "@/components/ui/heading";
+import { Lede } from "@/components/ui/lede";
+import { Section } from "@/components/ui/section";
+import { LinkGroup, TextLink } from "@/components/ui/text-link";
+
+export function AgentsSection() {
+  const t = useTranslations("Home");
+
+  return (
+    <Section
+      id="agents"
+      titleId="agents-title"
+      tone={2}
+      className="grid gap-fluid-xl py-section"
+    >
+      <div className="page-grid gap-y-8">
+        <Heading
+          as="h2"
+          size="section"
+          id="agents-title"
+          className="reveal col-span-full lg:col-span-7"
+        >
+          {t("agents.title")}
+        </Heading>
+        <div className="reveal col-span-full grid gap-6 self-end lg:-col-start-6">
+          <Lede size="md">{t("agents.body")}</Lede>
+          <LinkGroup>
+            <TextLink href="/agents">{t("agents.linkLabel")}</TextLink>
+          </LinkGroup>
+        </div>
+      </div>
+      <Project
+        title={t("ludotheque.project")}
+        meta={t("ludotheque.meta")}
+        placeholder={t("steps.placeholder")}
+      >
+        <p>{t("ludotheque.body")}</p>
+        <Callout>{t("ludotheque.result")}</Callout>
+      </Project>
+    </Section>
+  );
+}

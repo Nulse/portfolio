@@ -1,0 +1,23 @@
+/* Line that slides along a list of links, placed by useSlidingMarker. One pixel
+   long: its scale is the size of the current link, in pixels. */
+@layer components {
+  .marker {
+    @apply absolute bg-accent opacity-0;
+    transition:
+      transform 0.55s var(--ease-slide),
+      opacity 0.3s var(--ease-soft);
+    will-change: transform;
+
+    &[data-visible="true"] {
+      opacity: 1;
+    }
+
+    &[data-axis="x"] {
+      @apply bottom-0 left-0 size-px origin-left lg:bottom-2.5;
+    }
+
+    &[data-axis="y"] {
+      @apply top-0 -left-[0.5px] h-px w-0.5 origin-top;
+    }
+  }
+}

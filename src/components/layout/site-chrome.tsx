@@ -21,7 +21,10 @@ export function SiteChrome({ children, isHome = false }: SiteChromeProps) {
 
   return (
     <>
-      <a className="skip-link" href="#content">
+      <a
+        className="absolute top-3 left-3 z-60 -translate-y-[200%] bg-ink px-3 py-2 text-cream focus-visible:translate-y-0"
+        href="#content"
+      >
         {t("skipLink")}
       </a>
       <SiteHeader

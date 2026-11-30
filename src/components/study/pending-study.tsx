@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Project } from "@/components/home/project";
 import { SiteChrome } from "@/components/layout/site-chrome";
-import { Link } from "@/i18n/navigation";
+import { Callout } from "@/components/ui/callout";
+import { LinkGroup, TextLink } from "@/components/ui/text-link";
 
 type PendingStudyProps = { step: "design" | "verify" };
 
@@ -12,18 +13,18 @@ export function PendingStudy({ step }: PendingStudyProps) {
 
   return (
     <SiteChrome>
-      <div className="study shell" data-section-tone="1">
+      <div className="shell pt-page pb-section" data-section-tone="1">
         <Project
           heading="h1"
           title={home(`${step}.project`)}
           meta={home(`${step}.meta`)}
           placeholder={home("placeholder")}
         >
-          <p className="result">{t("pending")}</p>
+          <Callout>{t("pending")}</Callout>
           <p>{home(`${step}.body`)}</p>
-          <p className="project-links">
-            <Link href="/">{t("back")}</Link>
-          </p>
+          <LinkGroup>
+            <TextLink href="/">{t("back")}</TextLink>
+          </LinkGroup>
         </Project>
       </div>
     </SiteChrome>

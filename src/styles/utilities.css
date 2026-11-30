@@ -1,0 +1,57 @@
+/* Centred column of the page, with its side margins. */
+@utility shell {
+  width: 100%;
+  max-width: var(--container-shell);
+  margin-inline: auto;
+  padding-inline: var(--spacing-shell);
+}
+
+/* Twelve columns, or the number set by --columns on a narrower parent. */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 12), minmax(0, 1fr));
+  column-gap: var(--spacing-gutter);
+}
+
+/* Large type: titles, names, main links. */
+@utility display {
+  @apply font-display font-light tracking-display;
+}
+
+/* Cut above the capitals, so that texts of different sizes line up by their
+   tops. */
+@utility trim-caps {
+  text-box: trim-start cap alphabetic;
+}
+
+/* Two lines drawn as backgrounds: a faint one, and a full one that comes in from
+   the left on hover and leaves towards the right. */
+@utility link {
+  padding-bottom: 0.28em;
+  background:
+    linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 0 1px
+    no-repeat,
+    linear-gradient(var(--color-underline), var(--color-underline)) 0 100% /
+    100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-soft);
+
+  &:is(:hover, :focus-visible) {
+    background-position:
+      0 100%,
+      0 100%;
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+
+/* Appears while it enters the screen. CSS only, where supported. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}

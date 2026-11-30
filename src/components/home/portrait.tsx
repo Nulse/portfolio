@@ -1,18 +1,19 @@
 import Image from "next/image";
+import photo from "@/assets/portrait.jpg";
 import { MotifField } from "@/components/graphics/motif-field";
-import photo from "../../../public/portrait/original.jpg";
 
-type PortraitProps = { alt: string };
+type PortraitProps = { alt: string; className?: string };
 
-export function Portrait({ alt }: PortraitProps) {
+// Photo, with the topography behind it running out of the frame.
+export function Portrait({ alt, className = "" }: PortraitProps) {
   return (
-    <figure className="portrait">
-      <MotifField className="portrait-motif" />
+    <figure className={`relative ${className}`}>
+      <MotifField className="motif motif-portrait" />
       <Image
-        className="portrait-photo"
+        className="relative block aspect-4/5 h-auto w-full object-cover object-[55%_30%]"
         src={photo}
         alt={alt}
-        sizes="(min-width: 64rem) 40vw, 90vw"
+        sizes="(min-width: 56rem) 40vw, 90vw"
         priority
       />
     </figure>

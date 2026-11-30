@@ -2,22 +2,29 @@ type ActionLinkProps = {
   href: string;
   children: string;
   direction?: "down" | "right";
+  className?: string;
 };
 
-// Main call to action. The arrow is drawn twice, so that one can leave the circle
-// while the other comes in.
+// Main call to action. The arrow is drawn twice, so that one can leave the
+// circle while the other comes in (styles/components/action-link.css).
 export function ActionLink({
   href,
   children,
   direction = "right",
+  className = "",
 }: ActionLinkProps) {
+  const rotation = direction === "down" ? "rotate-90" : "";
+
   return (
-    <a className="action" href={href} data-direction={direction}>
-      <span className="action-mark" aria-hidden="true">
+    <a
+      className={`action-link inline-flex items-center gap-4 ${className}`}
+      href={href}
+    >
+      <span className={`action-mark ${rotation}`} aria-hidden="true">
         <Arrow />
         <Arrow />
       </span>
-      <span className="action-label">{children}</span>
+      <span className="font-display text-xl tracking-display">{children}</span>
     </a>
   );
 }

@@ -1,0 +1,94 @@
+@layer base {
+  :root {
+    color-scheme: light;
+    --page: var(--color-cream);
+  }
+
+  /* Tone of the section in view, set by <SectionTones>. */
+  html[data-tone="2"] {
+    --page: var(--color-mist);
+  }
+
+  html {
+    @apply bg-cream text-ink;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-page font-sans text-base antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 1.4s var(--ease-soft);
+  }
+
+  /* Paper grain, drawn by an SVG turbulence filter: no bitmap. Grayscale
+     noise at full contrast, blended over the page and jittered a few times
+     per second. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.9s steps(6) infinite;
+  }
+
+  /* The motif runs past the edges; clip, unlike hidden, keeps sticky working. */
+  main {
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply text-ink;
+    background: color-mix(in srgb, var(--color-accent) 35%, var(--color-cream));
+  }
+
+  :focus-visible {
+    @apply rounded-xs outline-2 outline-offset-4 outline-ink;
+  }
+
+  :lang(fr) {
+    quotes: "«\00a0" "\00a0»";
+  }
+
+  :lang(en) {
+    quotes: "“" "”";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      /* biome-ignore-start lint/complexity/noImportantStyles: has to win over every component */
+      animation: none !important;
+      transition: none !important;
+      /* biome-ignore-end lint/complexity/noImportantStyles: has to win over every component */
+    }
+  }
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4%, 3%);
+  }
+  40% {
+    transform: translate(3%, -5%);
+  }
+  60% {
+    transform: translate(-2%, 6%);
+  }
+  80% {
+    transform: translate(5%, 2%);
+  }
+}

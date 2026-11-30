@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# aurelienravier.com
 
-## Getting Started
+Personal site of Aurélien Ravier, design engineer and senior front-end developer, in French and English.
 
-First, run the development server:
+I directed it: goals, facts, choices and refusals. Claude Code wrote the code. The `/agents` page tells how, including what went wrong, and the commit history keeps the co-author lines.
+
+## Stack
+
+Next.js 16 (App Router, Cache Components, React Compiler), React 19, TypeScript strict, Tailwind CSS 4, CVA, next-intl, Biome, Playwright with axe, pnpm. Why: [`docs/decisions`](docs/decisions).
+
+## Design system
+
+| Where                          | What                                                                                                                                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/styles/theme.css`         | Tokens: five colours and what derives from them, nine text sizes, fluid spacing, easings, one breakpoint. Tailwind defaults for colours, sizes and breakpoints are removed, so an off-system class does not exist. |
+| `src/styles/utilities.css`     | The few patterns used everywhere: page grid, display type, drawn links, scroll reveal.                                                                                                                             |
+| `src/styles/components`        | Hand-written CSS, only for what utilities say badly: arrow loop, sliding marker, glass header, canvas masks.                                                                                                       |
+| `src/components/ui`            | Typed primitives (`Heading`, `Label`, `Lede`, `TextLink`, `ActionLink`, `Section`, `DetailList`…). `className` is for placement; the look belongs to the variants.                                                 |
+| `src/components/home`, `study` | Sections of the pages, built from the primitives.                                                                                                                                                                  |
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm verify:fast  # lint, types, translations, unused CSS and code
+pnpm verify       # the same, then the build and the browser tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The browser tests run on the production build, on every page, in both languages and at four widths: no horizontal overflow, no axe violation (WCAG 2.2 AA), no dead link, keyboard use of the interactive parts. axe finds only part of the accessibility problems.

@@ -7,7 +7,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import "../globals.css";
+import "@/styles/app.css";
 
 // All under the SIL Open Font License.
 const fraunces = Fraunces({

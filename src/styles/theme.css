@@ -1,0 +1,85 @@
+/* Design tokens. The default Tailwind colours, sizes and breakpoints are removed:
+   a class that is not in this file does not exist. */
+
+@theme {
+  /* One breakpoint: below, every block takes the full width. */
+  --breakpoint-*: initial;
+  --breakpoint-lg: 56rem;
+
+  --color-*: initial;
+  --color-cream: #f3ede0;
+  --color-mist: #e4e6ec;
+  --color-ink: #112378;
+  --color-muted: #4a568f;
+  --color-accent: #ee6b3b;
+  /* Seen through a difference blend: cream minus ink. */
+  --color-ink-negative: #e2ca68;
+  --color-contour: color-mix(in srgb, var(--color-ink) 36%, transparent);
+  --color-underline: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --color-rule: color-mix(in oklch, var(--color-ink) 18%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-ink) 6%, transparent);
+
+  --text-*: initial;
+  --text-label: 0.78rem;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 500;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.25rem, 1.8vw, 1.6rem);
+  --text-lg--line-height: 1.35;
+  --text-xl: clamp(1.35rem, 1.95vw, 1.75rem);
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(1.5rem, 2.5vw, 2.35rem);
+  --text-2xl--line-height: 1.18;
+  --text-3xl: clamp(2rem, 4.5vw, 4.25rem);
+  --text-3xl--line-height: 0.95;
+  --text-4xl: clamp(2.5rem, 5.1vw, 5.25rem);
+  --text-4xl--line-height: 1.04;
+  --text-5xl: clamp(3rem, 8vw, 7.5rem);
+  --text-5xl--line-height: 0.95;
+
+  --tracking-display: -0.02em;
+
+  /* Fluid spacing, for what grows with the screen. Fixed distances use the
+     Tailwind scale. */
+  --spacing-fluid-xs: clamp(1.25rem, 2.2vw, 1.75rem);
+  --spacing-fluid-sm: clamp(1.5rem, 3vw, 2.5rem);
+  --spacing-fluid-md: clamp(2.5rem, 5vw, 4rem);
+  --spacing-fluid-lg: clamp(3rem, 8vw, 6.5rem);
+  --spacing-fluid-xl: clamp(5rem, 10vw, 9rem);
+  --spacing-section: clamp(5rem, 12vw, 11rem);
+  --spacing-page: calc(var(--spacing-section) + 3rem);
+  --spacing-shell: clamp(1rem, 4vw, 3.5rem);
+  --spacing-gutter: clamp(1rem, 2vw, 2rem);
+  --container-shell: 92rem;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-slide: cubic-bezier(0.65, 0, 0.15, 1);
+
+  --animate-rise: rise 1.2s var(--ease-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Inline: these point to variables set on <html>, by next/font or by the tone of
+   the section in view. */
+@theme inline {
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display--font-variation-settings: "SOFT" 0, "WONK" 1;
+  --font-label: var(--font-plex-condensed), system-ui, sans-serif;
+
+  --color-page: var(--page);
+}

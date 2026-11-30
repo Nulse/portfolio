@@ -7,7 +7,7 @@ Personal site of a senior front-end developer and design engineer. French at the
 ## Stack
 
 - Next.js 16 (App Router, Cache Components, React Compiler, Turbopack), React 19, TypeScript 7 strict (zero `any`)
-- Tailwind CSS 4 with hand-written CSS where it reads better
+- Tailwind CSS 4 and CVA: tokens in `src/styles/theme.css`, primitives in `src/components/ui`, hand-written CSS only for effects, one file each in `src/styles/components` (always in `@layer components`)
 - next-intl 4: routing in `src/i18n/`, locale read from `next/root-params`, no locale detection, no cookie
 - Biome for lint and format, pnpm, Node 24
 - Check every API against the docs in `node_modules/next/dist/docs/` or Context7 before writing code
@@ -21,6 +21,9 @@ Personal site of a senior front-end developer and design engineer. French at the
 
 ## Rules
 
+- Build from the existing primitives and tokens first; a new size, colour or spacing is a design decision, not an arbitrary value
+- `className` on a primitive is for placement only
+- After a change to the styles, compare screenshots: the tests do not see a lost position
 - A change takes its dead code with it: no unused variant, style, text or dependency left behind
 - Texts in `messages/` and `content/` are not changed without Aurélien's approval
 - Accessibility: WCAG 2.2 AA target, keyboard and screen reader checked, `prefers-reduced-motion` respected

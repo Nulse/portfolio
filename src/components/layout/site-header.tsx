@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Marker } from "@/components/ui/marker";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
@@ -30,14 +31,21 @@ export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
 
   return (
     <header className="site-header">
-      <a className="site-name" href={`${base}#top`}>
+      <a className="site-name display text-xl" href={`${base}#top`}>
         {name}
       </a>
-      <nav className="site-nav label" aria-label={label}>
-        <ul ref={listRef}>
+      <nav
+        className="site-nav font-label text-label uppercase max-lg:tracking-wider"
+        aria-label={label}
+      >
+        <ul
+          ref={listRef}
+          className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
+        >
           {items.map((item) => (
             <li key={item.id}>
               <a
+                className="block py-1.5"
                 href={`${base}#${item.id}`}
                 aria-current={current === item.id ? "true" : undefined}
                 onClick={() => select(item.id)}
@@ -47,7 +55,7 @@ export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
             </li>
           ))}
         </ul>
-        <span ref={markerRef} className="nav-marker" aria-hidden="true" />
+        <Marker ref={markerRef} axis="x" />
       </nav>
     </header>
   );

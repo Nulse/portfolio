@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Label } from "@/components/ui/label";
+import { Visual } from "@/components/ui/visual";
 
 export type OtherProject = {
   id: string;
@@ -71,14 +73,19 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
 
   return (
     <>
-      <ul ref={listRef} className="others-list">
+      <ul ref={listRef} className="disclosure-list">
         {projects.map((project) => {
           const isOpen = opened === project.id;
           return (
-            <li key={project.id} data-open={isOpen}>
+            <li
+              key={project.id}
+              className="border-t border-rule last:border-b"
+              data-open={isOpen}
+            >
               <h3>
                 <button
                   type="button"
+                  className="page-grid w-full cursor-pointer items-baseline gap-y-2 py-5 text-start transition-opacity duration-500 ease-soft lg:py-8"
                   aria-expanded={isOpen}
                   aria-controls={`other-${project.id}`}
                   onClick={() => setOpened(isOpen ? null : project.id)}
@@ -87,25 +94,33 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                   }}
                   onPointerLeave={() => setHovered(null)}
                 >
-                  <span className="label others-label">{project.label}</span>
-                  <span className="others-project">{project.project}</span>
-                  <span className="label others-meta">{project.meta}</span>
+                  <Label tone="muted" className="col-span-full lg:col-span-3">
+                    {project.label}
+                  </Label>
+                  <span className="disclosure-name display col-span-full text-3xl lg:col-span-5 lg:whitespace-nowrap">
+                    {project.project}
+                  </span>
+                  <Label
+                    tone="muted"
+                    className="col-span-full lg:col-span-4 lg:text-end"
+                  >
+                    {project.meta}
+                  </Label>
                 </button>
               </h3>
               <div
                 id={`other-${project.id}`}
-                className="others-panel"
+                className="disclosure-panel"
                 inert={!isOpen}
               >
-                <div className="others-panel-inner">
-                  <p>{project.body}</p>
-                  <div
-                    className="project-visual"
-                    role="img"
-                    aria-label={placeholder}
-                  >
-                    <span className="label">{placeholder}</span>
-                  </div>
+                <div className="page-grid gap-y-fluid-sm overflow-hidden *:mb-fluid-sm">
+                  <p className="col-span-full lg:col-start-4 lg:col-end-8">
+                    {project.body}
+                  </p>
+                  <Visual
+                    label={placeholder}
+                    className="col-span-full self-start lg:col-start-9 lg:-col-end-1"
+                  />
                 </div>
               </div>
             </li>
@@ -114,12 +129,12 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
       </ul>
       <div
         ref={previewRef}
-        className="others-preview"
+        className="disclosure-preview pointer-events-none fixed top-0 left-0 z-40 -mt-24 ml-8 grid aspect-16/10 w-[min(24rem,30vw)] content-between bg-page bg-linear-to-b from-surface to-surface p-4 text-muted"
         data-visible={previewed !== null}
         aria-hidden="true"
       >
-        <span className="label">{hovered?.project}</span>
-        <span className="label">{placeholder}</span>
+        <Label>{hovered?.project}</Label>
+        <Label>{placeholder}</Label>
       </div>
     </>
   );

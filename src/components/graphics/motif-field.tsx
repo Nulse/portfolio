@@ -195,7 +195,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     const noise = createNoise3D(mulberry32(seed));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const startedAt = performance.now();
-    let style = readStyle(canvas);
+    const style = readStyle(canvas);
     let impulses: Impulse[] = [];
     let lastPointer: { x: number; y: number } | null = null;
     let width = 0;
@@ -270,12 +270,6 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     });
     intersectionObserver.observe(canvas);
 
-    // Palette or layout switched from the development panel.
-    const attributeObserver = new MutationObserver(() => {
-      style = readStyle(canvas);
-    });
-    attributeObserver.observe(document.documentElement, { attributes: true });
-
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     reducedMotion.addEventListener("change", start);
 
@@ -283,7 +277,6 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      attributeObserver.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       reducedMotion.removeEventListener("change", start);
     };

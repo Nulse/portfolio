@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { Heading } from "@/components/ui/heading";
+import { Label } from "@/components/ui/label";
+import { Visual } from "@/components/ui/visual";
 
 type ProjectProps = {
   title: string;
@@ -9,27 +12,36 @@ type ProjectProps = {
   heading?: "h1" | "h3";
 };
 
-// Title and notes on the left, text on the right, the visual across the
-// full width underneath.
+// Title and notes on the left, text on the last five columns, the visual across
+// the full width underneath. Columns are counted from the end, so the text lines
+// up whether the project sits beside the rail or not.
 export function Project({
   title,
   meta,
   children,
   notes,
   placeholder,
-  heading: Heading = "h3",
+  heading = "h3",
 }: ProjectProps) {
   return (
-    <article className="project reveal">
-      <header className="project-header">
-        <Heading className="project-title">{title}</Heading>
-        <p className="label project-meta">{meta}</p>
+    <article className="page-grid reveal grid-rows-[auto_1fr] gap-y-fluid-sm">
+      <header className="col-span-full grid content-start gap-3 lg:-col-end-6">
+        <Heading as={heading} size="title">
+          {title}
+        </Heading>
+        <Label as="p" tone="muted">
+          {meta}
+        </Label>
       </header>
-      <div className="project-text">{children}</div>
-      {notes && <div className="project-notes">{notes}</div>}
-      <div className="project-visual" role="img" aria-label={placeholder}>
-        <span className="label">{placeholder}</span>
+      <div className="col-span-full grid max-w-[60ch] content-start gap-8 lg:-col-start-6 lg:row-span-2 lg:row-start-1">
+        {children}
       </div>
+      {notes && (
+        <div className="col-span-full grid max-w-[52ch] gap-3 self-start lg:-col-end-6">
+          {notes}
+        </div>
+      )}
+      <Visual label={placeholder} className="col-span-full" />
     </article>
   );
 }
@@ -38,8 +50,11 @@ type NoteProps = { label: string; children: ReactNode };
 
 export function Note({ label, children }: NoteProps) {
   return (
-    <p className="note">
-      <span className="label">{label}</span> {children}
+    <p className="text-sm text-muted">
+      <Label tone="ink" className="mr-[0.35em]">
+        {label}
+      </Label>
+      {children}
     </p>
   );
 }

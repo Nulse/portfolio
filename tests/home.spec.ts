@@ -33,10 +33,12 @@ for (const { name, path } of PAGES) {
       const summary = violations.flatMap((violation) =>
         violation.nodes
           .filter((node) => {
-            // axe reads the colour before the difference blend: what is
-            // drawn on the page is the ink colour.
-            const inHeader = String(node.ancestry).includes("body > header");
-            return !(violation.id === "color-contrast" && inHeader);
+            // axe reads the colour of the name before the difference blend:
+            // what is drawn on the page is the ink colour.
+            const isName = /body > header[^>]* > a[^>]*$/.test(
+              String(node.ancestry),
+            );
+            return !(violation.id === "color-contrast" && isName);
           })
           .map((node) => `${violation.id}: ${node.target}`),
       );
@@ -80,7 +82,9 @@ for (const { name, path } of PAGES) {
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const link = page.locator('.steps-rail a[href="#verify"]');
+  const link = page
+    .getByRole("navigation", { name: "Les quatre étapes" })
+    .getByRole("link", { name: "Vérifier" });
   await link.focus();
   await page.keyboard.press("Enter");
   await expect(link).toHaveAttribute("aria-current", "step");
@@ -91,7 +95,7 @@ test("other projects open one at a time with the keyboard", async ({
   page,
 }) => {
   await page.goto("/");
-  const buttons = page.locator(".others-list button");
+  const buttons = page.locator("#others").getByRole("button");
   await buttons.nth(0).focus();
   await page.keyboard.press("Enter");
   await expect(buttons.nth(0)).toHaveAttribute("aria-expanded", "true");

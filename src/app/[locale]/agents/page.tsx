@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import directions from "@/assets/study/directions.webp";
+import message from "@/assets/study/message.webp";
+import settings from "@/assets/study/settings.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
-import { Link } from "@/i18n/navigation";
-import directions from "../../../../public/study/directions.webp";
-import message from "../../../../public/study/message.webp";
-import settings from "../../../../public/study/settings.webp";
+import { StudySection } from "@/components/study/study-section";
+import { Heading } from "@/components/ui/heading";
+import { Label } from "@/components/ui/label";
+import { Lede } from "@/components/ui/lede";
+import { DetailList, TextList, TextRow } from "@/components/ui/rows";
+import { LinkGroup, TextLink } from "@/components/ui/text-link";
 
 type Row = { label: string; lead: string; detail: string };
 type Round = {
@@ -31,76 +36,51 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AgentsPage() {
   const t = useTranslations("Study");
+  const rounds = t.raw("agents.rounds.items") as Round[];
+  const misses = t.raw("agents.misses.items") as Miss[];
 
   return (
     <SiteChrome>
-      <article className="study shell" data-section-tone="1">
-        <header className="study-header">
-          <h1 className="section-title">{t("agents.title")}</h1>
-          <p className="lede">{t("agents.lede")}</p>
+      <article
+        className="shell grid gap-fluid-xl pt-page pb-section"
+        data-section-tone="1"
+      >
+        <header className="grid gap-fluid-md">
+          <Heading as="h1" size="section" className="max-w-[12ch]">
+            {t("agents.title")}
+          </Heading>
+          <Lede>{t("agents.lede")}</Lede>
         </header>
 
-        <section aria-labelledby="roles" className="study-section">
-          <h2 id="roles" className="facts-title">
-            {t("agents.roles.title")}
-          </h2>
-          <Rows rows={t.raw("agents.roles.items") as Row[]} />
-        </section>
+        <StudySection id="roles" title={t("agents.roles.title")}>
+          <DetailList rows={t.raw("agents.roles.items") as Row[]} />
+        </StudySection>
 
-        <section aria-labelledby="rounds" className="study-section">
-          <h2 id="rounds" className="facts-title">
-            {t("agents.rounds.title")}
-          </h2>
-          <ol className="rounds">
-            {(t.raw("agents.rounds.items") as Round[]).map((round) => (
-              <li key={round.title} className="facts-row">
-                <p className="label">{round.label}</p>
-                <div className="round-text">
-                  <h3 className="skill-lead">{round.title}</h3>
-                  <p>{round.body}</p>
-                </div>
-                {round.image && (
-                  <Image
-                    className="round-image"
-                    src={IMAGES[round.image]}
-                    alt={round.alt ?? ""}
-                    sizes="(min-width: 56rem) 70vw, 92vw"
-                  />
-                )}
-              </li>
+        <StudySection id="rounds" title={t("agents.rounds.title")}>
+          <ol className="grid gap-fluid-md">
+            {rounds.map((round) => (
+              <RoundRow key={round.title} round={round} />
             ))}
           </ol>
-        </section>
+        </StudySection>
 
-        <section aria-labelledby="misses" className="study-section">
-          <h2 id="misses" className="facts-title">
-            {t("agents.misses.title")}
-          </h2>
-          <ul className="career">
-            {(t.raw("agents.misses.items") as Miss[]).map((miss) => (
-              <li key={miss.body} className="facts-row">
-                <span className="label">{miss.label}</span>
-                <span className="career-body">{miss.body}</span>
-              </li>
+        <StudySection id="misses" title={t("agents.misses.title")}>
+          <TextList>
+            {misses.map(({ label, body }) => (
+              <TextRow key={body} label={label}>
+                {body}
+              </TextRow>
             ))}
-          </ul>
-        </section>
+          </TextList>
+        </StudySection>
 
-        <section aria-labelledby="reviewers" className="study-section">
-          <h2 id="reviewers" className="facts-title">
-            {t("agents.reviewers.title")}
-          </h2>
-          <div className="facts-row">
-            <p className="career-body">{t("agents.reviewers.body")}</p>
-          </div>
-          <Rows rows={t.raw("agents.reviewers.items") as Row[]} />
-        </section>
+        <StudySection id="reviewers" title={t("agents.reviewers.title")}>
+          <TextRow>{t("agents.reviewers.body")}</TextRow>
+          <DetailList rows={t.raw("agents.reviewers.items") as Row[]} />
+        </StudySection>
 
-        <section aria-labelledby="limits" className="study-section">
-          <h2 id="limits" className="facts-title">
-            {t("agents.limits.title")}
-          </h2>
-          <div className="limits">
+        <StudySection id="limits" title={t("agents.limits.title")}>
+          <div className="grid gap-x-gutter gap-y-12 lg:grid-cols-2">
             <List
               title={t("agents.limits.helpsTitle")}
               items={t.raw("agents.limits.helps") as string[]}
@@ -110,35 +90,51 @@ export default function AgentsPage() {
               items={t.raw("agents.limits.fails") as string[]}
             />
           </div>
-        </section>
+        </StudySection>
 
-        <p className="project-links">
-          <Link href="/">{t("back")}</Link>
-        </p>
+        <LinkGroup>
+          <TextLink href="/">{t("back")}</TextLink>
+        </LinkGroup>
       </article>
     </SiteChrome>
   );
 }
 
-function Rows({ rows }: { rows: Row[] }) {
+function RoundRow({ round }: { round: Round }) {
   return (
-    <dl className="skills">
-      {rows.map((row) => (
-        <div key={row.label} className="facts-row">
-          <dt className="label">{row.label}</dt>
-          <dd className="skill-lead">{row.lead}</dd>
-          <dd className="skill-detail">{row.detail}</dd>
-        </div>
-      ))}
-    </dl>
+    <li className="page-grid items-start gap-y-2">
+      <Label
+        as="p"
+        tone="muted"
+        className="trim-caps col-span-full lg:col-span-3"
+      >
+        {round.label}
+      </Label>
+      <div className="col-span-full grid gap-4 lg:col-start-4 lg:col-end-10">
+        <Heading as="h3" size="item" className="trim-caps">
+          {round.title}
+        </Heading>
+        <p>{round.body}</p>
+      </div>
+      {round.image && (
+        <Image
+          className="col-span-full mt-fluid-sm h-auto w-full lg:col-start-4"
+          src={IMAGES[round.image]}
+          alt={round.alt ?? ""}
+          sizes="(min-width: 56rem) 70vw, 92vw"
+        />
+      )}
+    </li>
   );
 }
 
 function List({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="limits-column">
-      <h3 className="skill-lead">{title}</h3>
-      <ul>
+    <div className="grid content-start gap-6">
+      <Heading as="h3" size="item">
+        {title}
+      </Heading>
+      <ul className="grid max-w-[46ch] gap-4">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}

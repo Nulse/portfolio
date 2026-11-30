@@ -1,0 +1,40 @@
+/* One arrow leaves the circle as the other comes in from behind, always forwards.
+   Hovering moves one property and leaving moves the other, over the same
+   distance; the one at rest goes back to zero at once, unseen, because the two
+   arrows are one step apart. Plain `translate` and `transform` do not work here:
+   Lightning CSS merges them. */
+@property --arrow-enter {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --arrow-leave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .action-mark {
+    @apply relative w-13 flex-none overflow-clip rounded-full border border-accent/45;
+    aspect-ratio: 1;
+
+    svg {
+      --arrow-leave: 3rem;
+      @apply absolute inset-0 m-auto;
+      transform: translateX(calc(var(--arrow-enter) + var(--arrow-leave)));
+      transition: --arrow-leave 0.6s var(--ease-soft);
+    }
+
+    svg:first-child {
+      inset-inline: -3rem 3rem;
+    }
+  }
+
+  .action-link:is(:hover, :focus-visible) .action-mark svg {
+    --arrow-enter: 3rem;
+    --arrow-leave: 0px;
+    transition: --arrow-enter 0.6s var(--ease-soft);
+  }
+}
