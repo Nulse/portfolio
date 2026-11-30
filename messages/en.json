@@ -28,41 +28,47 @@
     },
     "steps": {
       "title": "How I work",
-      "intro": "Understand, design, build, verify. A recent project for each step.",
-      "alsoLabel": "Other step:",
+      "intro": "Understand, design, build, verify. For each step, recent projects from my years at Unflux, a web agency.",
+      "alsoLabel": "Also:",
       "creditLabel": "With:",
       "understand": {
         "label": "Understand a domain",
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
-        "body": "SPAF tracked sick leave, disability and payroll filings with its client companies through letters and spreadsheets. In workshops with its head of digital operations and a case manager, we learned how that work is done. I then supervised the wireframes and mockups, produced with a freelance designer, and designed what each role is allowed to see.",
+        "body": "SPAF tracked sick leave, disability and payroll filings with its client companies through letters and spreadsheets. I learned how that work is done in workshops with its head of digital operations and a case manager. I then supervised the wireframes and mockups, which a freelance designer developed, and designed what each role is allowed to see.",
         "also": "build part of the visual layer in Next.js (tables, badges, combobox), delivered in June 2026.",
-        "credit": "Matthieu Guirlinger (CTO) for the API, authentication and permissions."
+        "credit": "the CTO for the API, authentication and permissions."
       },
       "design": {
         "label": "Design",
         "project": "Cockpit Medical",
         "meta": "AstraZeneca France · 2024",
-        "body": "The brief: “a fresh coat of paint” on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
+        "body": "The brief: “a coat of paint” on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
         "also": "understand a domain, through sessions with the experts.",
         "quote": "It’s beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
-        "quoteSource": "The client, AstraZeneca France, December 2024"
+        "quoteSource": "The client, AstraZeneca France, December 2024 (translated from French)"
       },
       "build": {
         "label": "Build",
         "project": "Ligier configurator",
         "meta": "Online sales · 2023, theme updated in 2026",
-        "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I built the whole visual and interactive front end, then kept the theme up to date in code through the 2026 brand colour update.",
-        "credit": "Lonsdale for the design, Matthieu Guirlinger for the architecture and microservices.",
-        "linkLabel": "See the live configurator"
+        "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I wrote almost all the styles and nearly half of the components, then moved the theme to the new brand colours in 2026.",
+        "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
+        "linkLabel": "See the live configurator",
+        "villa": {
+          "project": "Villa Beausoleil",
+          "meta": "Scroll-driven story site · 2026 · never released",
+          "body": "Art direction, narrative concept, GSAP animations and the front end of the home page. I also gave the copywriter directions so the text would follow the animations. The site was never released; the video is recorded from my local copy.",
+          "also": "design, from the concept to the art direction."
+        }
       },
       "verify": {
         "label": "Verify",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "A heavily animated events web app that also had to pass an RGAA audit (the French WCAG-based standard) by an independent firm. As the only front-end developer, working on Clint Agency’s art direction, I designed the animations to pass the audit. The first report showed that most issues came from the content: I fixed it and trained the contributors. Compliance went from 44.4% to 69.8% between the two audits.",
+        "body": "A heavily animated events web app, audited against the RGAA (the French WCAG-based standard) by an independent firm. In sole charge of the visual layer, performance and accessibility, on Clint Agency’s art direction, I designed the animations with that audit in mind. The first report showed that most issues came from the content: I fixed that content and guided the contributors. Overall compliance went from 44.4% to 69.8% between the two audits; the site is declared partially compliant.",
         "also": "build the GSAP animations and the app’s visual layer.",
-        "credit": "Clint Agency for the art direction.",
+        "credit": "Clint Agency for the art direction, a colleague for the architecture and back end.",
         "linkLabel": "Read the accessibility statement (in French)"
       },
       "caseStudyLabel": "Read the case study",
@@ -71,7 +77,7 @@
     },
     "agents": {
       "title": "Designing and building with AI agents",
-      "body": "What I hand to them, what I decide, how I check their work. This site is the example: the case study follows how it was made, from the first tries to the launch.",
+      "body": "What I delegate to them, what I decide, how I check their work. This site is the example: the case study tells how it was made, failed attempts included.",
       "linkLabel": "Read the case study of this site"
     },
     "ludotheque": {
@@ -82,11 +88,6 @@
     },
     "others": {
       "title": "Other projects",
-      "villa": {
-        "project": "Villa Beausoleil",
-        "meta": "Scroll-driven story site · 2026 · never released",
-        "body": "Art direction, narrative concept, GSAP animations and front end: all mine. I also gave the copywriter directions so the text would follow the animations. The site was never released; the video is recorded from my local copy."
-      },
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
@@ -131,7 +132,7 @@
       "items": [
         {
           "years": "2015 – 2026",
-          "body": "Senior front-end developer, Unflux, web agency in Paris, permanent contract, remote from Annecy"
+          "body": "Senior front-end developer, Unflux, web agency in Paris, permanent contract. Remote since 2019, from a coworking space in Annecy"
         },
         {
           "years": "2010 – 2015",
@@ -143,7 +144,7 @@
         },
         {
           "years": "2013",
-          "body": "Licence professionnelle (bachelor’s level) in web and mobile development, Université de Cergy-Pontoise"
+          "body": "Licence professionnelle (bachelor’s level) in web and mobile web development, Université de Cergy-Pontoise"
         }
       ],
       "cv": "Request my CV",
@@ -156,5 +157,144 @@
       "location": "I live in the Annecy and Geneva area."
     },
     "skipLink": "Skip to content"
+  },
+  "Study": {
+    "back": "Back to the home page",
+    "pending": "This case study is being written.",
+    "agents": {
+      "title": "This site, made with AI agents",
+      "description": "What I decided, what I turned down, what the agents got wrong and how I saw it.",
+      "lede": "I directed, Claude Code wrote the code. Here is what I decided, what I turned down, and what the agents got wrong.",
+      "roles": {
+        "title": "Who does what",
+        "items": [
+          {
+            "label": "Me",
+            "lead": "I decide",
+            "detail": "The goal, the facts about my projects, the choice at each round, what to turn down, the final wording."
+          },
+          {
+            "label": "Claude Code",
+            "lead": "It writes",
+            "detail": "The code, the variants, the first drafts of the texts, the checks in the browser."
+          },
+          {
+            "label": "The checks",
+            "lead": "They measure",
+            "detail": "Types, lint, matching languages, dead code and styles, accessibility, links, overflow, keyboard. One command."
+          },
+          {
+            "label": "The reviewers",
+            "lead": "They judge",
+            "detail": "Three agents that did not write the code and see only what their role requires."
+          }
+        ]
+      },
+      "rounds": {
+        "title": "Five rounds",
+        "items": [
+          {
+            "label": "28 November",
+            "title": "Three directions",
+            "body": "Three complete themes, on the real text, to choose from in the browser. I turned down the cut-out portrait, a motif that was too simple, and grain and animations so faint nobody could see them.",
+            "image": "directions",
+            "alt": "Second of the first three directions, on a dark background"
+          },
+          {
+            "label": "28 November",
+            "title": "Separate settings",
+            "body": "My feedback was about parts of each direction. The choice became a panel of independent settings: typeface, palette, photo, layout. I could keep the typeface of one and the composition of another.",
+            "image": "settings",
+            "alt": "The opening with another typeface, another palette and the name very large over the photo"
+          },
+          {
+            "label": "29 November",
+            "title": "The message before the name",
+            "body": "My name in giant letters told nobody anything: the sentence became the title. I turned down a chapter layout that moved all over the place. For the navigation marker I suggested FLIP; we kept its principle, measure then animate only transform.",
+            "image": "message",
+            "alt": "The opening with three lines of work as the title, on a clay pink background"
+          },
+          {
+            "label": "30 November",
+            "title": "The right job first",
+            "body": "“Design engineer” moved to the front. I had wording that sounded like a contractor’s pitch removed, along with a title that promised more than the project showed and a sentence you had to read three times."
+          },
+          {
+            "label": "30 November",
+            "title": "Checking differently",
+            "body": "Mistakes were getting past the tests. I had a check command added, then separate reviewers."
+          }
+        ]
+      },
+      "misses": {
+        "title": "What the agents got wrong",
+        "items": [
+          {
+            "label": "Seen by me",
+            "body": "Washed-out grain: the filter was computing in the wrong colour space."
+          },
+          {
+            "label": "Seen by me",
+            "body": "A title set over the photo, unreadable."
+          },
+          {
+            "label": "Seen by me",
+            "body": "A section title that promised more than the project showed."
+          },
+          {
+            "label": "Seen by the tests",
+            "body": "A motif that caused horizontal scrolling, invisible in the screenshots."
+          },
+          {
+            "label": "False alarm",
+            "body": "A contrast defect that was not one: the tool cannot read a blend mode."
+          },
+          {
+            "label": "Seen by a reviewer",
+            "body": "“Only front-end developer” on a project where others wrote code."
+          },
+          {
+            "label": "Seen by the agent",
+            "body": "A sentence I had approved, contradicted by the git history before it was published."
+          }
+        ]
+      },
+      "reviewers": {
+        "title": "Reviewers that did not write the code",
+        "body": "An agent is a poor judge of its own work. A checklist drawn from what I had rejected went to an agent that was seeing the site for the first time. A second one played a recruiter who only knows the job ad. A third compared every sentence with my project notes.",
+        "items": [
+          {
+            "label": "Art direction",
+            "lead": "12 defects found",
+            "detail": "Eight fixed right away, including a menu that covered the text on mobile. One rejected: I liked the effect."
+          },
+          {
+            "label": "Facts",
+            "lead": "14 points to fix",
+            "detail": "Two of them credited me with other developers’ work. No test could have seen them."
+          },
+          {
+            "label": "Simulated recruiter",
+            "lead": "Would not have called me",
+            "detail": "Too many pages announced and not written. This is one of them."
+          }
+        ]
+      },
+      "limits": {
+        "title": "Where it helps, where it does not",
+        "helpsTitle": "It helps to",
+        "helps": [
+          "Compare variants in the real page, with the real text, instead of mockups.",
+          "Keep two languages in step, clean up dead code, write the tests.",
+          "Review with fresh eyes, as long as the reviewer did not write what it reviews."
+        ],
+        "failsTitle": "It does not help to",
+        "fails": [
+          "Know what is true about me: that takes a written source, and someone to contradict it.",
+          "Judge its own work: most of the mistakes listed above passed the checks in place at the time.",
+          "Stop: without instructions, an agent adds an effect, an adjective, a section."
+        ]
+      }
+    }
   }
 }

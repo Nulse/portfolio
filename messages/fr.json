@@ -28,22 +28,22 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier. Un projet récent pour chaque étape.",
-      "alsoLabel": "Autre étape :",
+      "intro": "Comprendre, concevoir, construire, vérifier. Pour chaque étape, des projets récents menés en agence, chez Unflux.",
+      "alsoLabel": "Aussi :",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
-        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l’invalidité et les déclarations sociales par courrier et par tableurs. En ateliers avec son responsable des opérations numériques et un gestionnaire, nous avons appris ce métier. J’ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
+        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l’invalidité et les déclarations sociales par courrier et par tableurs. J’ai appris ce métier en ateliers, avec son responsable des opérations numériques et un gestionnaire. J’ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
         "also": "construire une partie de la couche visuelle en Next.js (tableaux, badges, combobox), livrée en juin 2026.",
-        "credit": "Matthieu Guirlinger (CTO) pour l’API, l’authentification et les droits."
+        "credit": "le CTO pour l’API, l’authentification et les droits."
       },
       "design": {
         "label": "Concevoir",
         "project": "Cockpit Medical",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « un coup de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
+        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
         "also": "comprendre un métier, au fil des séances avec les experts.",
         "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
@@ -52,17 +52,23 @@
         "label": "Construire",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne · 2023, thème mis à jour en 2026",
-        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l’agence Lonsdale, j’ai construit tout le front visuel et interactif, puis tenu le thème à jour en code jusqu’aux nouvelles couleurs de marque en 2026.",
-        "credit": "Lonsdale pour le design, Matthieu Guirlinger pour l’architecture et les microservices.",
-        "linkLabel": "Voir le configurateur en ligne"
+        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l’agence Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants, puis passé le thème aux nouvelles couleurs de marque en 2026.",
+        "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
+        "linkLabel": "Voir le configurateur en ligne",
+        "villa": {
+          "project": "Villa Beausoleil",
+          "meta": "Site en récit animé · 2026 · jamais mis en ligne",
+          "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale.",
+          "also": "concevoir, du concept à la direction artistique."
+        }
       },
       "verify": {
         "label": "Vérifier",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application web d’événements très animée, qui devait aussi passer l’audit RGAA d’un cabinet indépendant. Seul développeur front sur la direction artistique de Clint Agency, j’ai conçu les animations pour qu’elles passent l’audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : je les ai corrigés et j’ai formé les contributeurs. Le taux de conformité est passé de 44,4 % à 69,8 % entre les deux audits.",
+        "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
         "also": "construire les animations GSAP et la couche visuelle de l’application.",
-        "credit": "Clint Agency pour la direction artistique.",
+        "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
         "linkLabel": "Lire la déclaration d’accessibilité"
       },
       "caseStudyLabel": "Lire l’étude de cas",
@@ -71,7 +77,7 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas suit sa fabrication, des premiers essais à la mise en ligne.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site"
     },
     "ludotheque": {
@@ -82,11 +88,6 @@
     },
     "others": {
       "title": "Autres projets",
-      "villa": {
-        "project": "Villa Beausoleil",
-        "meta": "Site en récit animé · 2026 · jamais mis en ligne",
-        "body": "Direction artistique, concept narratif, animations GSAP et front : tout est de moi. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale."
-      },
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
@@ -131,7 +132,7 @@
       "items": [
         {
           "years": "2015 – 2026",
-          "body": "Développeur front-end senior, Unflux, agence web à Paris, en CDI et en télétravail depuis Annecy"
+          "body": "Développeur front-end senior, Unflux, agence web à Paris, en CDI. En télétravail depuis 2019, dans un coworking à Annecy"
         },
         {
           "years": "2010 – 2015",
@@ -143,7 +144,7 @@
         },
         {
           "years": "2013",
-          "body": "Licence professionnelle développement web et mobile, Université de Cergy-Pontoise"
+          "body": "Licence professionnelle développement web et web mobile, Université de Cergy-Pontoise"
         }
       ],
       "cv": "Demander mon CV",
@@ -156,5 +157,144 @@
       "location": "Je vis dans la région d’Annecy et de Genève."
     },
     "skipLink": "Aller au contenu"
+  },
+  "Study": {
+    "back": "Retour à l’accueil",
+    "pending": "Étude de cas en cours d’écriture.",
+    "agents": {
+      "title": "Ce site, fait avec des agents IA",
+      "description": "Ce que j’ai décidé, ce que j’ai refusé, ce que les agents ont raté et comment je l’ai vu.",
+      "lede": "J’ai dirigé, Claude Code a écrit le code. Voici ce que j’ai décidé, ce que j’ai refusé, et ce que les agents ont raté.",
+      "roles": {
+        "title": "Qui fait quoi",
+        "items": [
+          {
+            "label": "Moi",
+            "lead": "Je décide",
+            "detail": "Le but, les faits sur mes projets, le choix à chaque tour, les refus, la formulation finale."
+          },
+          {
+            "label": "Claude Code",
+            "lead": "Il écrit",
+            "detail": "Le code, les variantes, les premiers jets des textes, les vérifications dans le navigateur."
+          },
+          {
+            "label": "Les contrôles",
+            "lead": "Ils mesurent",
+            "detail": "Types, lint, parité des langues, code et styles morts, accessibilité, liens, débordements, clavier. Une seule commande."
+          },
+          {
+            "label": "Les relecteurs",
+            "lead": "Ils jugent",
+            "detail": "Trois agents qui n’ont pas écrit le code et ne voient que ce que leur rôle demande."
+          }
+        ]
+      },
+      "rounds": {
+        "title": "Cinq tours",
+        "items": [
+          {
+            "label": "28 novembre",
+            "title": "Trois directions",
+            "body": "Trois thèmes complets, sur le vrai texte, à choisir dans le navigateur. J’ai refusé le portrait détouré, un motif trop simple, un grain et des animations si discrets qu’on ne les voyait pas.",
+            "image": "directions",
+            "alt": "Deuxième des trois premières directions, sur fond sombre"
+          },
+          {
+            "label": "28 novembre",
+            "title": "Des réglages séparés",
+            "body": "Mes retours portaient sur des morceaux de chaque direction. Le choix est devenu un panneau de réglages indépendants : police, palette, photo, présentation. J’ai pu garder la police de l’une et la composition d’une autre.",
+            "image": "settings",
+            "alt": "L’accueil avec une autre police, une autre palette et le nom en très grand sur la photo"
+          },
+          {
+            "label": "29 novembre",
+            "title": "Le message avant le nom",
+            "body": "Mon nom en géant n’apprenait rien à personne : la phrase est devenue le titre. J’ai refusé une présentation en chapitres qui bougeait partout. Pour le trait de navigation, j’ai proposé FLIP ; on en a gardé le principe, mesurer puis n’animer que transform.",
+            "image": "message",
+            "alt": "L’accueil avec trois métiers en titre, sur fond rose argile"
+          },
+          {
+            "label": "30 novembre",
+            "title": "Le bon métier en premier",
+            "body": "« Design engineer » est passé devant. J’ai fait retirer un vocabulaire de prestataire, un titre qui promettait plus que le projet ne montrait, et une phrase qu’il fallait lire trois fois."
+          },
+          {
+            "label": "30 novembre",
+            "title": "Vérifier autrement",
+            "body": "Les erreurs passaient entre les mailles des tests. J’ai fait ajouter une commande de contrôle, puis des relecteurs séparés."
+          }
+        ]
+      },
+      "misses": {
+        "title": "Ce que les agents ont raté",
+        "items": [
+          {
+            "label": "Vu par moi",
+            "body": "Un grain délavé : le filtre calculait dans le mauvais espace de couleur."
+          },
+          {
+            "label": "Vu par moi",
+            "body": "Un titre posé sur la photo, illisible."
+          },
+          {
+            "label": "Vu par moi",
+            "body": "Un titre de section qui promettait plus que le projet ne montrait."
+          },
+          {
+            "label": "Vu par les tests",
+            "body": "Un motif qui créait un défilement horizontal, invisible sur les captures."
+          },
+          {
+            "label": "Fausse alerte",
+            "body": "Un défaut de contraste annoncé à tort : l’outil ne sait pas lire un mode de fusion."
+          },
+          {
+            "label": "Vu par un relecteur",
+            "body": "« Seul développeur front » sur un projet où d’autres ont écrit du code."
+          },
+          {
+            "label": "Vu par l’agent",
+            "body": "Une phrase que j’avais validée, contredite par l’historique git avant sa publication."
+          }
+        ]
+      },
+      "reviewers": {
+        "title": "Des relecteurs qui n’ont pas écrit le code",
+        "body": "Un agent juge mal son propre travail. Une grille tirée de mes refus est allée à un agent qui découvrait le site. Un deuxième a joué un recruteur qui ne connaît que l’annonce. Un troisième a comparé chaque phrase à mes notes de projet.",
+        "items": [
+          {
+            "label": "Direction artistique",
+            "lead": "12 défauts relevés",
+            "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
+          },
+          {
+            "label": "Faits",
+            "lead": "14 points à corriger",
+            "detail": "Dont deux phrases qui m’attribuaient le travail d’autres développeurs. Aucun test n’aurait pu les voir."
+          },
+          {
+            "label": "Recruteur simulé",
+            "lead": "Il ne m’appelait pas",
+            "detail": "Trop de pages annoncées et pas écrites. Celle-ci en fait partie."
+          }
+        ]
+      },
+      "limits": {
+        "title": "Où ça aide, où ça n’aide pas",
+        "helpsTitle": "Ça aide à",
+        "helps": [
+          "Comparer des variantes dans la vraie page, avec le vrai texte, au lieu de maquettes.",
+          "Tenir deux langues, nettoyer le code mort, écrire les tests.",
+          "Relire avec un œil neuf, si le relecteur n’a pas écrit ce qu’il relit."
+        ],
+        "failsTitle": "Ça n’aide pas à",
+        "fails": [
+          "Savoir ce qui est vrai sur moi : il faut une source écrite, et quelqu’un pour la contredire.",
+          "Juger son propre travail : la plupart des erreurs listées plus haut passaient les vérifications du moment.",
+          "S’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
+        ]
+      }
+    }
   }
 }

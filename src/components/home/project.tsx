@@ -6,6 +6,7 @@ type ProjectProps = {
   children: ReactNode;
   notes?: ReactNode;
   placeholder: string;
+  heading?: "h1" | "h3";
 };
 
 // Title and notes on the left, text on the right, the visual across the
@@ -16,11 +17,12 @@ export function Project({
   children,
   notes,
   placeholder,
+  heading: Heading = "h3",
 }: ProjectProps) {
   return (
     <article className="project reveal">
       <header className="project-header">
-        <h3 className="project-title">{title}</h3>
+        <Heading className="project-title">{title}</Heading>
         <p className="label project-meta">{meta}</p>
       </header>
       <div className="project-text">{children}</div>

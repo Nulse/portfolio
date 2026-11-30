@@ -8,11 +8,6 @@ export const VARIANT_AXES = {
     label: "Palette",
     options: { brume: "Brume safran", marine: "Crème marine" },
   },
-  action: {
-    param: "a",
-    label: "Boutons",
-    options: { trait: "Trait", disque: "Disque" },
-  },
 } as const;
 
 export type Axis = keyof typeof VARIANT_AXES;

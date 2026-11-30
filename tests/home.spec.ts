@@ -1,26 +1,21 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = [
-  { locale: "fr", path: "/" },
-  { locale: "en", path: "/en" },
-];
+const SLUGS = ["", "agents", "cockpit-medical", "archie"];
+const PAGES = SLUGS.flatMap((slug) => [
+  { name: `fr/${slug}`, path: `/${slug}` },
+  { name: `en/${slug}`, path: `/en/${slug}`.replace(/\/$/, "") },
+]);
 const WIDTHS = [375, 768, 1440, 1920];
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-// Pages linked from the home page but not written yet. Empty before launch.
-const PENDING_PAGES = ["/cockpit-medical", "/archie", "/fabrication"];
-
-for (const { locale, path } of PAGES) {
+for (const { name, path } of PAGES) {
   for (const width of WIDTHS) {
-    test(`${locale} at ${width}px fits and passes axe`, async ({ page }) => {
+    test(`${name} at ${width}px fits and passes axe`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("console", (message) => {
-        // Prefetch of a page that does not exist yet.
-        if (message.type() === "error" && !message.text().includes("404")) {
-          errors.push(message.text());
-        }
+        if (message.type() === "error") errors.push(message.text());
       });
 
       await page.setViewportSize({ width, height: 900 });
@@ -49,13 +44,13 @@ for (const { locale, path } of PAGES) {
       expect(errors).toEqual([]);
 
       await page.screenshot({
-        path: `.verify/${locale}-${width}.png`,
+        path: `.verify/${name.replaceAll("/", "-")}-${width}.png`,
         fullPage: true,
       });
     });
   }
 
-  test(`${locale} links`, async ({ page, request, baseURL }) => {
+  test(`${name} links`, async ({ page, request, baseURL }) => {
     await page.goto(path);
     const links = await page.locator("a[href]").evaluateAll((nodes) =>
       nodes.map((node) => ({
@@ -73,10 +68,10 @@ for (const { locale, path } of PAGES) {
       } else if (href.startsWith("#")) {
         await expect(page.locator(href), `${href} exists`).toHaveCount(1);
       } else if (href.startsWith("/")) {
-        const name = href.replace(/^\/en(?=\/)/, "");
-        if (PENDING_PAGES.includes(name)) continue;
         const response = await request.get(`${baseURL}${href}`);
         expect(response.status(), href).toBe(200);
+        const id = new URL(href, baseURL).hash.slice(1);
+        if (id) expect(await response.text(), href).toContain(`id="${id}"`);
       }
     }
   });

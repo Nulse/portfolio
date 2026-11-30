@@ -1,11 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Exploration stage: two axes left, set on <html> by the development panel:
- *   data-palette  colours (three tones per palette for the section fades)
- *   data-action   mark of the main links
- * Once the choices are made, the chosen values become the defaults and the
- * other blocks go.
+ * Exploration stage: one axis left, set on <html> by the development panel:
+ *   data-palette  colours (two tones per palette for the section fades)
+ * Once the choice is made, it becomes the default and the other block goes.
  */
 
 /* ---------- Shared tokens ---------- */
@@ -42,8 +40,7 @@
 :root,
 html[data-palette="brume"] {
   --tone-1: #e6ebeb;
-  --tone-2: #dbe3e4;
-  --tone-3: #f0ece0;
+  --tone-2: #f0ece0;
   --ink: #182427;
   --muted: #4d5c60;
   --accent: #d98a00;
@@ -57,8 +54,7 @@ html[data-palette="brume"] {
 /* Desaturated cream, navy as the only ink. */
 html[data-palette="marine"] {
   --tone-1: #f3ede0;
-  --tone-2: #ebe5d8;
-  --tone-3: #e4e6ec;
+  --tone-2: #e4e6ec;
   --ink: #112378;
   --muted: #4a568f;
   --accent: #112378;
@@ -77,10 +73,6 @@ html[data-palette="marine"] {
 
 html[data-tone="2"] {
   --page-bg: var(--tone-2);
-}
-
-html[data-tone="3"] {
-  --page-bg: var(--tone-3);
 }
 
 /* ---------- Base ---------- */
@@ -284,68 +276,37 @@ main {
   line-height: 1.2;
 }
 
+/* A thin circle: the arrow leaves, and comes back from behind. */
 .action-mark {
   position: relative;
   flex: none;
-}
-
-/* Trait: the accent bar of the rail, laid flat. It stretches and pushes the
-   label. */
-html[data-action="trait"] .action-mark {
-  width: 2.5rem;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left;
-  transition: transform 0.6s var(--ease-out);
-}
-
-html[data-action="trait"] .action-mark svg {
-  display: none;
-}
-
-html[data-action="trait"] .action-label {
-  transition: transform 0.6s var(--ease-out);
-}
-
-html[data-action="trait"] .action:is(:hover, :focus-visible) .action-mark {
-  transform: scaleX(1.6);
-}
-
-html[data-action="trait"] .action:is(:hover, :focus-visible) .action-label {
-  transform: translateX(1.5rem);
-}
-
-/* Disque: an accent disc, the arrow leaves and comes back from behind. */
-html[data-action="disque"] .action-mark {
   width: 3.25rem;
   aspect-ratio: 1;
   overflow: clip;
+  border: 1px solid var(--accent);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  transition: transform 0.6s var(--ease-out);
 }
 
-html[data-action="disque"] .action[data-direction="down"] .action-mark {
+.action[data-direction="down"] .action-mark {
   rotate: 90deg;
 }
 
-html[data-action="disque"] .action-mark svg {
+.action-mark svg {
   position: absolute;
   inset: 0;
   margin: auto;
   transition: transform 0.6s var(--ease-out);
 }
 
-html[data-action="disque"] .action-mark svg:first-child {
+.action-mark svg:first-child {
   transform: translateX(-3rem);
 }
 
-html[data-action="disque"] .action:is(:hover, :focus-visible) svg:first-child {
+.action:is(:hover, :focus-visible) svg:first-child {
   transform: none;
 }
 
-html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
+.action:is(:hover, :focus-visible) svg:last-child {
   transform: translateX(3rem);
 }
 
@@ -383,32 +344,52 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
 }
 
 .site-nav {
+  position: relative;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.site-nav ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 2rem;
 }
 
 .site-nav a {
-  position: relative;
   display: block;
   padding-block: 0.35rem;
 }
 
-.site-nav a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--header-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s var(--ease-out);
+/* The links leave while reading down; the keyboard brings them back. */
+.site-header[data-reading="true"] .site-nav:not(:has(:focus-visible)) {
+  opacity: 0;
 }
 
-.site-nav a:hover::after,
-.site-nav a[aria-current="true"]::after {
-  transform: scaleX(1);
+.site-header[data-reading="true"] .site-nav:not(:has(:focus-visible)) a {
+  pointer-events: none;
+}
+
+/* 1px wide: scaleX is the width of the current link, in pixels. */
+.nav-marker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  background: var(--header-accent);
   transform-origin: left;
+}
+
+.rail-marker,
+.nav-marker {
+  opacity: 0;
+  transition:
+    transform 0.55s cubic-bezier(0.65, 0, 0.15, 1),
+    opacity 0.3s var(--ease-out);
+  will-change: transform;
+}
+
+:is(.rail-marker, .nav-marker)[data-visible="true"] {
+  opacity: 1;
 }
 
 /* ---------- Hero ---------- */
@@ -602,8 +583,6 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   height: 1px;
   background: var(--accent);
   transform-origin: top;
-  transition: transform 0.55s cubic-bezier(0.65, 0, 0.15, 1);
-  will-change: transform;
 }
 
 /* ---------- Projects ---------- */
@@ -919,7 +898,13 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
-  align-items: baseline;
+  align-items: start;
+}
+
+/* Three sizes on one row: trimmed to the capitals, their tops line up. */
+.facts-row > :is(.label, .skill-lead, .skill-detail, .career-body, .round-text),
+.round-text > .skill-lead {
+  text-box: trim-start cap alphabetic;
 }
 
 .facts-row .label {
@@ -928,10 +913,13 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
 }
 
 .skill-lead {
-  grid-column: 4 / span 5;
   font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   line-height: 1.12;
   text-wrap: balance;
+}
+
+.facts-row > .skill-lead {
+  grid-column: 4 / span 5;
 }
 
 .skill-detail {
@@ -962,7 +950,6 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   display: grid;
   gap: 2rem;
   padding-block: var(--space-section);
-  overflow: clip;
 }
 
 .contact > * {
@@ -973,13 +960,17 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   --motif-x: 0.6;
   --motif-y: 0.55;
   position: absolute;
-  top: 0;
-  right: -28%;
-  width: min(62rem, 80vw);
-  height: 100%;
+  top: 4%;
+  right: 0;
+  width: min(44rem, 48%);
+  height: 92%;
   color: var(--lines);
-  -webkit-mask-image: radial-gradient(closest-side, black 50%, transparent);
-  mask-image: radial-gradient(closest-side, black 50%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, black 45%, transparent);
+  mask-image: radial-gradient(closest-side, black 45%, transparent);
+}
+
+.contact .lede {
+  max-width: 29ch;
 }
 
 .contact-email {
@@ -1002,6 +993,67 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
 .contact-links {
   display: flex;
   gap: 2rem;
+}
+
+/* ---------- Case studies ---------- */
+.study {
+  display: grid;
+  gap: clamp(5rem, 10vw, 9rem);
+  padding-block: clamp(9rem, 16vw, 14rem) var(--space-section);
+}
+
+.study-header {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.study-header .section-title {
+  max-width: 12ch;
+}
+
+.study-section {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.study-section .facts-title {
+  max-width: 18ch;
+}
+
+.rounds {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.round-text {
+  grid-column: 4 / span 6;
+  display: grid;
+  gap: 1rem;
+}
+
+.round-image {
+  grid-column: 4 / -1;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 3rem var(--gutter);
+}
+
+.limits-column {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.limits-column ul {
+  display: grid;
+  gap: 1rem;
+  max-width: 46ch;
 }
 
 /* ---------- Scroll reveal (CSS only, where supported) ---------- */
@@ -1038,9 +1090,11 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   .agents-intro .section-title,
   .agents-text,
   .facts-row .label,
-  .skill-lead,
+  .facts-row > .skill-lead,
   .skill-detail,
   .career-body,
+  .round-text,
+  .round-image,
   .facts-action .action,
   .steps-list,
   .others-label,
@@ -1063,8 +1117,15 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   }
 
   .site-nav {
-    column-gap: 1.1rem;
     letter-spacing: 0.08em;
+  }
+
+  .site-nav ul {
+    column-gap: 1.1rem;
+  }
+
+  .site-header[data-reading="true"] .site-nav {
+    opacity: 1;
   }
 
   .facts-row,
@@ -1073,9 +1134,10 @@ html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
   }
 
   .contact .contact-motif {
-    top: 55%;
-    right: -35%;
-    height: 45%;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 40%;
   }
 
   .step-label {
