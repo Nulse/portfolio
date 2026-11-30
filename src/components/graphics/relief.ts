@@ -1,12 +1,13 @@
 import { elevation, type Field, type Layer } from "./field";
+import { settings } from "./settings";
 
 const CELL = 7;
-const LEVELS = 34;
 const LOWEST = -0.9;
 const RANGE = 2.4;
 
 // Contour lines, by marching squares.
 export function relief(field: Field): Layer[] {
+  const { levels, thickEvery } = settings;
   const columns = Math.ceil(field.width / CELL) + 1;
   const rows = Math.ceil(field.height / CELL) + 1;
   const values = new Float32Array(columns * rows);
@@ -22,7 +23,7 @@ export function relief(field: Field): Layer[] {
 
   const thin = new Path2D();
   const thick = new Path2D();
-  const levelOf = (value: number) => ((value - LOWEST) / RANGE) * LEVELS;
+  const levelOf = (value: number) => ((value - LOWEST) / RANGE) * levels;
 
   for (let row = 0; row < rows - 1; row++) {
     for (let column = 0; column < columns - 1; column++) {
@@ -34,19 +35,29 @@ export function relief(field: Field): Layer[] {
       // Only the levels that cross this cell.
       const first = Math.max(0, Math.ceil(levelOf(Math.min(a, b, c, d))));
       const last = Math.min(
-        LEVELS - 1,
+        levels - 1,
         Math.floor(levelOf(Math.max(a, b, c, d))),
       );
       for (let level = first; level <= last; level++) {
-        const threshold = LOWEST + (level / LEVELS) * RANGE;
-        const path = level % 5 === 0 ? thick : thin;
+        const threshold = LOWEST + (level / levels) * RANGE;
+        const path = level % thickEvery === 0 ? thick : thin;
         crossCell(path, column * CELL, row * CELL, [a, b, c, d], threshold);
       }
     }
   }
   return [
-    { path: thin, weight: 1, opacity: 1 },
-    { path: thick, weight: 2, opacity: 1 },
+    {
+      path: thin,
+      color: settings.thinColor,
+      weight: settings.thinWeight,
+      opacity: settings.thinOpacity,
+    },
+    {
+      path: thick,
+      color: settings.thickColor,
+      weight: settings.thickWeight,
+      opacity: settings.thickOpacity,
+    },
   ];
 }
 

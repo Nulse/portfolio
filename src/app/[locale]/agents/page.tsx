@@ -31,7 +31,11 @@ const IMAGES: Record<string, StaticImageData> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.agents");
-  return { title: t("title"), description: t("description") };
+  const home = await getTranslations("Home");
+  return {
+    title: `${t("title")} · ${home("hero.name")}`,
+    description: t("description"),
+  };
 }
 
 export default function AgentsPage() {

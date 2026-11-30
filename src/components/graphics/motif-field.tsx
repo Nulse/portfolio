@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
-import type { Field, Layer, Pointer } from "./field";
+import type { Pointer } from "./field";
 import { relief } from "./relief";
-import { WIREFRAME_NAMES, wireframe } from "./wireframes";
+import { settings } from "./settings";
 
 // Motif drawn on a canvas, with a slow drift and a light answer to the pointer.
 // Frozen under prefers-reduced-motion, paused off screen. Its colour is the CSS
@@ -14,11 +14,6 @@ import { WIREFRAME_NAMES, wireframe } from "./wireframes";
 type MotifFieldProps = { className?: string; seed?: number };
 
 const IDLE_INTERVAL = 1000 / 30;
-const DRIFT_SPEED = 0.03;
-
-// Time for the eased pointer to cover two thirds of the way, in milliseconds.
-const FOLLOW_TIME = 220;
-const PRESENCE_TIME = 420;
 
 function mulberry32(seed: number) {
   let state = seed;
@@ -40,14 +35,12 @@ function readStyle(canvas: HTMLCanvasElement) {
     fraction("--motif-x"),
     fraction("--motif-y"),
   ];
-  return { color: computed.color, focus };
-}
-
-// On trial: chosen in the development panel.
-function layersOf(field: Field): Layer[] {
-  const { motif } = document.documentElement.dataset;
-  const name = WIREFRAME_NAMES.find((candidate) => candidate === motif);
-  return name ? wireframe(name, field) : relief(field);
+  // A canvas knows no custom property: `var(--color-ink)` is read here.
+  const resolve = (color: string) => {
+    const name = /^var\((.+)\)$/.exec(color)?.[1];
+    return name ? computed.getPropertyValue(name) : color;
+  };
+  return { resolve, focus };
 }
 
 export function MotifField({ className, seed = 7 }: MotifFieldProps) {
@@ -68,19 +61,17 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     let visible = false;
     let frame = 0;
     let lastDraw = startedAt;
+    let time = 0;
 
-    const draw = (now: number) => {
-      const { color, focus } = readStyle(canvas);
-      const time = reducedMotion.matches
-        ? 0
-        : ((now - startedAt) / 1000) * DRIFT_SPEED;
+    const draw = () => {
+      const { resolve, focus } = readStyle(canvas);
       const field = { width, height, time, noise, focus, pointer };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.lineCap = "round";
-      ctx.strokeStyle = color;
-      for (const { path, weight, opacity } of layersOf(field)) {
+      for (const { path, color, weight, opacity } of relief(field)) {
+        ctx.strokeStyle = resolve(color);
         ctx.lineWidth = weight;
         ctx.globalAlpha = opacity;
         ctx.stroke(path);
@@ -90,12 +81,12 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
 
     // Damped towards the real pointer, at the same speed on every screen.
     const follow = (elapsed: number) => {
-      const step = 1 - Math.exp(-elapsed / FOLLOW_TIME);
+      const step = 1 - Math.exp(-elapsed / settings.followTime);
       pointer.x += (target.x - pointer.x) * step;
       pointer.y += (target.y - pointer.y) * step;
       pointer.presence +=
         ((target.inside ? 1 : 0) - pointer.presence) *
-        (1 - Math.exp(-elapsed / PRESENCE_TIME));
+        (1 - Math.exp(-elapsed / settings.presenceTime));
     };
 
     const loop = (now: number) => {
@@ -105,13 +96,14 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       if (idle && elapsed < IDLE_INTERVAL) return;
       lastDraw = now;
       follow(Math.min(elapsed, 100));
-      draw(now);
+      time += (Math.min(elapsed, 100) / 1000) * settings.speed;
+      draw();
     };
 
     const start = () => {
       cancelAnimationFrame(frame);
       if (!visible) return;
-      if (reducedMotion.matches) draw(startedAt);
+      if (reducedMotion.matches) draw();
       else frame = requestAnimationFrame(loop);
     };
 
@@ -121,7 +113,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       height = canvas.clientHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      draw(performance.now());
+      draw();
     };
 
     const onPointerMove = (event: PointerEvent) => {

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Aurélien Ravier, design engineer and senior front-end developer",
-    "description": "I get to know a line of work from the inside, then turn it into an interface that I design and build, now with AI agents."
+    "description": "Design engineer and senior front-end developer, Annecy and Geneva area. I design product interfaces and build them with AI agents."
   },
   "Home": {
     "hero": {
@@ -9,7 +9,7 @@
       "role": "Design engineer",
       "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
-      "taglineLead": "I learn the work<all></all> from the inside,<sens></sens> then<puis></puis> turn it<jele></jele> into<sens></sens> an interface.",
+      "taglineLead": "I learn a line of work<line></line> from the inside, then<line></line> turn it into an interface.",
       "taglineTail": "I now design and build with AI agents: they write the code, I check and I decide.",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
