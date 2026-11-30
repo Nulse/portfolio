@@ -1,22 +1,27 @@
 {
   "Metadata": {
-    "title": "Aurélien Ravier, développeur front-end senior et design engineer",
+    "title": "Aurélien Ravier, design engineer et développeur front-end senior",
     "description": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface, que je conçois et construis aujourd’hui avec des agents IA."
   },
   "Home": {
     "hero": {
       "name": "Aurélien Ravier",
-      "role": "Développeur front-end senior / Design engineer",
-      "location": "Genève et Annecy",
       "portraitAlt": "Portrait d’Aurélien Ravier",
-      "nameLines": ["Aurélien", "Ravier"],
       "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface,",
       "taglineTail": "que je conçois et construis aujourd’hui avec des agents IA.",
-      "roleLines": [
-        "Web designer,",
-        "développeur front-end,",
-        "design engineer."
-      ]
+      "roleDesign": "Design",
+      "roleEngineer": "engineer",
+      "roleConception": ", conception et code",
+      "roleFront": "Développeur front-end senior",
+      "ctaProjects": "Voir les projets",
+      "ctaContact": "Me contacter"
+    },
+    "nav": {
+      "label": "Navigation principale",
+      "projects": "Projets",
+      "agents": "Agents IA",
+      "skills": "Compétences",
+      "contact": "Contact"
     },
     "links": {
       "linkedin": "LinkedIn",
@@ -25,7 +30,7 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Quatre étapes, du premier atelier à l’audit. Pour chacune, le projet qui la montre le mieux.",
+      "intro": "Du métier que l’interface sert au code qui l’affiche : quatre étapes, un projet récent pour chacune.",
       "alsoLabel": "Autre étape :",
       "creditLabel": "Avec :",
       "understand": {
@@ -66,8 +71,12 @@
       "placeholder": "Capture à venir",
       "navLabel": "Les quatre étapes"
     },
+    "agents": {
+      "title": "Concevoir et construire avec des agents IA",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas suit sa fabrication, des premiers essais à la mise en ligne.",
+      "linkLabel": "Lire l’étude de cas du site"
+    },
     "ludotheque": {
-      "title": "Le parcours entier, sur un seul projet",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
       "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, conçu le strict nécessaire (prêts, retours, suivi) et piloté Claude Code, qui a écrit le code. J’ai relu chaque changement et retouché le front. L’interface reprend shadcn sans travail visuel : tout l’effort est allé à l’usage.",
@@ -91,32 +100,32 @@
         "body": "Le plan Illustrator du centre transformé en graphe, et l’algorithme de Dijkstra pour tracer l’itinéraire entre deux boutiques, sans bibliothèque de cartographie. Direction artistique fournie par le client."
       }
     },
-    "howMade": {
-      "title": "Comment ce site a été fait",
-      "body": "J’ai conçu et construit ce site avec des agents IA. Cette page dit ce que je leur ai confié, et où j’ai dû reprendre la main.",
-      "linkLabel": "Lire la fabrication du site"
-    },
     "skills": {
       "title": "Compétences",
+      "design": {
+        "label": "Design et animation",
+        "lead": "Figma, UX/UI d’outils métier, direction artistique",
+        "detail": "Animation avec GSAP et Three.js"
+      },
       "interface": {
         "label": "Interface",
-        "body": "HTML sémantique, CSS moderne (nesting, :has(), cascade layers, OKLCH), Tailwind, design systems et tokens, composants typés réutilisables, primitives accessibles (Radix UI, shadcn)"
+        "lead": "HTML sémantique, CSS moderne, design systems",
+        "detail": "Nesting, :has(), cascade layers, OKLCH. Tailwind et tokens, composants typés réutilisables, primitives accessibles (Radix UI, shadcn)"
       },
       "frameworks": {
         "label": "Frameworks",
-        "body": "React, Next.js et TypeScript au quotidien. Aussi pratiqués : Vue 2 et Nuxt, Astro, Vite"
+        "lead": "React, Next.js, TypeScript",
+        "detail": "Au quotidien. Aussi pratiqués : Vue 2 et Nuxt, Astro, Vite"
+      },
+      "agents": {
+        "label": "Agents et outils",
+        "lead": "Claude Code : skills, hooks, MCP",
+        "detail": "Git, CI/CD GitLab, i18n"
       },
       "quality": {
         "label": "Qualité",
-        "body": "Accessibilité (RGAA et WCAG, clavier, lecteurs d’écran, animations désactivables), performance web"
-      },
-      "design": {
-        "label": "Design et animation",
-        "body": "Figma, UX/UI d’outils métier, direction artistique, GSAP, Three.js"
-      },
-      "tools": {
-        "label": "Méthodes et outils",
-        "body": "Git, CI/CD GitLab, i18n, développement avec agents IA (Claude Code, skills, hooks, MCP)"
+        "lead": "Accessibilité, performance web",
+        "detail": "RGAA et WCAG, clavier, lecteurs d’écran, animations désactivables"
       }
     },
     "career": {
@@ -139,12 +148,14 @@
           "body": "Licence professionnelle développement web et mobile, Université de Cergy-Pontoise"
         }
       ],
-      "cv": "CV sur demande."
+      "cv": "Demander mon CV",
+      "cvSubject": "Demande de CV"
     },
     "contact": {
       "title": "Contact",
       "body": "Je cherche un poste de design engineer ou de développeur front-end senior. Le plus rapide pour me joindre, c’est un e-mail.",
-      "email": "contact@aurelienravier.com"
+      "email": "contact@aurelienravier.com",
+      "location": "Genève et Annecy"
     },
     "skipLink": "Aller au contenu"
   }

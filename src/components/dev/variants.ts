@@ -3,10 +3,15 @@
 // chosen values become the CSS defaults and this file goes.
 
 export const VARIANT_AXES = {
-  hero: {
-    param: "h",
-    label: "Accueil",
-    options: { phrase: "Phrase", metiers: "Métiers", nom: "Nom" },
+  role: {
+    param: "r",
+    label: "Titre",
+    options: {
+      duo: "Deux typos",
+      grand: "En grand",
+      conception: "Conception et code",
+      double: "Avec front-end",
+    },
   },
   palette: {
     param: "c",

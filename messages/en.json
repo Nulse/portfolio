@@ -1,18 +1,27 @@
 {
   "Metadata": {
-    "title": "Aurélien Ravier, senior front-end developer and design engineer",
+    "title": "Aurélien Ravier, design engineer and senior front-end developer",
     "description": "I get to know a line of work from the inside, then turn it into an interface that I design and build, now with AI agents."
   },
   "Home": {
     "hero": {
       "name": "Aurélien Ravier",
-      "role": "Senior Front-End Developer / Design Engineer",
-      "location": "Geneva and Annecy",
       "portraitAlt": "Portrait of Aurélien Ravier",
-      "nameLines": ["Aurélien", "Ravier"],
       "taglineLead": "I get to know a line of work from the inside, then turn it into an interface",
       "taglineTail": "that I design and build, now with AI agents.",
-      "roleLines": ["Web designer,", "front-end developer,", "design engineer."]
+      "roleDesign": "Design",
+      "roleEngineer": "engineer",
+      "roleConception": ", design and code",
+      "roleFront": "Senior front-end developer",
+      "ctaProjects": "See the projects",
+      "ctaContact": "Get in touch"
+    },
+    "nav": {
+      "label": "Main navigation",
+      "projects": "Projects",
+      "agents": "AI agents",
+      "skills": "Skills",
+      "contact": "Contact"
     },
     "links": {
       "linkedin": "LinkedIn",
@@ -21,7 +30,7 @@
     },
     "steps": {
       "title": "How I work",
-      "intro": "Four steps, from the first workshop to the audit. For each one, the project that shows it best.",
+      "intro": "From the work an interface supports to the code that renders it: four steps, with a recent project for each.",
       "alsoLabel": "Other step:",
       "creditLabel": "With:",
       "understand": {
@@ -62,8 +71,12 @@
       "placeholder": "Screenshot to come",
       "navLabel": "The four steps"
     },
+    "agents": {
+      "title": "Designing and building with AI agents",
+      "body": "What I hand to them, what I decide, how I check their work. This site is the example: the case study follows how it was made, from the first tries to the launch.",
+      "linkLabel": "Read the case study of this site"
+    },
     "ludotheque": {
-      "title": "The whole path, on one project",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
       "body": "The teams tracked their game loans in several spreadsheets that never stayed in sync. I watched how they work, designed the bare minimum (loans, returns, tracking) and directed Claude Code, which wrote the code. I reviewed every change and refined the front end. The interface uses shadcn with no visual work: all the effort went into how it is used.",
@@ -87,32 +100,32 @@
         "body": "The centre’s Illustrator map turned into a graph, with Dijkstra’s algorithm to draw the route between two shops, and no mapping library. Art direction by the client."
       }
     },
-    "howMade": {
-      "title": "How this site was made",
-      "body": "I designed and built this site with AI agents. This page says what I handed to them, and where I had to take over.",
-      "linkLabel": "Read how the site was made"
-    },
     "skills": {
       "title": "Skills",
+      "design": {
+        "label": "Design and animation",
+        "lead": "Figma, UX/UI for business tools, art direction",
+        "detail": "Animation with GSAP and Three.js"
+      },
       "interface": {
         "label": "Interface",
-        "body": "Semantic HTML, modern CSS (nesting, :has(), cascade layers, OKLCH), Tailwind, design systems and tokens, reusable typed components, accessible primitives (Radix UI, shadcn)"
+        "lead": "Semantic HTML, modern CSS, design systems",
+        "detail": "Nesting, :has(), cascade layers, OKLCH. Tailwind and tokens, reusable typed components, accessible primitives (Radix UI, shadcn)"
       },
       "frameworks": {
         "label": "Frameworks",
-        "body": "React, Next.js and TypeScript daily. Also used: Vue 2 and Nuxt, Astro, Vite"
+        "lead": "React, Next.js, TypeScript",
+        "detail": "Daily. Also used: Vue 2 and Nuxt, Astro, Vite"
+      },
+      "agents": {
+        "label": "Agents and tools",
+        "lead": "Claude Code: skills, hooks, MCP",
+        "detail": "Git, GitLab CI/CD, i18n"
       },
       "quality": {
         "label": "Quality",
-        "body": "Accessibility (RGAA and WCAG, keyboard, screen readers, reduced motion), web performance"
-      },
-      "design": {
-        "label": "Design and animation",
-        "body": "Figma, UX/UI for business tools, art direction, GSAP, Three.js"
-      },
-      "tools": {
-        "label": "Methods and tools",
-        "body": "Git, GitLab CI/CD, i18n, development with AI agents (Claude Code, skills, hooks, MCP)"
+        "lead": "Accessibility, web performance",
+        "detail": "RGAA and WCAG, keyboard, screen readers, reduced motion"
       }
     },
     "career": {
@@ -135,12 +148,14 @@
           "body": "Licence professionnelle (bachelor’s level) in web and mobile development, Université de Cergy-Pontoise"
         }
       ],
-      "cv": "CV on request."
+      "cv": "Request my CV",
+      "cvSubject": "CV request"
     },
     "contact": {
       "title": "Contact",
       "body": "I’m looking for a design engineer or senior front-end developer role. Email is the quickest way to reach me.",
-      "email": "contact@aurelienravier.com"
+      "email": "contact@aurelienravier.com",
+      "location": "Geneva and Annecy"
     },
     "skipLink": "Skip to content"
   }

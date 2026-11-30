@@ -7,6 +7,7 @@ import {
 import { Portrait } from "@/components/home/portrait";
 import { Note, Project } from "@/components/home/project";
 import { SectionTones } from "@/components/home/section-tones";
+import { SiteHeader } from "@/components/home/site-header";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
 import { Link } from "@/i18n/navigation";
@@ -18,11 +19,11 @@ const GITHUB_URL = "https://github.com/";
 const STEP_KEYS = ["understand", "design", "build", "verify"] as const;
 
 const SKILL_KEYS = [
+  "design",
   "interface",
   "frameworks",
+  "agents",
   "quality",
-  "design",
-  "tools",
 ] as const;
 
 // Each project with the steps it covers.
@@ -36,11 +37,16 @@ type CareerItem = { years: string; body: string };
 
 export default function HomePage() {
   const t = useTranslations("Home");
-  const nameLines = t.raw("hero.nameLines") as string[];
-  const roleLines = t.raw("hero.roleLines") as string[];
   const careerItems = t.raw("career.items") as CareerItem[];
   const email = t("contact.email");
+  const cvHref = `mailto:${email}?subject=${encodeURIComponent(t("career.cvSubject"))}`;
   const placeholder = t("steps.placeholder");
+  const navItems = [
+    { href: "#projects", label: t("nav.projects") },
+    { href: "#agents", label: t("nav.agents") },
+    { href: "#skills", label: t("nav.skills") },
+    { href: "#contact", label: t("nav.contact") },
+  ];
   const railItems = STEP_KEYS.map((key) => ({
     id: key,
     label: t(`steps.${key}.label`),
@@ -61,57 +67,46 @@ export default function HomePage() {
         {t("skipLink")}
       </a>
 
-      <header className="hero shell" data-section-tone="1">
-        <h1 className="hero-name">
-          <span className="sr-only">{t("hero.name")}</span>
-          {nameLines.map((line, index) => (
-            <span
-              key={line}
-              className="hero-line"
-              aria-hidden="true"
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <span>{line}</span>
-            </span>
-          ))}
-        </h1>
-        <p className="label hero-role">
-          {t("hero.role")}
-          <br />
-          {t("hero.location")}
-        </p>
-        <ul className="hero-links label">
-          <li>
-            <a href={LINKEDIN_URL}>{t("links.linkedin")}</a>
-          </li>
-          <li>
-            <a href={GITHUB_URL}>{t("links.github")}</a>
-          </li>
-          <li>
-            <a href={`mailto:${email}`}>{t("links.email")}</a>
-          </li>
-        </ul>
-        <p className="hero-roles">
-          {roleLines.map((line, index) => (
-            <span
-              key={line}
-              className="hero-line"
-              style={{ "--i": index } as React.CSSProperties}
-            >
-              <span>{line} </span>
-            </span>
-          ))}
-        </p>
-        <Portrait alt={t("hero.portraitAlt")} />
-        <p className="hero-tagline">
-          <span className="tagline-lead">{t("hero.taglineLead")}</span>{" "}
-          <span className="tagline-tail">{t("hero.taglineTail")}</span>
-        </p>
-      </header>
+      <SiteHeader
+        name={t("hero.name")}
+        items={navItems}
+        label={t("nav.label")}
+      />
 
       <main id="content">
         <SectionTones />
         <section
+          id="top"
+          aria-labelledby="hero-title"
+          className="hero shell"
+          data-section-tone="1"
+        >
+          <div className="hero-text">
+            <h1 id="hero-title" className="hero-role">
+              <span className="sr-only">{t("hero.name")}, </span>
+              <span className="role-design">{t("hero.roleDesign")}</span>{" "}
+              <span className="role-engineer">{t("hero.roleEngineer")}</span>
+              <span className="role-conception">
+                {t("hero.roleConception")}
+              </span>
+              <span className="role-front"> · {t("hero.roleFront")}</span>
+            </h1>
+            <p className="hero-tagline">
+              <span className="tagline-lead">{t("hero.taglineLead")}</span>{" "}
+              <span className="tagline-tail">{t("hero.taglineTail")}</span>
+            </p>
+            <p className="hero-actions">
+              <a className="button" href="#projects">
+                {t("hero.ctaProjects")}
+              </a>
+              <a href="#contact">{t("hero.ctaContact")}</a>
+            </p>
+          </div>
+          <Portrait alt={t("hero.portraitAlt")} />
+        </section>
+
+        <section
+          id="projects"
           aria-labelledby="steps-title"
           className="steps shell"
           data-section-tone="1"
@@ -224,29 +219,36 @@ export default function HomePage() {
         </section>
 
         <section
-          aria-labelledby="ludotheque-title"
-          className="ludotheque"
-          data-section-tone="2"
+          id="agents"
+          aria-labelledby="agents-title"
+          className="agents shell"
+          data-section-tone="3"
         >
-          <div className="shell ludotheque-inner">
-            <h2 id="ludotheque-title" className="section-title reveal">
-              {t("ludotheque.title")}
+          <div className="agents-intro">
+            <h2 id="agents-title" className="section-title reveal">
+              {t("agents.title")}
             </h2>
-            <Project
-              title={t("ludotheque.project")}
-              meta={t("ludotheque.meta")}
-              placeholder={placeholder}
-            >
-              <p>{t("ludotheque.body")}</p>
-              <p className="result">{t("ludotheque.result")}</p>
-            </Project>
+            <div className="agents-text reveal">
+              <p className="lede">{t("agents.body")}</p>
+              <p className="project-links">
+                <Link href="/fabrication">{t("agents.linkLabel")}</Link>
+              </p>
+            </div>
           </div>
+          <Project
+            title={t("ludotheque.project")}
+            meta={t("ludotheque.meta")}
+            placeholder={placeholder}
+          >
+            <p>{t("ludotheque.body")}</p>
+            <p className="result">{t("ludotheque.result")}</p>
+          </Project>
         </section>
 
         <section
           aria-labelledby="others-title"
           className="others shell"
-          data-section-tone="1"
+          data-section-tone="2"
         >
           <h2 id="others-title" className="section-title reveal">
             {t("others.title")}
@@ -255,53 +257,50 @@ export default function HomePage() {
         </section>
 
         <section
-          aria-labelledby="how-made-title"
-          className="how-made shell"
-          data-section-tone="3"
+          id="skills"
+          aria-labelledby="skills-title"
+          className="facts shell"
+          data-section-tone="1"
         >
-          <h2 id="how-made-title" className="section-title reveal">
-            {t("howMade.title")}
+          <h2 id="skills-title" className="facts-title reveal">
+            {t("skills.title")}
           </h2>
-          <div className="how-made-text reveal">
-            <p className="lede">{t("howMade.body")}</p>
-            <p className="project-links">
-              <Link href="/fabrication">{t("howMade.linkLabel")}</Link>
-            </p>
-          </div>
+          <dl className="skills">
+            {SKILL_KEYS.map((key) => (
+              <div key={key} className="facts-row reveal">
+                <dt className="label">{t(`skills.${key}.label`)}</dt>
+                <dd className="skill-lead">{t(`skills.${key}.lead`)}</dd>
+                <dd className="skill-detail">{t(`skills.${key}.detail`)}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <div className="facts shell" data-section-tone="1">
-          <section aria-labelledby="skills-title" className="reveal">
-            <h2 id="skills-title" className="facts-title label">
-              {t("skills.title")}
-            </h2>
-            <dl className="skills">
-              {SKILL_KEYS.map((key) => (
-                <div key={key}>
-                  <dt>{t(`skills.${key}.label`)}</dt>
-                  <dd>{t(`skills.${key}.body`)}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section aria-labelledby="career-title" className="reveal">
-            <h2 id="career-title" className="facts-title label">
-              {t("career.title")}
-            </h2>
-            <ul className="career">
-              {careerItems.map((item) => (
-                <li key={item.body}>
-                  <span className="label">{item.years}</span>
-                  <span>{item.body}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="note">{t("career.cv")}</p>
-          </section>
-        </div>
+        <section
+          aria-labelledby="career-title"
+          className="facts shell"
+          data-section-tone="1"
+        >
+          <h2 id="career-title" className="facts-title reveal">
+            {t("career.title")}
+          </h2>
+          <ul className="career">
+            {careerItems.map((item) => (
+              <li key={item.body} className="facts-row reveal">
+                <span className="label">{item.years}</span>
+                <span className="career-body">{item.body}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="facts-action">
+            <a className="button" href={cvHref}>
+              {t("career.cv")}
+            </a>
+          </p>
+        </section>
 
         <section
+          id="contact"
           aria-labelledby="contact-title"
           className="contact shell"
           data-section-tone="2"
@@ -318,7 +317,11 @@ export default function HomePage() {
             <a className="label" href={LINKEDIN_URL}>
               {t("links.linkedin")}
             </a>
+            <a className="label" href={GITHUB_URL}>
+              {t("links.github")}
+            </a>
           </p>
+          <p className="label contact-location">{t("contact.location")}</p>
         </section>
       </main>
     </>
