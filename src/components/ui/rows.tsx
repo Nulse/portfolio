@@ -4,14 +4,21 @@ import { Label } from "@/components/ui/label";
 const ROW = "page-grid reveal items-start gap-y-2";
 const LABEL = "trim-caps col-span-full lg:col-span-3";
 
-type DetailRowProps = { label: string; lead: string; detail: string };
+type DetailRowProps = {
+  label: string;
+  lead: string;
+  // First line of the detail, darker: a company, a school.
+  name?: string;
+  // One line per piece of information.
+  detail: string;
+};
 
 // Rows on the columns of the rail: label, main text, detail.
 export function DetailList({ rows }: { rows: DetailRowProps[] }) {
   return (
     <dl className="grid gap-fluid-sm">
-      {rows.map(({ label, lead, detail }) => (
-        <div key={label} className={ROW}>
+      {rows.map(({ label, lead, name, detail }) => (
+        <div key={lead} className={ROW}>
           <Label as="dt" tone="muted" className={LABEL}>
             {label}
           </Label>
@@ -19,7 +26,8 @@ export function DetailList({ rows }: { rows: DetailRowProps[] }) {
           <dd className="display trim-caps col-span-full text-2xl text-balance lg:col-start-4 lg:col-end-9 lg:-mt-[0.09em]">
             {lead}
           </dd>
-          <dd className="trim-caps col-span-full text-sm text-muted lg:col-start-9 lg:-col-end-1">
+          <dd className="trim-caps col-span-full text-sm text-muted whitespace-pre-line lg:col-start-9 lg:-col-end-1">
+            {name && <span className="block text-ink">{name}</span>}
             {detail}
           </dd>
         </div>

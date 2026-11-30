@@ -1,14 +1,18 @@
 import { useTranslations } from "next-intl";
 import { ActionLink } from "@/components/ui/action-link";
 import { Heading } from "@/components/ui/heading";
-import { TextList, TextRow } from "@/components/ui/rows";
+import { DetailList } from "@/components/ui/rows";
 import { Section } from "@/components/ui/section";
 
-type CareerItem = { years: string; body: string };
+type CareerItem = {
+  label: string;
+  lead: string;
+  name: string;
+  detail: string;
+};
 
 export function CareerSection() {
   const t = useTranslations("Home");
-  const items = t.raw("career.items") as CareerItem[];
   const subject = encodeURIComponent(t("career.cvSubject"));
 
   return (
@@ -20,13 +24,7 @@ export function CareerSection() {
       <Heading as="h2" size="title" id="career-title" className="reveal">
         {t("career.title")}
       </Heading>
-      <TextList>
-        {items.map(({ years, body }) => (
-          <TextRow key={body} label={years}>
-            {body}
-          </TextRow>
-        ))}
-      </TextList>
+      <DetailList rows={t.raw("career.items") as CareerItem[]} />
       <p className="page-grid">
         <ActionLink
           href={`mailto:${t("contact.email")}?subject=${subject}`}

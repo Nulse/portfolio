@@ -132,20 +132,28 @@
       "title": "Parcours",
       "items": [
         {
-          "years": "2015 – 2026",
-          "body": "Développeur front-end senior, Unflux, agence web à Paris, en CDI. En télétravail depuis 2019, dans un coworking à Annecy"
+          "label": "2015 – 2026",
+          "lead": "Développeur front-end senior",
+          "name": "Unflux",
+          "detail": "Agence web à Paris\nCDI · Télétravail depuis 2019\nCoworking à Annecy"
         },
         {
-          "years": "2010 – 2015",
-          "body": "Web designer puis développeur front-end, Unflux, en alternance"
+          "label": "2010 – 2015",
+          "lead": "Web designer puis développeur front-end",
+          "name": "Unflux",
+          "detail": "En alternance"
         },
         {
-          "years": "2015",
-          "body": "Manager de la communication numérique, niveau master, IIM"
+          "label": "2015",
+          "lead": "Manager de la communication numérique",
+          "name": "IIM",
+          "detail": "Niveau master"
         },
         {
-          "years": "2013",
-          "body": "Licence professionnelle développement web et web mobile, Université de Cergy-Pontoise"
+          "label": "2013",
+          "lead": "Développement web et web mobile",
+          "name": "Université de Cergy-Pontoise",
+          "detail": "Licence professionnelle"
         }
       ],
       "cv": "Demander mon CV",
@@ -154,7 +162,7 @@
     "contact": {
       "title": "Contact",
       "lead": "Je suis disponible pour rejoindre une équipe, comme design engineer ou développeur front-end senior.",
-      "body": "Je vis dans la région d’Annecy et de Genève. Un poste, une question sur mon travail ? Écrivez-moi, j’aurai plaisir à en discuter.",
+      "body": "Je vis dans la région d’Annecy et de Genève.\nUn poste, une question sur mon travail ?\nÉcrivez-moi, j’aurai plaisir à en discuter.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Aller au contenu",
@@ -319,7 +327,7 @@
     "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
     "colors": {
       "title": "Couleurs",
-      "body": "Le crème, le bleu-gris et le marine, un corail pour le décor, le même plus soutenu pour les repères. Les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
+      "body": "Le crème, le pervenche et le marine, un corail pour le décor, le même plus soutenu pour les repères. Les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
       "ratio": "{value} : 1",
       "text": "Texte, WCAG AA",
       "graphic": "Repères graphiques, WCAG AA",
@@ -343,7 +351,7 @@
       "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande."
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne."
     },
     "motion": {
       "title": "Mouvement",

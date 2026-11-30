@@ -151,9 +151,7 @@ export default function DesignSystemPage() {
               </div>
               <div className="w-full">
                 <TextList>
-                  <TextRow label="2015">
-                    {sample("career.items.2.body")}
-                  </TextRow>
+                  <TextRow label="2015">{sample("contact.lead")}</TextRow>
                 </TextList>
               </div>
             </Specimen>

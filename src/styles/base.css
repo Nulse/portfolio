@@ -26,23 +26,6 @@
     transition: background-color 1.4s var(--ease-soft);
   }
 
-  /* On trial, see TrialPanel. */
-  html[data-fond="azur"] {
-    --color-mist: oklch(95% 0.018 245);
-  }
-
-  html[data-fond="pervenche"] {
-    --color-mist: oklch(94.6% 0.023 270);
-  }
-
-  html[data-fond="lavande"] {
-    --color-mist: oklch(94.6% 0.018 295);
-  }
-
-  html[data-fond="poudre"] {
-    --color-mist: oklch(94.6% 0.018 40);
-  }
-
   /* Paper grain, drawn by an SVG turbulence filter: no bitmap. Grayscale
      noise at full contrast, blended over the page and jittered a few times
      per second. */

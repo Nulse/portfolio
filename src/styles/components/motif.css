@@ -2,7 +2,7 @@
    <MotifField>. */
 @layer components {
   .motif {
-    @apply absolute text-contour;
+    @apply absolute text-muted;
     mask-image: radial-gradient(
       closest-side,
       black var(--motif-solid),
@@ -13,16 +13,16 @@
   .motif-portrait {
     --motif-x: 0.24;
     --motif-y: 0.42;
-    --motif-solid: 68%;
+    --motif-solid: 70%;
     inset: -18% -12% -6% -38%;
     width: 150%;
     height: 124%;
   }
 
   .motif-contact {
-    --motif-x: 0.6;
-    --motif-y: 0.55;
-    --motif-solid: 45%;
-    @apply right-0 bottom-0 -z-1 h-2/5 w-full lg:top-[4%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
+    --motif-x: 0.52;
+    --motif-y: 0.32;
+    --motif-solid: 70%;
+    @apply right-0 bottom-0 -z-1 h-2/5 w-full max-lg:opacity-50 lg:top-[4%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
   }
 }

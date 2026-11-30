@@ -8,7 +8,7 @@
 
   --color-*: initial;
   --color-cream: oklch(96.27% 0.015 68);
-  --color-mist: oklch(94.72% 0.012 276);
+  --color-mist: oklch(94.6% 0.023 270);
   --color-ink: oklch(31.18% 0.159 267);
   --color-muted: oklch(45.43% 0.114 274);
   --color-accent: oklch(67.66% 0.216 37);
@@ -17,7 +17,6 @@
   /* Seen through a difference blend: cream minus ink. */
   --color-ink-negative: oklch(86.19% 0.127 95.5);
   /* Mixed in oklab: in oklch, `transparent` takes the hue away. */
-  --color-contour: color-mix(in oklab, var(--color-ink) 36%, transparent);
   --color-underline: color-mix(in oklab, var(--color-ink) 30%, transparent);
   --color-rule: color-mix(in oklab, var(--color-ink) 18%, transparent);
   --color-surface: color-mix(in oklab, var(--color-ink) 4%, transparent);

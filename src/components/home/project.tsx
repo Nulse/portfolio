@@ -24,24 +24,26 @@ export function Project({
   heading = "h3",
 }: ProjectProps) {
   return (
-    <article className="page-grid reveal grid-rows-[auto_1fr] gap-y-fluid-sm">
-      <header className="col-span-full grid content-start gap-3 lg:-col-end-6 lg:pr-fluid-sm">
-        <Heading as={heading} size="title">
-          {title}
-        </Heading>
-        <Label as="p" tone="muted">
-          {meta}
-        </Label>
-      </header>
-      <div className="col-span-full grid max-w-[60ch] content-start gap-9 lg:-col-start-6 lg:row-span-2 lg:row-start-1">
-        {children}
-      </div>
-      {notes && (
-        <div className="col-span-full grid max-w-[52ch] gap-3 self-start lg:-col-end-6 lg:pr-fluid-sm">
-          {notes}
+    <article className="reveal grid gap-fluid-md">
+      <div className="page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
+        <header className="col-span-full grid content-start gap-5 lg:-col-end-6 lg:pr-fluid-sm">
+          <Heading as={heading} size="title">
+            {title}
+          </Heading>
+          <Label as="p" tone="muted">
+            {meta}
+          </Label>
+        </header>
+        <div className="col-span-full grid max-w-[60ch] content-start gap-9 lg:-col-start-6 lg:row-span-2 lg:row-start-1">
+          {children}
         </div>
-      )}
-      <Visual label={placeholder} className="col-span-full" />
+        {notes && (
+          <div className="col-span-full grid max-w-[52ch] gap-5 self-start lg:-col-end-6 lg:pr-fluid-sm">
+            {notes}
+          </div>
+        )}
+      </div>
+      <Visual label={placeholder} />
     </article>
   );
 }

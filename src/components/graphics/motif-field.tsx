@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
 import type { Pointer } from "./field";
 import { relief } from "./relief";
-import { settings } from "./settings";
 
 // Motif drawn on a canvas, with a slow drift and a light answer to the pointer.
 // Frozen under prefers-reduced-motion, paused off screen. Its colour is the CSS
@@ -14,6 +13,11 @@ import { settings } from "./settings";
 type MotifFieldProps = { className?: string; seed?: number };
 
 const IDLE_INTERVAL = 1000 / 30;
+const DRIFT_SPEED = 0.025;
+
+// Time for the eased pointer to cover two thirds of the way, in milliseconds.
+const FOLLOW_TIME = 220;
+const PRESENCE_TIME = 420;
 
 function mulberry32(seed: number) {
   let state = seed;
@@ -35,12 +39,7 @@ function readStyle(canvas: HTMLCanvasElement) {
     fraction("--motif-x"),
     fraction("--motif-y"),
   ];
-  // A canvas knows no custom property: `var(--color-ink)` is read here.
-  const resolve = (color: string) => {
-    const name = /^var\((.+)\)$/.exec(color)?.[1];
-    return name ? computed.getPropertyValue(name) : color;
-  };
-  return { resolve, focus };
+  return { color: computed.color, focus };
 }
 
 export function MotifField({ className, seed = 7 }: MotifFieldProps) {
@@ -64,14 +63,14 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     let time = 0;
 
     const draw = () => {
-      const { resolve, focus } = readStyle(canvas);
+      const { color, focus } = readStyle(canvas);
       const field = { width, height, time, noise, focus, pointer };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.lineCap = "round";
-      for (const { path, color, weight, opacity } of relief(field)) {
-        ctx.strokeStyle = resolve(color);
+      ctx.strokeStyle = color;
+      for (const { path, weight, opacity } of relief(field)) {
         ctx.lineWidth = weight;
         ctx.globalAlpha = opacity;
         ctx.stroke(path);
@@ -81,12 +80,12 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
 
     // Damped towards the real pointer, at the same speed on every screen.
     const follow = (elapsed: number) => {
-      const step = 1 - Math.exp(-elapsed / settings.followTime);
+      const step = 1 - Math.exp(-elapsed / FOLLOW_TIME);
       pointer.x += (target.x - pointer.x) * step;
       pointer.y += (target.y - pointer.y) * step;
       pointer.presence +=
         ((target.inside ? 1 : 0) - pointer.presence) *
-        (1 - Math.exp(-elapsed / settings.presenceTime));
+        (1 - Math.exp(-elapsed / PRESENCE_TIME));
     };
 
     const loop = (now: number) => {
@@ -96,7 +95,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       if (idle && elapsed < IDLE_INTERVAL) return;
       lastDraw = now;
       follow(Math.min(elapsed, 100));
-      time += (Math.min(elapsed, 100) / 1000) * settings.speed;
+      time += (Math.min(elapsed, 100) / 1000) * DRIFT_SPEED;
       draw();
     };
 

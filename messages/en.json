@@ -10,7 +10,7 @@
       "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
       "taglineLead": "I learn a line of work<line></line> from the inside, then<line></line> turn it into an interface.",
-      "taglineTail": "I now design and build with AI agents: they write the code, I check and I decide.",
+      "taglineTail": "I now design and build with AI agents:\nthey write the code, I review it and make the decisions.",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
     },
@@ -132,20 +132,28 @@
       "title": "Career",
       "items": [
         {
-          "years": "2015 – 2026",
-          "body": "Senior front-end developer, Unflux, web agency in Paris, permanent contract. Remote since 2019, from a coworking space in Annecy"
+          "label": "2015 – 2026",
+          "lead": "Senior front-end developer",
+          "name": "Unflux",
+          "detail": "Web agency in Paris\nPermanent contract · Remote since 2019\nCoworking space in Annecy"
         },
         {
-          "years": "2010 – 2015",
-          "body": "Web designer, then front-end developer, Unflux, work-study"
+          "label": "2010 – 2015",
+          "lead": "Web designer, then front-end developer",
+          "name": "Unflux",
+          "detail": "Work-study"
         },
         {
-          "years": "2015",
-          "body": "Digital Communication Management, master’s level, IIM"
+          "label": "2015",
+          "lead": "Digital communication management",
+          "name": "IIM",
+          "detail": "Master’s level"
         },
         {
-          "years": "2013",
-          "body": "Licence professionnelle (bachelor’s level) in web and mobile web development, Université de Cergy-Pontoise"
+          "label": "2013",
+          "lead": "Web and mobile web development",
+          "name": "Université de Cergy-Pontoise",
+          "detail": "Licence professionnelle (bachelor’s level)"
         }
       ],
       "cv": "Request my CV",
@@ -154,7 +162,7 @@
     "contact": {
       "title": "Contact",
       "lead": "I’m available to join a team, as a design engineer or senior front-end developer.",
-      "body": "I live in the Annecy and Geneva area. A role, a question about my work? Write to me, I’d be glad to talk about it.",
+      "body": "I live in the Annecy and Geneva area.\nA role, a question about my work?\nWrite to me, I’d be glad to talk about it.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Skip to content",
@@ -319,7 +327,7 @@
     "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
     "colors": {
       "title": "Colours",
-      "body": "Cream, blue-grey and navy, a coral for decoration, the same one darker for the marks. The others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
+      "body": "Cream, periwinkle and navy, a coral for decoration, the same one darker for the marks. The others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
       "ratio": "{value}:1",
       "text": "Text, WCAG AA",
       "graphic": "Graphic marks, WCAG AA",
@@ -343,7 +351,7 @@
       "textLink": "The address decides: another site opens in a new tab, announced to screen readers.",
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest."
+      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line."
     },
     "motion": {
       "title": "Motion",

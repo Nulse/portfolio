@@ -23,7 +23,9 @@ export function ContactSection() {
         {t("contact.title")}
       </Heading>
       <Lede className="reveal lg:max-w-[29ch]">{t("contact.lead")}</Lede>
-      <p className="reveal max-w-[46ch]">{t("contact.body")}</p>
+      <p className="reveal max-w-[46ch] text-balance whitespace-pre-line">
+        {t("contact.body")}
+      </p>
       <p className="reveal">
         {/* At this size, the usual distance to the line looks too large. */}
         <TextLink
