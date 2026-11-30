@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "check:i18n": "node scripts/check-messages.mts"
+    "check:i18n": "node scripts/check-messages.mts",
+    "check:css": "node scripts/check-css.mts",
+    "verify:fast": "biome check && tsc --noEmit && node scripts/check-messages.mts && node scripts/check-css.mts && knip",
+    "verify": "pnpm verify:fast && pnpm build && playwright test",
+    "capture": "node scripts/capture-tiles.mts"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -18,12 +22,15 @@
     "simplex-noise": "4.0.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.9",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "knip": "^6.49.0",
     "tailwindcss": "4.3.5",
     "typescript": "^7.0.2"
   },

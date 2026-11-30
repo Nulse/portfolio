@@ -2,8 +2,8 @@
 
 /*
  * Exploration stage: two axes left, set on <html> by the development panel:
- *   data-role     how the opening states the role
  *   data-palette  colours (three tones per palette for the section fades)
+ *   data-action   mark of the main links
  * Once the choices are made, the chosen values become the defaults and the
  * other blocks go.
  */
@@ -36,56 +36,10 @@
 }
 
 /* ---------- Palettes ---------- */
-/* Desaturated cream, navy as the only ink. */
+/* Misty grey, blue-black ink, saffron for the points of interest only.
+   --header-ink and --header-accent are seen through a difference blend:
+   each is tone-1 minus the colour to obtain. */
 :root,
-html[data-palette="marine"] {
-  --tone-1: #f3ede0;
-  --tone-2: #ebe5d8;
-  --tone-3: #e4e6ec;
-  --ink: #112378;
-  --muted: #4a568f;
-  --accent: #112378;
-  --accent-text: #112378;
-  --lines: rgb(17 35 120 / 0.36);
-}
-
-/* Ivory, near-black ink, navy kept for the accents. */
-html[data-palette="ivoire"] {
-  --tone-1: #f8f6ea;
-  --tone-2: #f1eddf;
-  --tone-3: #e9ebea;
-  --ink: #1f1e1a;
-  --muted: #615e54;
-  --accent: #24389a;
-  --accent-text: #24389a;
-  --lines: rgb(36 56 154 / 0.42);
-}
-
-/* Linen, bottle green as the only ink. */
-html[data-palette="bouteille"] {
-  --tone-1: #efe8d8;
-  --tone-2: #f6f1e6;
-  --tone-3: #e2e6d9;
-  --ink: #1c3a2c;
-  --muted: #4d6155;
-  --accent: #1c3a2c;
-  --accent-text: #1c3a2c;
-  --lines: rgb(28 58 44 / 0.38);
-}
-
-/* Ivory, aubergine as the only ink. */
-html[data-palette="aubergine"] {
-  --tone-1: #f7f4e6;
-  --tone-2: #efe9dc;
-  --tone-3: #eee3e4;
-  --ink: #43183a;
-  --muted: #715167;
-  --accent: #43183a;
-  --accent-text: #43183a;
-  --lines: rgb(67 24 58 / 0.36);
-}
-
-/* Away from creams: misty grey, blue-black ink, saffron lines. */
 html[data-palette="brume"] {
   --tone-1: #e6ebeb;
   --tone-2: #dbe3e4;
@@ -94,19 +48,25 @@ html[data-palette="brume"] {
   --muted: #4d5c60;
   --accent: #d98a00;
   --accent-text: #7f4e00;
-  --lines: rgb(217 138 0 / 0.75);
+  --on-accent: #182427;
+  --lines: rgb(77 102 108 / 0.5);
+  --header-ink: #cec7c4;
+  --header-accent: #0d61eb;
 }
 
-/* Away from creams: pale clay, brown-black ink, a clear blue. */
-html[data-palette="argile"] {
-  --tone-1: #eedfd6;
-  --tone-2: #e6d3c8;
-  --tone-3: #e3e2ea;
-  --ink: #2c1a17;
-  --muted: #6a524b;
-  --accent: #2440c4;
-  --accent-text: #2440c4;
-  --lines: rgb(36 64 196 / 0.5);
+/* Desaturated cream, navy as the only ink. */
+html[data-palette="marine"] {
+  --tone-1: #f3ede0;
+  --tone-2: #ebe5d8;
+  --tone-3: #e4e6ec;
+  --ink: #112378;
+  --muted: #4a568f;
+  --accent: #112378;
+  --accent-text: #112378;
+  --on-accent: #f3ede0;
+  --lines: rgb(17 35 120 / 0.36);
+  --header-ink: #e2ca68;
+  --header-accent: #e2ca68;
 }
 
 :root {
@@ -169,15 +129,17 @@ html[data-tone="3"] {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in oklch, currentColor 45%, transparent);
-    transition:
-      text-underline-offset 0.4s var(--ease-out),
-      text-decoration-color 0.4s var(--ease-out);
+    text-decoration-color: var(--accent);
+    transition: text-underline-offset 0.4s var(--ease-out);
   }
 
   a:hover {
     text-underline-offset: 0.36em;
-    text-decoration-color: var(--accent-text);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   :focus-visible {
@@ -226,6 +188,11 @@ html[data-tone="3"] {
 }
 
 /* ---------- Primitives ---------- */
+/* The motif runs past the edges; clip, unlike hidden, keeps sticky working. */
+main {
+  overflow-x: clip;
+}
+
 .shell {
   width: 100%;
   max-width: 92rem;
@@ -267,7 +234,7 @@ html[data-tone="3"] {
 }
 
 .section-title,
-.hero-role,
+.action-label,
 .tagline-lead,
 .site-name,
 .facts-title,
@@ -303,20 +270,83 @@ html[data-tone="3"] {
   max-width: 34ch;
 }
 
-/* ---------- Buttons ---------- */
-.button {
-  display: inline-block;
-  padding: 0.8em 1.4em;
-  background: var(--ink);
-  color: var(--tone-1);
-  font-weight: 500;
-  line-height: 1.2;
+/* ---------- Main links ---------- */
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
   text-decoration: none;
-  transition: background-color 0.4s var(--ease-out);
 }
 
-.button:hover {
-  background: color-mix(in oklch, var(--ink) 82%, var(--tone-1));
+.action-label {
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.action-mark {
+  position: relative;
+  flex: none;
+}
+
+/* Trait: the accent bar of the rail, laid flat. It stretches and pushes the
+   label. */
+html[data-action="trait"] .action-mark {
+  width: 2.5rem;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+html[data-action="trait"] .action-mark svg {
+  display: none;
+}
+
+html[data-action="trait"] .action-label {
+  transition: transform 0.6s var(--ease-out);
+}
+
+html[data-action="trait"] .action:is(:hover, :focus-visible) .action-mark {
+  transform: scaleX(1.6);
+}
+
+html[data-action="trait"] .action:is(:hover, :focus-visible) .action-label {
+  transform: translateX(1.5rem);
+}
+
+/* Disque: an accent disc, the arrow leaves and comes back from behind. */
+html[data-action="disque"] .action-mark {
+  width: 3.25rem;
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform 0.6s var(--ease-out);
+}
+
+html[data-action="disque"] .action[data-direction="down"] .action-mark {
+  rotate: 90deg;
+}
+
+html[data-action="disque"] .action-mark svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: transform 0.6s var(--ease-out);
+}
+
+html[data-action="disque"] .action-mark svg:first-child {
+  transform: translateX(-3rem);
+}
+
+html[data-action="disque"] .action:is(:hover, :focus-visible) svg:first-child {
+  transform: none;
+}
+
+html[data-action="disque"] .action:is(:hover, :focus-visible) svg:last-child {
+  transform: translateX(3rem);
 }
 
 /* ---------- Header ---------- */
@@ -324,29 +354,21 @@ html[data-tone="3"] {
   position: fixed;
   inset: 0 0 auto;
   z-index: 45;
-  transition: translate 0.5s var(--ease-out);
+  color: var(--header-ink);
+  mix-blend-mode: difference;
+  pointer-events: none;
 }
 
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--page-bg);
-  transition:
-    opacity 0.3s var(--ease-out),
-    background-color 1.4s var(--ease-out);
+.site-header a {
+  pointer-events: auto;
+  text-decoration: none;
 }
 
-.site-header[data-top="true"]::before {
-  opacity: 0;
-}
-
-.site-header[data-hidden="true"]:not(:focus-within) {
-  translate: 0 -100%;
+.site-header :focus-visible {
+  outline-color: currentColor;
 }
 
 .site-header-inner {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -358,7 +380,6 @@ html[data-tone="3"] {
 .site-name {
   font-size: clamp(1.4rem, 1.9vw, 1.75rem);
   line-height: 1.2;
-  text-decoration: none;
 }
 
 .site-nav {
@@ -368,11 +389,26 @@ html[data-tone="3"] {
 }
 
 .site-nav a {
-  text-decoration-color: transparent;
+  position: relative;
+  display: block;
+  padding-block: 0.35rem;
 }
 
-.site-nav a:hover {
-  text-decoration-color: currentColor;
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--header-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* ---------- Hero ---------- */
@@ -419,14 +455,13 @@ html[data-tone="3"] {
 
 .hero-role {
   margin-bottom: clamp(1rem, 2vw, 1.75rem);
-  font-size: var(--tagline-size);
-  font-weight: 400;
-  line-height: 1.15;
+  font-size: 0.9rem;
 }
 
-.role-conception,
-.role-front {
-  display: none;
+.role-separator {
+  margin-inline: 0.25em;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .tagline-lead,
@@ -452,55 +487,9 @@ html[data-tone="3"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1rem 4.5rem;
   margin-top: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 500;
-}
-
-/* Two typefaces: the serif of the titles for design, the sans serif of the
-   text for engineering. */
-html[data-role="duo"] .role-engineer {
-  font-family: var(--font-text);
-  font-variation-settings: normal;
-  font-weight: 500;
-  font-size: 0.92em;
-  letter-spacing: -0.02em;
-}
-
-/* Large: the role is the title, the sentence follows. */
-html[data-role="grand"] .hero-role {
-  font-size: clamp(3.25rem, 7.6vw, 8rem);
-  font-weight: var(--display-weight);
-  line-height: 0.92;
-}
-
-html[data-role="grand"] .tagline-lead {
-  max-width: 24ch;
-  font-size: var(--tagline-size);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-
-html[data-role="grand"] .tagline-tail {
-  margin-top: 1rem;
-}
-
-html[data-role="conception"] .role-conception {
-  display: inline;
-}
-
-html[data-role="double"] .hero-role {
-  font-family: var(--font-label);
-  font-size: 0.9rem;
-  font-weight: 500;
-  font-variation-settings: normal;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-}
-
-html[data-role="double"] .role-front {
-  display: inline;
 }
 
 /* Portrait: full photo, the topography behind it bleeding out of the frame */
@@ -690,7 +679,7 @@ html[data-role="double"] .role-front {
   display: grid;
   gap: 0.75rem;
   padding-left: 1.25rem;
-  border-left: 1px solid var(--accent);
+  border-left: 2px solid var(--accent);
   font-size: clamp(1.3rem, 2vw, 1.75rem);
 }
 
@@ -711,6 +700,8 @@ html[data-role="double"] .role-front {
 }
 
 .result {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
   font-size: clamp(1.3rem, 2vw, 1.75rem);
 }
 
@@ -922,7 +913,7 @@ html[data-role="double"] .role-front {
   column-gap: var(--gutter);
 }
 
-.facts-action .button {
+.facts-action .action {
   grid-column: 4 / -1;
   justify-self: start;
 }
@@ -953,23 +944,26 @@ html[data-role="double"] .role-front {
   mask-image: radial-gradient(closest-side, black 50%, transparent);
 }
 
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2rem;
-}
-
-.contact-location {
-  color: var(--muted);
-}
-
 .contact-email {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-variation-settings: var(--display-settings);
   font-size: clamp(1.75rem, 4.5vw, 4rem);
   letter-spacing: var(--display-tracking);
+}
+
+.contact-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.contact-links {
+  display: flex;
+  gap: 2rem;
 }
 
 /* ---------- Scroll reveal (CSS only, where supported) ---------- */
@@ -1009,7 +1003,7 @@ html[data-role="double"] .role-front {
   .skill-lead,
   .skill-detail,
   .career-body,
-  .facts-action .button,
+  .facts-action .action,
   .steps-list,
   .others-label,
   .others-project,

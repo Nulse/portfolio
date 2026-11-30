@@ -10,11 +10,12 @@ import { SectionTones } from "@/components/home/section-tones";
 import { SiteHeader } from "@/components/home/site-header";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
+import { ActionLink } from "@/components/ui/action-link";
+import { ExternalLink } from "@/components/ui/external-link";
 import { Link } from "@/i18n/navigation";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/aurelienravier";
-// TODO: GitHub handle and the email alias on the site's domain are not set yet.
-const GITHUB_URL = "https://github.com/";
+const BEHANCE_URL = "https://www.behance.net/Nulse";
 
 const STEP_KEYS = ["understand", "design", "build", "verify"] as const;
 
@@ -42,10 +43,10 @@ export default function HomePage() {
   const cvHref = `mailto:${email}?subject=${encodeURIComponent(t("career.cvSubject"))}`;
   const placeholder = t("steps.placeholder");
   const navItems = [
-    { href: "#projects", label: t("nav.projects") },
-    { href: "#agents", label: t("nav.agents") },
-    { href: "#skills", label: t("nav.skills") },
-    { href: "#contact", label: t("nav.contact") },
+    { id: "projects", label: t("nav.projects") },
+    { id: "agents", label: t("nav.agents") },
+    { id: "skills", label: t("nav.skills") },
+    { id: "contact", label: t("nav.contact") },
   ];
   const railItems = STEP_KEYS.map((key) => ({
     id: key,
@@ -82,23 +83,19 @@ export default function HomePage() {
           data-section-tone="1"
         >
           <div className="hero-text">
-            <h1 id="hero-title" className="hero-role">
+            <h1 id="hero-title" className="label hero-role">
               <span className="sr-only">{t("hero.name")}, </span>
-              <span className="role-design">{t("hero.roleDesign")}</span>{" "}
-              <span className="role-engineer">{t("hero.roleEngineer")}</span>
-              <span className="role-conception">
-                {t("hero.roleConception")}
-              </span>
-              <span className="role-front"> · {t("hero.roleFront")}</span>
+              {t("hero.role")} <span className="role-separator">·</span>{" "}
+              {t("hero.roleFront")}
             </h1>
             <p className="hero-tagline">
               <span className="tagline-lead">{t("hero.taglineLead")}</span>{" "}
               <span className="tagline-tail">{t("hero.taglineTail")}</span>
             </p>
             <p className="hero-actions">
-              <a className="button" href="#projects">
+              <ActionLink href="#projects" direction="down">
                 {t("hero.ctaProjects")}
-              </a>
+              </ActionLink>
               <a href="#contact">{t("hero.ctaContact")}</a>
             </p>
           </div>
@@ -182,9 +179,9 @@ export default function HomePage() {
                 >
                   <p>{t("steps.build.body")}</p>
                   <p className="project-links">
-                    <a href="https://store.ligier.fr/">
+                    <ExternalLink href="https://store.ligier.fr/">
                       {t("steps.build.linkLabel")}
-                    </a>
+                    </ExternalLink>
                   </p>
                 </Project>
               </Step>
@@ -208,9 +205,9 @@ export default function HomePage() {
                   <p>{t("steps.verify.body")}</p>
                   <p className="project-links">
                     <Link href="/archie">{t("steps.caseStudyLabel")}</Link>
-                    <a href="https://archie.parisladefense.com/accessibilite">
+                    <ExternalLink href="https://archie.parisladefense.com/accessibilite">
                       {t("steps.verify.linkLabel")}
-                    </a>
+                    </ExternalLink>
                   </p>
                 </Project>
               </Step>
@@ -246,6 +243,7 @@ export default function HomePage() {
         </section>
 
         <section
+          id="others"
           aria-labelledby="others-title"
           className="others shell"
           data-section-tone="2"
@@ -293,9 +291,7 @@ export default function HomePage() {
             ))}
           </ul>
           <p className="facts-action">
-            <a className="button" href={cvHref}>
-              {t("career.cv")}
-            </a>
+            <ActionLink href={cvHref}>{t("career.cv")}</ActionLink>
           </p>
         </section>
 
@@ -310,18 +306,26 @@ export default function HomePage() {
             {t("contact.title")}
           </h2>
           <p className="lede reveal">{t("contact.body")}</p>
-          <p className="contact-links reveal">
+          <p className="reveal">
             <a className="contact-email" href={`mailto:${email}`}>
               {email}
             </a>
-            <a className="label" href={LINKEDIN_URL}>
-              {t("links.linkedin")}
-            </a>
-            <a className="label" href={GITHUB_URL}>
-              {t("links.github")}
-            </a>
           </p>
-          <p className="label contact-location">{t("contact.location")}</p>
+          <div className="contact-foot reveal">
+            <p>{t("contact.location")}</p>
+            <ul className="contact-links label">
+              <li>
+                <ExternalLink href={LINKEDIN_URL}>
+                  {t("links.linkedin")}
+                </ExternalLink>
+              </li>
+              <li>
+                <ExternalLink href={BEHANCE_URL}>
+                  {t("links.behance")}
+                </ExternalLink>
+              </li>
+            </ul>
+          </div>
         </section>
       </main>
     </>

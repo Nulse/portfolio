@@ -6,13 +6,11 @@
   "Home": {
     "hero": {
       "name": "Aurélien Ravier",
+      "role": "Design engineer",
+      "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
       "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface,",
       "taglineTail": "que je conçois et construis aujourd’hui avec des agents IA.",
-      "roleDesign": "Design",
-      "roleEngineer": "engineer",
-      "roleConception": ", conception et code",
-      "roleFront": "Développeur front-end senior",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -25,12 +23,12 @@
     },
     "links": {
       "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "email": "E-mail"
+      "behance": "Behance",
+      "newTab": "(nouvel onglet)"
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Du métier que l’interface sert au code qui l’affiche : quatre étapes, un projet récent pour chacune.",
+      "intro": "Comprendre, concevoir, construire, vérifier. Un projet récent pour chaque étape.",
       "alsoLabel": "Autre étape :",
       "creditLabel": "Avec :",
       "understand": {
@@ -153,9 +151,9 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "Je cherche un poste de design engineer ou de développeur front-end senior. Le plus rapide pour me joindre, c’est un e-mail.",
+      "body": "Je suis disponible pour rejoindre une équipe comme design engineer ou développeur front-end senior. Si ce que vous avez lu vous parle, écrivez-moi : j’aurai plaisir à en discuter.",
       "email": "contact@aurelienravier.com",
-      "location": "Genève et Annecy"
+      "location": "Je vis dans la région d’Annecy et de Genève."
     },
     "skipLink": "Aller au contenu"
   }

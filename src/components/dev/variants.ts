@@ -3,27 +3,15 @@
 // chosen values become the CSS defaults and this file goes.
 
 export const VARIANT_AXES = {
-  role: {
-    param: "r",
-    label: "Titre",
-    options: {
-      duo: "Deux typos",
-      grand: "En grand",
-      conception: "Conception et code",
-      double: "Avec front-end",
-    },
-  },
   palette: {
     param: "c",
     label: "Palette",
-    options: {
-      marine: "Crème marine",
-      ivoire: "Ivoire encre",
-      bouteille: "Lin bouteille",
-      aubergine: "Ivoire aubergine",
-      brume: "Brume safran",
-      argile: "Argile bleu",
-    },
+    options: { brume: "Brume safran", marine: "Crème marine" },
+  },
+  action: {
+    param: "a",
+    label: "Boutons",
+    options: { trait: "Trait", disque: "Disque" },
   },
 } as const;
 

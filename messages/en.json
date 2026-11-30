@@ -6,13 +6,11 @@
   "Home": {
     "hero": {
       "name": "Aurélien Ravier",
+      "role": "Design engineer",
+      "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
       "taglineLead": "I get to know a line of work from the inside, then turn it into an interface",
       "taglineTail": "that I design and build, now with AI agents.",
-      "roleDesign": "Design",
-      "roleEngineer": "engineer",
-      "roleConception": ", design and code",
-      "roleFront": "Senior front-end developer",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
     },
@@ -25,12 +23,12 @@
     },
     "links": {
       "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "email": "Email"
+      "behance": "Behance",
+      "newTab": "(new tab)"
     },
     "steps": {
       "title": "How I work",
-      "intro": "From the work an interface supports to the code that renders it: four steps, with a recent project for each.",
+      "intro": "Understand, design, build, verify. A recent project for each step.",
       "alsoLabel": "Other step:",
       "creditLabel": "With:",
       "understand": {
@@ -153,9 +151,9 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "I’m looking for a design engineer or senior front-end developer role. Email is the quickest way to reach me.",
+      "body": "I’m available to join a team as a design engineer or senior front-end developer. If what you’ve read here speaks to you, write to me: I’d be glad to talk about it.",
       "email": "contact@aurelienravier.com",
-      "location": "Geneva and Annecy"
+      "location": "I live in the Annecy and Geneva area."
     },
     "skipLink": "Skip to content"
   }
