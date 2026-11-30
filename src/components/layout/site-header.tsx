@@ -17,8 +17,8 @@ type SiteHeaderProps = {
 // Sections without a link: reaching them hides the marker.
 const UNLINKED_SECTIONS = ["top", "others"];
 
-// Fixed, transparent header. CSS blends it in difference with the page, so
-// letters passing underneath stay readable as a negative.
+// The name and the links are fixed one by one, not the header around them:
+// each needs its own blending with the page.
 export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
@@ -30,27 +30,25 @@ export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
 
   return (
     <header className="site-header">
-      <div className="shell site-header-inner">
-        <a className="site-name" href={`${base}#top`}>
-          {name}
-        </a>
-        <nav className="site-nav label" aria-label={label}>
-          <ul ref={listRef}>
-            {items.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`${base}#${item.id}`}
-                  aria-current={current === item.id ? "true" : undefined}
-                  onClick={() => select(item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span ref={markerRef} className="nav-marker" aria-hidden="true" />
-        </nav>
-      </div>
+      <a className="site-name" href={`${base}#top`}>
+        {name}
+      </a>
+      <nav className="site-nav label" aria-label={label}>
+        <ul ref={listRef}>
+          {items.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`${base}#${item.id}`}
+                aria-current={current === item.id ? "true" : undefined}
+                onClick={() => select(item.id)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <span ref={markerRef} className="nav-marker" aria-hidden="true" />
+      </nav>
     </header>
   );
 }

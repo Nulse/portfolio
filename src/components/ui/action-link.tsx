@@ -4,9 +4,8 @@ type ActionLinkProps = {
   direction?: "down" | "right";
 };
 
-// Main call to action. The mark is a line or a disc with an arrow, depending
-// on the development panel; the arrow is drawn twice so one can leave the
-// disc while the other comes in.
+// Main call to action. The arrow is drawn twice, so that one can leave the circle
+// while the other comes in.
 export function ActionLink({
   href,
   children,

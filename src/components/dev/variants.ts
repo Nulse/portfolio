@@ -3,14 +3,15 @@
 // chosen values become the CSS defaults and this file goes.
 
 export const VARIANT_AXES = {
-  accent: {
-    param: "x",
-    label: "Accent",
+  nav: {
+    param: "n",
+    label: "Nav",
     options: {
-      aucun: "Aucun",
-      safran: "Safran",
-      corail: "Corail",
-      ciel: "Ciel",
+      negatif: "Négatif",
+      verre: "Verre",
+      voile: "Voile",
+      teinte: "Teinte",
+      fondu: "Fondu",
     },
   },
 } as const;

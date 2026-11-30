@@ -297,7 +297,8 @@ export default function HomePage() {
         <h2 id="contact-title" className="section-title reveal">
           {t("contact.title")}
         </h2>
-        <p className="lede reveal">{t("contact.body")}</p>
+        <p className="lede reveal">{t("contact.lead")}</p>
+        <p className="contact-body reveal">{t("contact.body")}</p>
         <p className="reveal">
           <a className="contact-email" href={`mailto:${email}`}>
             {email}

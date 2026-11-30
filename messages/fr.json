@@ -152,7 +152,8 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "Je vis dans la région d’Annecy et de Genève, et je suis disponible pour rejoindre une équipe comme design engineer ou développeur front-end senior. Si ce que vous avez lu vous parle, écrivez-moi : j’aurai plaisir à en discuter.",
+      "lead": "Je suis disponible pour rejoindre une équipe, comme design engineer ou développeur front-end senior.",
+      "body": "Je vis dans la région d’Annecy et de Genève. Si ce que vous avez lu vous parle, écrivez-moi : j’aurai plaisir à en discuter.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Aller au contenu"

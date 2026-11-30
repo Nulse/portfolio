@@ -152,7 +152,8 @@
     },
     "contact": {
       "title": "Contact",
-      "body": "I live in the Annecy and Geneva area, and I’m available to join a team as a design engineer or senior front-end developer. If what you’ve read here speaks to you, write to me: I’d be glad to talk about it.",
+      "lead": "I’m available to join a team, as a design engineer or senior front-end developer.",
+      "body": "I live in the Annecy and Geneva area. If what you’ve read here speaks to you, write to me: I’d be glad to talk about it.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Skip to content"
