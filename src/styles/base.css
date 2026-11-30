@@ -27,7 +27,9 @@
   }
 
   /* On trial, see TrialPanel. */
-  html[data-accroche="sans"] .tagline-inside {
+  html:not([data-accroche="puis"]) .break-puis,
+  html:not([data-accroche="jele"]) .break-jele,
+  html:is([data-accroche="puis"], [data-accroche="jele"]) .break-sens {
     display: none;
   }
 
@@ -53,7 +55,11 @@
 
   ::selection {
     @apply text-ink;
-    background: color-mix(in srgb, var(--color-accent) 35%, var(--color-cream));
+    background: color-mix(
+      in oklab,
+      var(--color-accent) 35%,
+      var(--color-cream)
+    );
   }
 
   :focus-visible {

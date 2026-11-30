@@ -25,4 +25,24 @@
     --motif-solid: 45%;
     @apply right-0 bottom-0 -z-1 h-2/5 w-full lg:top-[4%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
   }
+
+  /* On trial, see TrialPanel: a wireframe has its own outline. */
+  html[data-motif]:not([data-motif="relief"]) {
+    .motif {
+      mask-image: none;
+    }
+
+    .motif-portrait {
+      --motif-x: 0.46;
+      --motif-y: 0.46;
+      left: -50%;
+      width: 160%;
+    }
+
+    .motif-contact {
+      --motif-x: 0.5;
+      --motif-y: 0.5;
+      @apply max-lg:opacity-40;
+    }
+  }
 }

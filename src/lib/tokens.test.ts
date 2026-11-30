@@ -6,7 +6,7 @@ const THEME = `
 @theme {
   --color-*: initial;
   /* --color-old: red; */
-  --color-cream: #f3ede0;
+  --color-cream: oklch(96% 0.015 68);
   --color-rule: color-mix(
     in oklch,
     var(--color-cream) 18%,
@@ -19,7 +19,7 @@ const THEME = `
 
 test("reads one namespace, on one line each", () => {
   assert.deepEqual(readTokens(THEME, "color"), [
-    { name: "cream", value: "#f3ede0" },
+    { name: "cream", value: "oklch(96% 0.015 68)" },
     {
       name: "rule",
       value: "color-mix( in oklch, var(--color-cream) 18%, transparent )",

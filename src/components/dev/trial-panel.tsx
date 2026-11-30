@@ -9,28 +9,20 @@ const AXES = {
     label: "Motif",
     options: {
       relief: "Relief",
-      gravure: "Gravure",
-      points: "Points",
-      courants: "Courants",
-    },
-  },
-  souris: {
-    label: "Souris",
-    options: {
-      poussee: "Poussée (actuelle)",
-      releve: "Relevé",
-      derive: "Dérive",
-      lumiere: "Lumière",
-      aucun: "Aucune",
+      globe: "Globe",
+      tore: "Tore",
+      sablier: "Sablier",
+      ruban: "Ruban",
+      sommet: "Sommet",
     },
   },
   accroche: {
     label: "Accroche",
-    options: { avec: "De l’intérieur", sans: "Sans" },
-  },
-  favicon: {
-    label: "Favicon",
-    options: { initiale: "A crème", sceau: "A marine", trait: "Trait" },
+    options: {
+      sens: "Par le sens",
+      puis: "Après « puis »",
+      jele: "Après « je le »",
+    },
   },
 } as const;
 
@@ -48,16 +40,6 @@ function readChoices(): Choices {
       return [axis, options.includes(wanted) ? wanted : options[0]];
     }),
   ) as Choices;
-}
-
-function showFavicon(name: string) {
-  for (const link of document.querySelectorAll('link[rel="icon"]')) {
-    link.remove();
-  }
-  const link = document.createElement("link");
-  link.rel = "icon";
-  link.href = `/favicons/${name}.png`;
-  document.head.append(link);
 }
 
 export function TrialPanel() {
@@ -81,7 +63,6 @@ export function TrialPanel() {
       document.documentElement.dataset[axis] = choices[axis];
       sessionStorage.setItem(axis, choices[axis]);
     }
-    showFavicon(choices.favicon);
   }, [choices]);
 
   if (!choices || !open) return null;
@@ -99,15 +80,6 @@ export function TrialPanel() {
               aria-pressed={choices[axis] === key}
               onClick={() => setChoices({ ...choices, [axis]: key })}
             >
-              {axis === "favicon" && (
-                // biome-ignore lint/performance/noImgElement: development only
-                <img
-                  src={`/favicons/${key}.png`}
-                  alt=""
-                  width={16}
-                  height={16}
-                />
-              )}
               {label}
             </button>
           ))}

@@ -10,13 +10,13 @@ Next.js 16 (App Router, Cache Components, React Compiler), React 19, TypeScript 
 
 ## Design system
 
-| Where                          | What                                                                                                                                                                          |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/styles/theme.css`         | Tokens: colours, text sizes, fluid spacing, easings, one breakpoint. Tailwind defaults for colours, sizes and breakpoints are removed, so an off-system class does not exist. |
-| `src/styles/utilities.css`     | The few patterns used everywhere: page grid, display type, drawn links, scroll reveal.                                                                                        |
-| `src/styles/components`        | Hand-written CSS, only for what utilities say badly: arrow loop, sliding marker, glass header, canvas masks.                                                                  |
-| `src/components/ui`            | Typed primitives (`Heading`, `Label`, `Lede`, `TextLink`, `ActionLink`, `Section`, `DetailList`…). `className` is for placement; the look belongs to the variants.            |
-| `src/components/home`, `study` | Sections of the pages, built from the primitives.                                                                                                                             |
+| Where                          | What                                                                                                                                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/styles/theme.css`         | Tokens: colours in OKLCH, text sizes, fluid spacing, easings, one breakpoint. Tailwind defaults for colours, sizes and breakpoints are removed, so an off-system class does not exist. |
+| `src/styles/utilities.css`     | The few patterns used everywhere: page grid, display type, drawn links, scroll reveal.                                                                                                 |
+| `src/styles/components`        | Hand-written CSS, only for what utilities say badly: arrow loop, sliding marker, glass header, canvas masks.                                                                           |
+| `src/components/ui`            | Typed primitives (`Heading`, `Label`, `Lede`, `TextLink`, `ActionLink`, `Section`, `DetailList`…). `className` is for placement; the look belongs to the variants.                     |
+| `src/components/home`, `study` | Sections of the pages, built from the primitives.                                                                                                                                      |
 
 ## Commands
 

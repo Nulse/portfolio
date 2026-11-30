@@ -22,11 +22,11 @@ const AA_GRAPHIC = 3;
 export function Contrasts({ colors }: { colors: Token[] }) {
   const t = useTranslations("DesignSystem.colors");
   const format = useFormatter();
-  const hexOf = (name: string) =>
-    colors.find((color) => color.name === name)?.value ?? "#000000";
+  const oklchOf = (name: string) =>
+    colors.find((color) => color.name === name)?.value ?? "";
 
   const rows = PAIRS.map(([front, back]) => {
-    const ratio = contrast(hexOf(front), hexOf(back));
+    const ratio = contrast(oklchOf(front), oklchOf(back));
     return {
       label: `${front} / ${back}`,
       lead: t("ratio", {

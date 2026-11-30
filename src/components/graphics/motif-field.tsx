@@ -2,16 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { createNoise3D } from "simplex-noise";
-import {
-  type Field,
-  type Impulse,
-  POINTER_EFFECTS,
-  type Pointer,
-  PUSH_LIFETIME,
-} from "./field";
-import { drawMotif, MOTIFS } from "./motifs";
+import type { Field, Layer, Pointer } from "./field";
+import { relief } from "./relief";
+import { WIREFRAME_NAMES, wireframe } from "./wireframes";
 
-// Relief drawn on a canvas, with a slow drift and a light answer to the pointer.
+// Motif drawn on a canvas, with a slow drift and a light answer to the pointer.
 // Frozen under prefers-reduced-motion, paused off screen. Its colour is the CSS
 // `color` of the element, its summit the custom properties --motif-x and
 // --motif-y.
@@ -24,9 +19,6 @@ const DRIFT_SPEED = 0.03;
 // Time for the eased pointer to cover two thirds of the way, in milliseconds.
 const FOLLOW_TIME = 220;
 const PRESENCE_TIME = 420;
-
-const PUSH_STRENGTH = 0.35;
-const MAX_IMPULSES = 16;
 
 function mulberry32(seed: number) {
   let state = seed;
@@ -48,21 +40,14 @@ function readStyle(canvas: HTMLCanvasElement) {
     fraction("--motif-x"),
     fraction("--motif-y"),
   ];
-  return {
-    color: computed.color,
-    glow: computed.getPropertyValue("--color-accent"),
-    focus,
-  };
+  return { color: computed.color, focus };
 }
 
 // On trial: chosen in the development panel.
-function readChoice() {
-  const { motif, souris } = document.documentElement.dataset;
-  return {
-    motif: MOTIFS.find((name) => name === motif) ?? MOTIFS[0],
-    effect:
-      POINTER_EFFECTS.find((name) => name === souris) ?? POINTER_EFFECTS[0],
-  };
+function layersOf(field: Field): Layer[] {
+  const { motif } = document.documentElement.dataset;
+  const name = WIREFRAME_NAMES.find((candidate) => candidate === motif);
+  return name ? wireframe(name, field) : relief(field);
 }
 
 export function MotifField({ className, seed = 7 }: MotifFieldProps) {
@@ -78,7 +63,6 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     const startedAt = performance.now();
     const pointer: Pointer = { x: 0, y: 0, presence: 0 };
     const target = { x: 0, y: 0, inside: false };
-    let impulses: Impulse[] = [];
     let width = 0;
     let height = 0;
     let visible = false;
@@ -86,30 +70,22 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     let lastDraw = startedAt;
 
     const draw = (now: number) => {
-      const { color, glow, focus } = readStyle(canvas);
-      const { motif, effect } = readChoice();
-      impulses = impulses.filter(
-        (impulse) => now - impulse.born < PUSH_LIFETIME,
-      );
+      const { color, focus } = readStyle(canvas);
       const time = reducedMotion.matches
         ? 0
         : ((now - startedAt) / 1000) * DRIFT_SPEED;
-      const field: Field = {
-        width,
-        height,
-        time,
-        now,
-        noise,
-        focus,
-        effect,
-        pointer,
-        impulses,
-      };
+      const field = { width, height, time, noise, focus, pointer };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.lineCap = "round";
-      drawMotif(ctx, motif, field, { color, glow });
+      ctx.strokeStyle = color;
+      for (const { path, weight, opacity } of layersOf(field)) {
+        ctx.lineWidth = weight;
+        ctx.globalAlpha = opacity;
+        ctx.stroke(path);
+      }
+      ctx.globalAlpha = 1;
     };
 
     // Damped towards the real pointer, at the same speed on every screen.
@@ -154,16 +130,6 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       const inside = x > 0 && y > 0 && x < rect.width && y < rect.height;
-      if (inside && target.inside) {
-        impulses.push({
-          x,
-          y,
-          vx: (x - target.x) * PUSH_STRENGTH,
-          vy: (y - target.y) * PUSH_STRENGTH,
-          born: performance.now(),
-        });
-        if (impulses.length > MAX_IMPULSES) impulses.shift();
-      }
       // Enters where it is, instead of travelling from its last position.
       if (inside && pointer.presence < 0.01) {
         pointer.x = x;

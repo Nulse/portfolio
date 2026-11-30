@@ -33,7 +33,7 @@ export function Project({
           {meta}
         </Label>
       </header>
-      <div className="col-span-full grid max-w-[60ch] content-start gap-8 lg:-col-start-6 lg:row-span-2 lg:row-start-1">
+      <div className="col-span-full grid max-w-[60ch] content-start gap-9 lg:-col-start-6 lg:row-span-2 lg:row-start-1">
         {children}
       </div>
       {notes && (

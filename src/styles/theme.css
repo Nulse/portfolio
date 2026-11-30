@@ -7,19 +7,20 @@
   --breakpoint-lg: 56rem;
 
   --color-*: initial;
-  --color-cream: #faf1e8;
-  --color-mist: #ebedf6;
-  --color-ink: #0f207f;
-  --color-muted: #444f95;
-  --color-accent: #ff5519;
+  --color-cream: oklch(96.27% 0.015 68);
+  --color-mist: oklch(94.72% 0.012 276);
+  --color-ink: oklch(31.18% 0.159 267);
+  --color-muted: oklch(45.43% 0.114 274);
+  --color-accent: oklch(67.66% 0.216 37);
   /* The accent where it alone tells a state: 3:1 on both backgrounds. */
-  --color-signal: #fb4200;
+  --color-signal: oklch(65.08% 0.228 35.1);
   /* Seen through a difference blend: cream minus ink. */
-  --color-ink-negative: #ebd169;
-  --color-contour: color-mix(in srgb, var(--color-ink) 36%, transparent);
-  --color-underline: color-mix(in srgb, var(--color-ink) 30%, transparent);
-  --color-rule: color-mix(in oklch, var(--color-ink) 18%, transparent);
-  --color-surface: color-mix(in oklch, var(--color-ink) 4%, transparent);
+  --color-ink-negative: oklch(86.19% 0.127 95.5);
+  /* Mixed in oklab: in oklch, `transparent` takes the hue away. */
+  --color-contour: color-mix(in oklab, var(--color-ink) 36%, transparent);
+  --color-underline: color-mix(in oklab, var(--color-ink) 30%, transparent);
+  --color-rule: color-mix(in oklab, var(--color-ink) 18%, transparent);
+  --color-surface: color-mix(in oklab, var(--color-ink) 4%, transparent);
 
   --text-*: initial;
   --text-label: 0.78rem;

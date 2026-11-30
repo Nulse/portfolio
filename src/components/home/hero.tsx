@@ -27,9 +27,10 @@ export function Hero() {
         <p className="animate-rise [animation-delay:0.12s]">
           <span className="display block text-4xl text-balance">
             {t.rich("taglineLead", {
-              inside: (chunks) => (
-                <span className="tagline-inside">{chunks}</span>
-              ),
+              all: () => <br />,
+              sens: () => <br className="break-sens" />,
+              puis: () => <br className="break-puis" />,
+              jele: () => <br className="break-jele" />,
             })}
           </span>{" "}
           <span className="mt-fluid-xs block max-w-[52ch] text-base text-balance whitespace-pre-line">

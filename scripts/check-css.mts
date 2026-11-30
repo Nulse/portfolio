@@ -1,6 +1,7 @@
 // Fails when a stylesheet defines a class, a utility, a token or a custom
 // property that nothing uses any more. Runs in `pnpm verify`: removed markup
-// must take its styles with it.
+// must take its styles with it. Fails too on a colour that is not in oklch, or a
+// mix that is not in oklab.
 import { globSync, readFileSync } from "node:fs";
 
 const read = (pattern: string) =>
@@ -43,7 +44,12 @@ const classes = unique(/\.([a-z][\w-]*)/g);
 const utilities = unique(/@utility ([\w-]+)/g);
 const properties = unique(/(--[\w-]+)\s*:/g);
 
+const otherColors = unique(
+  /(#[\da-f]{3,8}\b|\b(?:rgb|hsl)a?\(|\bin (?:srgb|oklch)\b)/gi,
+);
+
 const problems = [
+  ...otherColors.map((color) => `colour outside oklch: ${color}`),
   ...classes
     .filter((name) => !isWord(name, components))
     .map((name) => `class without markup: .${name}`),

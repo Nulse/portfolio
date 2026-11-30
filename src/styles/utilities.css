@@ -48,12 +48,12 @@
 /* Surface over the page: what passes underneath stays visible, blurred. */
 @utility glass {
   background-color: color-mix(
-    in srgb,
+    in oklab,
     var(--page) var(--glass-opacity, 45%),
     transparent
   );
   box-shadow: inset 0 0 0 1px
-    var(--glass-edge, color-mix(in srgb, var(--color-ink) 10%, transparent));
+    var(--glass-edge, color-mix(in oklab, var(--color-ink) 10%, transparent));
   backdrop-filter: blur(14px);
   transition: background-color 1.4s var(--ease-soft);
 }
