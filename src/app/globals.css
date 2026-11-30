@@ -282,9 +282,22 @@ main {
 }
 
 /* A thin circle: one arrow leaves as the other comes in from behind, always
-   forwards. Hovering moves `translate` and leaving moves `transform`, over the
-   same distance; the other property returns to zero at once, unseen, because
-   the two arrows are one step apart. */
+   forwards. Hovering moves one property and leaving moves the other, over the
+   same distance; the one at rest goes back to zero at once, unseen, because the
+   two arrows are one step apart. Plain `translate` and `transform` do not work
+   here: Lightning CSS merges them. */
+@property --arrow-enter {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --arrow-leave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 .action-mark {
   position: relative;
   flex: none;
@@ -303,8 +316,9 @@ main {
   position: absolute;
   inset: 0;
   margin: auto;
-  transform: translateX(3rem);
-  transition: transform 0.6s var(--ease-out);
+  --arrow-leave: 3rem;
+  transform: translateX(calc(var(--arrow-enter) + var(--arrow-leave)));
+  transition: --arrow-leave 0.6s var(--ease-out);
 }
 
 .action-mark svg:first-child {
@@ -312,9 +326,9 @@ main {
 }
 
 .action:is(:hover, :focus-visible) svg {
-  transform: none;
-  translate: 3rem;
-  transition: translate 0.6s var(--ease-out);
+  --arrow-enter: 3rem;
+  --arrow-leave: 0px;
+  transition: --arrow-enter 0.6s var(--ease-out);
 }
 
 /* ---------- Header ---------- */
