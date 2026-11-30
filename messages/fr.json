@@ -207,28 +207,40 @@
         ]
       },
       "rounds": {
-        "title": "Cinq tours",
+        "title": "Six tours",
         "items": [
           {
             "label": "28 novembre",
             "title": "Trois directions",
             "body": "Trois thèmes complets, sur le vrai texte, à choisir dans le navigateur. J’ai refusé le portrait détouré, un motif trop simple, un grain et des animations si discrets qu’on ne les voyait pas.",
-            "image": "directions",
-            "alt": "Deuxième des trois premières directions, sur fond sombre"
+            "figures": [
+              {
+                "image": "directions",
+                "alt": "Deuxième des trois premières directions, sur fond sombre"
+              }
+            ]
           },
           {
             "label": "28 novembre",
             "title": "Des réglages séparés",
             "body": "Mes retours portaient sur des morceaux de chaque direction. Le choix est devenu un panneau de réglages indépendants : police, palette, photo, présentation. J’ai pu garder la police de l’une et la composition d’une autre.",
-            "image": "settings",
-            "alt": "L’accueil avec une autre police, une autre palette et le nom en très grand sur la photo"
+            "figures": [
+              {
+                "image": "variants",
+                "alt": "Panneau de choix ouvert sur l’accueil : cinq polices de titre, deux accueils, cinq palettes, photo en couleur ou en bichromie, trois présentations des étapes"
+              }
+            ]
           },
           {
             "label": "29 novembre",
             "title": "Le message avant le nom",
             "body": "Mon nom en géant n’apprenait rien à personne : la phrase est devenue le titre. J’ai refusé une présentation en chapitres qui bougeait partout. Pour le trait de navigation, j’ai proposé FLIP ; on en a gardé le principe, mesurer puis n’animer que transform.",
-            "image": "message",
-            "alt": "L’accueil avec trois métiers en titre, sur fond rose argile"
+            "figures": [
+              {
+                "image": "message",
+                "alt": "L’accueil avec trois métiers en titre, sur fond rose argile"
+              }
+            ]
           },
           {
             "label": "30 novembre",
@@ -239,8 +251,31 @@
             "label": "30 novembre",
             "title": "Vérifier autrement",
             "body": "Les erreurs passaient entre les mailles des tests. J’ai fait ajouter une commande de contrôle, puis des relecteurs séparés."
+          },
+          {
+            "label": "30 novembre",
+            "title": "Régler à l’œil",
+            "body": "J’ai gardé le relief du fond et demandé un panneau pour l’affiner moi-même : 25 réglages, de l’épaisseur des lignes à l’effet de la souris, et un bouton qui copie les valeurs. J’en ai changé 18. J’ai presque effacé les grandes formes, remonté le sommet et fait ressortir une ligne sur six. Les valeurs copiées sont devenues le code, puis le panneau a disparu.",
+            "figures": [
+              {
+                "image": "relief-panel",
+                "caption": "Le panneau",
+                "alt": "Panneau de réglage du relief : couleur, opacité et épaisseur des lignes, nombre de lignes, vitesse, taille des formes"
+              },
+              {
+                "image": "relief-before",
+                "caption": "Valeurs de départ",
+                "alt": "Relief très serré, toutes les lignes de même intensité ou presque"
+              },
+              {
+                "image": "relief-after",
+                "caption": "Mes valeurs",
+                "alt": "Relief plus aéré, sommet plus haut, une ligne sur six plus marquée"
+              }
+            ]
           }
-        ]
+        ],
+        "note": "Captures refaites depuis l’historique git."
       },
       "misses": {
         "title": "Ce que les agents ont raté",

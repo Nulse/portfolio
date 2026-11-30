@@ -1,10 +1,18 @@
+import { cx } from "class-variance-authority";
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
-import { useTranslations } from "next-intl";
+import { type Locale, useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import directions from "@/assets/study/directions.webp";
-import message from "@/assets/study/message.webp";
-import settings from "@/assets/study/settings.webp";
+import directionsEn from "@/assets/study/directions-en.webp";
+import directionsFr from "@/assets/study/directions-fr.webp";
+import messageEn from "@/assets/study/message-en.webp";
+import messageFr from "@/assets/study/message-fr.webp";
+import reliefAfter from "@/assets/study/relief-after.webp";
+import reliefBefore from "@/assets/study/relief-before.webp";
+import reliefPanelEn from "@/assets/study/relief-panel-en.webp";
+import reliefPanelFr from "@/assets/study/relief-panel-fr.webp";
+import variantsEn from "@/assets/study/variants-en.webp";
+import variantsFr from "@/assets/study/variants-fr.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { StudySection } from "@/components/study/study-section";
 import { Heading } from "@/components/ui/heading";
@@ -14,19 +22,22 @@ import { DetailList, TextList, TextRow } from "@/components/ui/rows";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 
 type Row = { label: string; lead: string; detail: string };
+type Figure = { image: string; alt: string; caption?: string };
 type Round = {
   label: string;
   title: string;
   body: string;
-  image?: string;
-  alt?: string;
+  figures?: Figure[];
 };
 type Miss = { label: string; body: string };
 
-const IMAGES: Record<string, StaticImageData> = {
-  directions,
-  settings,
-  message,
+const IMAGES: Record<string, Record<Locale, StaticImageData>> = {
+  directions: { fr: directionsFr, en: directionsEn },
+  variants: { fr: variantsFr, en: variantsEn },
+  message: { fr: messageFr, en: messageEn },
+  "relief-panel": { fr: reliefPanelFr, en: reliefPanelEn },
+  "relief-before": { fr: reliefBefore, en: reliefBefore },
+  "relief-after": { fr: reliefAfter, en: reliefAfter },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -66,6 +77,11 @@ export default function AgentsPage() {
               <RoundRow key={round.title} round={round} />
             ))}
           </ol>
+          <div className="page-grid">
+            <p className="col-span-full text-sm text-muted lg:col-start-4">
+              {t("agents.rounds.note")}
+            </p>
+          </div>
         </StudySection>
 
         <StudySection id="misses" title={t("agents.misses.title")}>
@@ -121,15 +137,46 @@ function RoundRow({ round }: { round: Round }) {
         </Heading>
         <p>{round.body}</p>
       </div>
-      {round.image && (
-        <Image
-          className="col-span-full mt-fluid-sm h-auto w-full lg:col-start-4"
-          src={IMAGES[round.image]}
-          alt={round.alt ?? ""}
-          sizes="(min-width: 56rem) 70vw, 92vw"
-        />
-      )}
+      {round.figures && <Figures figures={round.figures} />}
     </li>
+  );
+}
+
+// One wide screenshot, or a panel followed by its before and after.
+function Figures({ figures }: { figures: Figure[] }) {
+  const locale = useLocale();
+  const isWide = figures.length === 1;
+
+  return (
+    <div
+      className={cx(
+        "col-span-full mt-fluid-sm grid gap-x-gutter gap-y-9 lg:col-start-4",
+        !isWide && "grid-cols-2 lg:grid-cols-3",
+      )}
+    >
+      {figures.map(({ image, alt, caption }) => (
+        <figure
+          key={image}
+          className="grid content-start gap-4 max-lg:first:col-span-full"
+        >
+          <Image
+            className="h-auto w-full"
+            src={IMAGES[image][locale]}
+            alt={alt}
+            sizes={
+              isWide
+                ? "(min-width: 56rem) 70vw, 92vw"
+                : "(min-width: 56rem) 24vw, 92vw"
+            }
+          />
+          {caption && (
+            <Label as="figcaption" tone="muted">
+              {caption}
+            </Label>
+          )}
+        </figure>
+      ))}
+    </div>
   );
 }
 

@@ -207,28 +207,40 @@
         ]
       },
       "rounds": {
-        "title": "Five rounds",
+        "title": "Six rounds",
         "items": [
           {
             "label": "28 November",
             "title": "Three directions",
             "body": "Three complete themes, on the real text, to choose from in the browser. I turned down the cut-out portrait, a motif that was too simple, and grain and animations so faint nobody could see them.",
-            "image": "directions",
-            "alt": "Second of the first three directions, on a dark background"
+            "figures": [
+              {
+                "image": "directions",
+                "alt": "Second of the first three directions, on a dark background"
+              }
+            ]
           },
           {
             "label": "28 November",
             "title": "Separate settings",
             "body": "My feedback was about parts of each direction. The choice became a panel of independent settings: typeface, palette, photo, layout. I could keep the typeface of one and the composition of another.",
-            "image": "settings",
-            "alt": "The opening with another typeface, another palette and the name very large over the photo"
+            "figures": [
+              {
+                "image": "variants",
+                "alt": "Panel of choices open over the opening: five heading typefaces, two openings, five palettes, colour or duotone photo, three layouts for the steps"
+              }
+            ]
           },
           {
             "label": "29 November",
             "title": "The message before the name",
             "body": "My name in giant letters told nobody anything: the sentence became the title. I turned down a chapter layout that moved all over the place. For the navigation marker I suggested FLIP; we kept its principle, measure then animate only transform.",
-            "image": "message",
-            "alt": "The opening with three lines of work as the title, on a clay pink background"
+            "figures": [
+              {
+                "image": "message",
+                "alt": "The opening with three lines of work as the title, on a clay pink background"
+              }
+            ]
           },
           {
             "label": "30 November",
@@ -239,8 +251,31 @@
             "label": "30 November",
             "title": "Checking differently",
             "body": "Mistakes were getting past the tests. I had a check command added, then separate reviewers."
+          },
+          {
+            "label": "30 November",
+            "title": "Tuning by eye",
+            "body": "I kept the background relief and asked for a panel to refine it myself: 25 settings, from line weight to the pointer effect, and a button that copies the values. I changed 18 of them. I almost removed the large shapes, moved the summit up and made one line in six stand out. The copied values became the code, then the panel went away.",
+            "figures": [
+              {
+                "image": "relief-panel",
+                "caption": "The panel",
+                "alt": "Panel that adjusts the relief: line colour, opacity and weight, number of lines, speed, size of the shapes"
+              },
+              {
+                "image": "relief-before",
+                "caption": "Starting values",
+                "alt": "Dense relief, with lines of nearly equal strength"
+              },
+              {
+                "image": "relief-after",
+                "caption": "My values",
+                "alt": "Airier relief, higher summit, one line in six stands out"
+              }
+            ]
           }
-        ]
+        ],
+        "note": "Screenshots retaken from the git history. The panel labels were in French; they are translated here."
       },
       "misses": {
         "title": "What the agents got wrong",
