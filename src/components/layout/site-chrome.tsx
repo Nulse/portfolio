@@ -1,17 +1,24 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { LanguageBanner } from "@/components/layout/language-banner";
 import { SectionTones } from "@/components/layout/section-tones";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getPathname } from "@/i18n/navigation";
 
-type SiteChromeProps = { children: ReactNode; isHome?: boolean };
+type SiteChromeProps = {
+  // Path of the page without its language, as in "/agents".
+  path: string;
+  children: ReactNode;
+};
 
-// Skip link, header and main of every page. The links go to the sections of
-// the home page.
-export function SiteChrome({ children, isHome = false }: SiteChromeProps) {
+// Skip link, language banner, header and main of every page. The links go to the
+// sections of the home page.
+export function SiteChrome({ path, children }: SiteChromeProps) {
   const t = useTranslations("Home");
   const locale = useLocale();
-  const base = isHome ? "" : getPathname({ href: "/", locale });
+  const other = locale === "fr" ? "en" : "fr";
+  const otherHref = getPathname({ href: path, locale: other });
+  const base = path === "/" ? "" : getPathname({ href: "/", locale });
   const items = [
     { id: "projects", label: t("nav.projects") },
     { id: "agents", label: t("nav.agents") },
@@ -27,11 +34,24 @@ export function SiteChrome({ children, isHome = false }: SiteChromeProps) {
       >
         {t("skipLink")}
       </a>
+      <LanguageBanner
+        locale={locale}
+        href={otherHref}
+        text={t("language.text")}
+        link={t("language.link")}
+        close={t("language.close")}
+      />
       <SiteHeader
         name={t("hero.name")}
         items={items}
         label={t("nav.label")}
         base={base}
+        language={{
+          href: otherHref,
+          locale: other,
+          code: t("language.code"),
+          name: t("language.name"),
+        }}
       />
       <main id="content">
         <SectionTones />

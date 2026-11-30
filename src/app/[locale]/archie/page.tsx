@@ -11,5 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ArchiePage() {
-  return <PendingStudy step="verify" />;
+  return <PendingStudy step="verify" path="/archie" />;
 }

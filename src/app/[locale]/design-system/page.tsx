@@ -1,0 +1,169 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { Contrasts } from "@/components/design-system/contrasts";
+import { SpacingScale } from "@/components/design-system/spacing-scale";
+import { Specimen } from "@/components/design-system/specimen";
+import { Swatches } from "@/components/design-system/swatches";
+import { TypeScale } from "@/components/design-system/type-scale";
+import { SiteChrome } from "@/components/layout/site-chrome";
+import { StudySection } from "@/components/study/study-section";
+import { ActionLink } from "@/components/ui/action-link";
+import { Callout, Quote } from "@/components/ui/callout";
+import { Heading } from "@/components/ui/heading";
+import { Label } from "@/components/ui/label";
+import { Lede } from "@/components/ui/lede";
+import { DetailList, TextList, TextRow } from "@/components/ui/rows";
+import { LinkGroup, TextLink } from "@/components/ui/text-link";
+import { readTokens } from "@/lib/tokens";
+
+type Row = { label: string; lead: string; detail: string };
+
+// Read when the page is built.
+const theme = readFileSync(join(process.cwd(), "src/styles/theme.css"), "utf8");
+const colors = readTokens(theme, "color").filter(({ name }) => name !== "page");
+const sizes = readTokens(theme, "text");
+const spacings = readTokens(theme, "spacing");
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("DesignSystem");
+  return { title: t("metaTitle"), description: t("lede") };
+}
+
+export default function DesignSystemPage() {
+  const t = useTranslations("DesignSystem");
+  const sample = useTranslations("Home");
+
+  return (
+    <SiteChrome path="/design-system">
+      <article
+        className="shell grid gap-fluid-xl pt-page pb-section"
+        data-section-tone="1"
+      >
+        <header className="grid gap-fluid-md">
+          <Heading as="h1" size="section">
+            {t("title")}
+          </Heading>
+          <Lede>{t("lede")}</Lede>
+        </header>
+
+        <StudySection id="colors" title={t("colors.title")}>
+          <TextRow>{t("colors.body")}</TextRow>
+          <Swatches colors={colors} />
+          <Contrasts colors={colors} />
+        </StudySection>
+
+        <StudySection id="type" title={t("type.title")}>
+          <TextRow>{t("type.body")}</TextRow>
+          <TypeScale sizes={sizes} specimen={t("type.specimen")} />
+        </StudySection>
+
+        <StudySection id="spacing" title={t("spacing.title")}>
+          <TextRow>{t("spacing.body")}</TextRow>
+          <SpacingScale spacings={spacings} />
+        </StudySection>
+
+        <StudySection id="components" title={t("components.title")}>
+          <TextRow>{t("components.body")}</TextRow>
+          <ul className="grid gap-fluid-md">
+            <Specimen
+              name="Heading"
+              rule={t("components.heading")}
+              code={`<Heading as="h2" size="section">…</Heading>\n<Heading as="h2" size="title">…</Heading>\n<Heading as="h3" size="item">…</Heading>`}
+            >
+              <div className="grid gap-4">
+                <p className="display text-5xl">section</p>
+                <p className="display text-3xl">title</p>
+                <p className="display text-2xl">item</p>
+              </div>
+            </Specimen>
+            <Specimen
+              name="Label"
+              rule={t("components.label")}
+              code={`<Label>…</Label>\n<Label tone="muted">…</Label>`}
+            >
+              <p className="flex flex-wrap gap-6">
+                <Label>{sample("steps.verify.meta")}</Label>
+                <Label tone="muted">{sample("steps.verify.meta")}</Label>
+              </p>
+            </Specimen>
+            <Specimen
+              name="Lede"
+              rule={t("components.lede")}
+              code={`<Lede>…</Lede>\n<Lede size="md">…</Lede>`}
+            >
+              <Lede>{sample("steps.intro")}</Lede>
+            </Specimen>
+            <Specimen
+              name="TextLink"
+              rule={t("components.textLink")}
+              code={`<TextLink href="/agents">…</TextLink>\n<TextLink href="https://…">…</TextLink>`}
+            >
+              <LinkGroup>
+                <TextLink href="/agents">{sample("agents.linkLabel")}</TextLink>
+                <TextLink href="https://archie.parisladefense.com/accessibilite">
+                  {sample("steps.verify.linkLabel")}
+                </TextLink>
+              </LinkGroup>
+            </Specimen>
+            <Specimen
+              name="ActionLink"
+              rule={t("components.actionLink")}
+              code={`<ActionLink href="#projects" direction="down">…</ActionLink>`}
+            >
+              <ActionLink href="#components" direction="down">
+                {sample("hero.ctaProjects")}
+              </ActionLink>
+            </Specimen>
+            <Specimen
+              name="Callout, Quote"
+              rule={t("components.callout")}
+              code={`<Callout>…</Callout>\n<Quote source="…">…</Quote>`}
+            >
+              <Callout>{sample("ludotheque.result")}</Callout>
+              <Quote source={sample("steps.design.quoteSource")}>
+                {sample("steps.design.quote")}
+              </Quote>
+            </Specimen>
+            <Specimen
+              name="DetailList"
+              rule={t("components.detailList")}
+              code={`<DetailList rows={[{ label, lead, detail }]} />`}
+            >
+              <div className="w-full">
+                <DetailList
+                  rows={[
+                    {
+                      label: sample("skills.quality.label"),
+                      lead: sample("skills.quality.lead"),
+                      detail: sample("skills.quality.detail"),
+                    },
+                  ]}
+                />
+              </div>
+            </Specimen>
+          </ul>
+        </StudySection>
+
+        <StudySection id="motion" title={t("motion.title")}>
+          <DetailList rows={t.raw("motion.items") as Row[]} />
+        </StudySection>
+
+        <StudySection id="missing" title={t("missing.title")}>
+          <TextList>
+            {(t.raw("missing.items") as string[]).map((item) => (
+              <TextRow key={item}>{item}</TextRow>
+            ))}
+          </TextList>
+        </StudySection>
+
+        <LinkGroup>
+          <TextLink href="/">{t("back")}</TextLink>
+          <TextLink href="/agents">{sample("agents.linkLabel")}</TextLink>
+        </LinkGroup>
+      </article>
+    </SiteChrome>
+  );
+}

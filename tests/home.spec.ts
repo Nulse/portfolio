@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const SLUGS = ["", "agents", "cockpit-medical", "archie"];
+const SLUGS = ["", "agents", "design-system", "cockpit-medical", "archie"];
 const PAGES = SLUGS.flatMap((slug) => [
   { name: `fr/${slug}`, path: `/${slug}` },
   { name: `en/${slug}`, path: `/en/${slug}`.replace(/\/$/, "") },
@@ -103,4 +103,56 @@ test("other projects open one at a time with the keyboard", async ({
   await page.keyboard.press("Enter");
   await expect(buttons.nth(0)).toHaveAttribute("aria-expanded", "false");
   await expect(buttons.nth(1)).toHaveAttribute("aria-expanded", "true");
+});
+
+test("the language link leads to the same page", async ({ page }) => {
+  await page.goto("/agents");
+  await page.getByRole("link", { name: "EN · English version" }).click();
+  await expect(page).toHaveURL(/\/en\/agents$/);
+  await page.getByRole("link", { name: "FR · Version française" }).click();
+  await expect(page).toHaveURL(/\/agents$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+});
+
+test("an unknown address answers 404 in its language", async ({ page }) => {
+  const french = await page.goto("/nulle-part");
+  expect(french?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Page introuvable",
+  );
+  const english = await page.goto("/en/nowhere/at/all");
+  expect(english?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Page not found",
+  );
+});
+
+test.describe("with a browser in English", () => {
+  test.use({ locale: "en-GB" });
+
+  test("the banner offers English, then stays closed", async ({ page }) => {
+    await page.goto("/");
+    const banner = page.getByRole("complementary", {
+      name: "This site is also in English.",
+    });
+    await expect(
+      banner.getByRole("link", { name: "Read it in English" }),
+    ).toHaveAttribute("href", "/en");
+    const { violations } = await new AxeBuilder({ page })
+      .include("aside")
+      .withTags(WCAG)
+      .analyze();
+    expect(violations).toEqual([]);
+
+    await banner.getByRole("button", { name: "Close" }).click();
+    await expect(banner).toHaveCount(0);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await expect(banner).toHaveCount(0);
+  });
+
+  test("the English pages have no banner", async ({ page }) => {
+    await page.goto("/en", { waitUntil: "networkidle" });
+    await expect(page.getByRole("complementary")).toHaveCount(0);
+  });
 });

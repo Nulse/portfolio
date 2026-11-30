@@ -9,7 +9,7 @@ const label = cva("font-label text-label uppercase", {
 });
 
 type LabelProps = VariantProps<typeof label> & {
-  as?: "span" | "p" | "dt" | "figcaption";
+  as?: "span" | "p" | "dt" | "figcaption" | "h3";
   // Placement only.
   className?: string;
   children: ReactNode;

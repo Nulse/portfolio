@@ -2,6 +2,7 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/check-messages.mts && next build",
@@ -10,7 +11,7 @@
     "format": "biome format --write",
     "check:i18n": "node scripts/check-messages.mts",
     "check:css": "node scripts/check-css.mts",
-    "verify:fast": "biome check && tsc --noEmit && node scripts/check-messages.mts && node scripts/check-css.mts && knip",
+    "verify:fast": "biome check && tsc --noEmit && node scripts/check-messages.mts && node scripts/check-css.mts && node --test --test-reporter=dot \"src/**/*.test.ts\" && knip",
     "verify": "pnpm verify:fast && pnpm build && playwright test",
     "capture": "node scripts/capture-tiles.mts"
   },

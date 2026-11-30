@@ -4,15 +4,15 @@ import { SiteChrome } from "@/components/layout/site-chrome";
 import { Callout } from "@/components/ui/callout";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 
-type PendingStudyProps = { step: "design" | "verify" };
+type PendingStudyProps = { step: "design" | "verify"; path: string };
 
 // Case study not written yet: the summary of the home page, and a plain notice.
-export function PendingStudy({ step }: PendingStudyProps) {
+export function PendingStudy({ step, path }: PendingStudyProps) {
   const home = useTranslations("Home.steps");
   const t = useTranslations("Study");
 
   return (
-    <SiteChrome>
+    <SiteChrome path={path}>
       <div className="shell pt-page pb-section" data-section-tone="1">
         <Project
           heading="h1"

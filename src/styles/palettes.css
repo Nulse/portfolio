@@ -1,0 +1,16 @@
+/* Colours on trial, switched by the development panel. The chosen values go to
+   theme.css and this file goes. */
+html[data-palette^="figma"] {
+  --color-cream: #faf1e8;
+  --color-mist: #eaecf7;
+  --color-ink: #071b87;
+  --color-muted: #3f4b9a;
+  --color-accent: #ff5519;
+  --color-ink-negative: #f3d661;
+  --color-surface: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+/* Same, with the accent darkened until it reaches 3:1 on both backgrounds. */
+html[data-palette="figma-contraste"] {
+  --color-accent: #fb4200;
+}

@@ -195,7 +195,6 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
     const noise = createNoise3D(mulberry32(seed));
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const startedAt = performance.now();
-    const style = readStyle(canvas);
     let impulses: Impulse[] = [];
     let lastPointer: { x: number; y: number } | null = null;
     let width = 0;
@@ -214,6 +213,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
+      const style = readStyle(canvas);
       ctx.strokeStyle = style.color;
       ctx.lineCap = "round";
       drawTopo({ ctx, width, height, time, now, noise, style, impulses });

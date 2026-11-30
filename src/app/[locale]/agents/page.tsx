@@ -40,7 +40,7 @@ export default function AgentsPage() {
   const misses = t.raw("agents.misses.items") as Miss[];
 
   return (
-    <SiteChrome>
+    <SiteChrome path="/agents">
       <article
         className="shell grid gap-fluid-xl pt-page pb-section"
         data-section-tone="1"
@@ -94,6 +94,7 @@ export default function AgentsPage() {
 
         <LinkGroup>
           <TextLink href="/">{t("back")}</TextLink>
+          <TextLink href="/design-system">{t("designSystem")}</TextLink>
         </LinkGroup>
       </article>
     </SiteChrome>

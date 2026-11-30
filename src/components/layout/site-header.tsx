@@ -7,12 +7,16 @@ import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
 type NavItem = { id: string; label: string };
 
+type Language = { href: string; locale: string; code: string; name: string };
+
 type SiteHeaderProps = {
   name: string;
   items: NavItem[];
   label: string;
   // Path of the home page, empty on the home page itself.
   base: string;
+  // The same page in the other language.
+  language: Language;
 };
 
 // Sections without a link: reaching them hides the marker.
@@ -20,7 +24,13 @@ const UNLINKED_SECTIONS = ["top", "others"];
 
 // The name and the links are fixed one by one, not the header around them:
 // each needs its own blending with the page.
-export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
+export function SiteHeader({
+  name,
+  items,
+  label,
+  base,
+  language,
+}: SiteHeaderProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
   const [current, select] = useScrollSpy([
@@ -40,7 +50,7 @@ export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
       >
         <ul
           ref={listRef}
-          className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
+          className="flex flex-wrap gap-x-3.5 gap-y-1 lg:gap-x-8"
         >
           {items.map((item) => (
             <li key={item.id}>
@@ -54,6 +64,17 @@ export function SiteHeader({ name, items, label, base }: SiteHeaderProps) {
               </a>
             </li>
           ))}
+          <li className="lg:border-l lg:border-rule lg:pl-6">
+            <a
+              className="block py-1.5"
+              href={language.href}
+              lang={language.locale}
+              hrefLang={language.locale}
+            >
+              {language.code}
+              <span className="sr-only"> · {language.name}</span>
+            </a>
+          </li>
         </ul>
         <Marker ref={markerRef} axis="x" />
       </nav>

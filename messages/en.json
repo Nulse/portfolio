@@ -78,7 +78,8 @@
     "agents": {
       "title": "Designing and building with AI agents",
       "body": "What I delegate to them, what I decide, how I check their work. This site is the example: the case study tells how it was made, failed attempts included.",
-      "linkLabel": "Read the case study of this site"
+      "linkLabel": "Read the case study of this site",
+      "designSystemLabel": "See the design system"
     },
     "ludotheque": {
       "project": "Ludothèque",
@@ -156,7 +157,14 @@
       "body": "I live in the Annecy and Geneva area. A role, a question about my work? Write to me, I’d be glad to talk about it.",
       "email": "contact@aurelienravier.com"
     },
-    "skipLink": "Skip to content"
+    "skipLink": "Skip to content",
+    "language": {
+      "code": "FR",
+      "name": "Version française",
+      "text": "Ce site existe aussi en français.",
+      "link": "Le lire en français",
+      "close": "Fermer"
+    }
   },
   "Study": {
     "back": "Back to the home page",
@@ -295,6 +303,75 @@
           "Stop: without instructions, an agent adds an effect, an adjective, a section."
         ]
       }
+    },
+    "designSystem": "See the design system"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This address does not lead to any page of this site.",
+    "home": "Go to the home page",
+    "agents": "Read the case study of this site"
+  },
+  "DesignSystem": {
+    "metaTitle": "Design system · Aurélien Ravier",
+    "title": "Design system",
+    "back": "Back to the home page",
+    "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
+    "colors": {
+      "title": "Colours",
+      "body": "Five base colours, the others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
+      "ratio": "{value}:1",
+      "text": "Text, WCAG AA",
+      "graphic": "Graphic marks, WCAG AA",
+      "decoration": "Decoration only, never text"
+    },
+    "type": {
+      "title": "Typography",
+      "body": "Fraunces for titles, Instrument Sans for text, IBM Plex Sans Condensed for labels. The large sizes follow the width of the screen.",
+      "specimen": "Design"
+    },
+    "spacing": {
+      "title": "Spacing",
+      "body": "The distances that grow with the screen. Fixed distances use the Tailwind scale."
+    },
+    "components": {
+      "title": "Components",
+      "body": "Each component is shown with the texts of the site. The className prop places it; its look only changes through its variants.",
+      "heading": "The level of a title and its size are chosen apart: the outline of the page does not depend on the design.",
+      "label": "Dates, roles, captions. Never a sentence.",
+      "lede": "First paragraph of a section.",
+      "textLink": "The address decides: another site opens in a new tab, announced to screen readers.",
+      "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
+      "callout": "A result, or someone else’s words with their source.",
+      "detailList": "Three text sizes aligned on the top of the capitals, with an optical correction on the largest."
+    },
+    "motion": {
+      "title": "Motion",
+      "items": [
+        {
+          "label": "Sliding lines",
+          "lead": "Only transform is animated",
+          "detail": "The link is measured once per change; the movement does not recompute the layout."
+        },
+        {
+          "label": "Reveals",
+          "lead": "In CSS, on scroll",
+          "detail": "No JavaScript. In a browser that does not support them, the text is simply there."
+        },
+        {
+          "label": "Reduced motion",
+          "lead": "Everything stops",
+          "detail": "prefers-reduced-motion turns off animations and transitions, and freezes the grain and the contour lines."
+        }
+      ]
+    },
+    "missing": {
+      "title": "What is missing",
+      "items": [
+        "No dark theme.",
+        "No Figma library: the code is the source.",
+        "The components of this site only: no form, no data table."
+      ]
     }
   }
 }

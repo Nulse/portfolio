@@ -9,7 +9,7 @@ import { SiteChrome } from "@/components/layout/site-chrome";
 
 export default function HomePage() {
   return (
-    <SiteChrome isHome>
+    <SiteChrome path="/">
       <Hero />
       <StepsSection />
       <AgentsSection />

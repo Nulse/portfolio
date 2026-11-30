@@ -11,6 +11,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     channel: "chrome",
+    locale: "fr-FR",
     contextOptions: { reducedMotion: "reduce" },
   },
   webServer: {

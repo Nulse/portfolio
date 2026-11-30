@@ -29,6 +29,9 @@ export function AgentsSection() {
           <Lede size="md">{t("agents.body")}</Lede>
           <LinkGroup>
             <TextLink href="/agents">{t("agents.linkLabel")}</TextLink>
+            <TextLink href="/design-system">
+              {t("agents.designSystemLabel")}
+            </TextLink>
           </LinkGroup>
         </div>
       </div>

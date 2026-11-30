@@ -10,7 +10,7 @@
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
       "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface.",
-      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA : ils écrivent le code, je vérifie et je décide.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA : ils écrivent le code, je vérifie et je décide.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -29,7 +29,7 @@
     "steps": {
       "title": "Comment je travaille",
       "intro": "Comprendre, concevoir, construire, vérifier. Pour chaque étape, des projets récents menés en agence, chez Unflux.",
-      "alsoLabel": "Aussi :",
+      "alsoLabel": "Aussi :",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
@@ -58,7 +58,7 @@
         "villa": {
           "project": "Villa Beausoleil",
           "meta": "Site en récit animé · 2026 · jamais mis en ligne",
-          "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale.",
+          "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale.",
           "also": "concevoir, du concept à la direction artistique."
         }
       },
@@ -66,7 +66,7 @@
         "label": "Vérifier",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
+        "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
         "also": "construire les animations GSAP et la couche visuelle de l’application.",
         "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
         "linkLabel": "Lire la déclaration d’accessibilité"
@@ -77,8 +77,9 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
-      "linkLabel": "Lire l’étude de cas du site"
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "linkLabel": "Lire l’étude de cas du site",
+      "designSystemLabel": "Voir le design system"
     },
     "ludotheque": {
       "project": "Ludothèque",
@@ -109,16 +110,16 @@
       "interface": {
         "label": "Interface",
         "lead": "HTML sémantique, CSS moderne, design systems",
-        "detail": "Nesting, :has(), cascade layers, OKLCH. Tailwind et tokens, composants typés réutilisables, primitives accessibles (Radix UI, shadcn)"
+        "detail": "Nesting, :has(), cascade layers, OKLCH. Tailwind et tokens, composants typés réutilisables, primitives accessibles (Radix UI, shadcn)"
       },
       "frameworks": {
         "label": "Frameworks",
         "lead": "React, Next.js, TypeScript",
-        "detail": "Au quotidien. Aussi pratiqués : Vue 2 et Nuxt, Astro, Vite"
+        "detail": "Au quotidien. Aussi pratiqués : Vue 2 et Nuxt, Astro, Vite"
       },
       "agents": {
         "label": "Agents et outils",
-        "lead": "Claude Code : skills, hooks, MCP",
+        "lead": "Claude Code : skills, hooks, MCP",
         "detail": "Git, CI/CD GitLab, i18n"
       },
       "quality": {
@@ -153,10 +154,17 @@
     "contact": {
       "title": "Contact",
       "lead": "Je suis disponible pour rejoindre une équipe, comme design engineer ou développeur front-end senior.",
-      "body": "Je vis dans la région d’Annecy et de Genève. Un poste, une question sur mon travail ? Écrivez-moi, j’aurai plaisir à en discuter.",
+      "body": "Je vis dans la région d’Annecy et de Genève. Un poste, une question sur mon travail ? Écrivez-moi, j’aurai plaisir à en discuter.",
       "email": "contact@aurelienravier.com"
     },
-    "skipLink": "Aller au contenu"
+    "skipLink": "Aller au contenu",
+    "language": {
+      "code": "EN",
+      "name": "English version",
+      "text": "This site is also in English.",
+      "link": "Read it in English",
+      "close": "Close"
+    }
   },
   "Study": {
     "back": "Retour à l’accueil",
@@ -203,21 +211,21 @@
           {
             "label": "28 novembre",
             "title": "Des réglages séparés",
-            "body": "Mes retours portaient sur des morceaux de chaque direction. Le choix est devenu un panneau de réglages indépendants : police, palette, photo, présentation. J’ai pu garder la police de l’une et la composition d’une autre.",
+            "body": "Mes retours portaient sur des morceaux de chaque direction. Le choix est devenu un panneau de réglages indépendants : police, palette, photo, présentation. J’ai pu garder la police de l’une et la composition d’une autre.",
             "image": "settings",
             "alt": "L’accueil avec une autre police, une autre palette et le nom en très grand sur la photo"
           },
           {
             "label": "29 novembre",
             "title": "Le message avant le nom",
-            "body": "Mon nom en géant n’apprenait rien à personne : la phrase est devenue le titre. J’ai refusé une présentation en chapitres qui bougeait partout. Pour le trait de navigation, j’ai proposé FLIP ; on en a gardé le principe, mesurer puis n’animer que transform.",
+            "body": "Mon nom en géant n’apprenait rien à personne : la phrase est devenue le titre. J’ai refusé une présentation en chapitres qui bougeait partout. Pour le trait de navigation, j’ai proposé FLIP ; on en a gardé le principe, mesurer puis n’animer que transform.",
             "image": "message",
             "alt": "L’accueil avec trois métiers en titre, sur fond rose argile"
           },
           {
             "label": "30 novembre",
             "title": "Le bon métier en premier",
-            "body": "« Design engineer » est passé devant. J’ai fait retirer un vocabulaire de prestataire, un titre qui promettait plus que le projet ne montrait, et une phrase qu’il fallait lire trois fois."
+            "body": "« Design engineer » est passé devant. J’ai fait retirer un vocabulaire de prestataire, un titre qui promettait plus que le projet ne montrait, et une phrase qu’il fallait lire trois fois."
           },
           {
             "label": "30 novembre",
@@ -231,7 +239,7 @@
         "items": [
           {
             "label": "Vu par moi",
-            "body": "Un grain délavé : le filtre calculait dans le mauvais espace de couleur."
+            "body": "Un grain délavé : le filtre calculait dans le mauvais espace de couleur."
           },
           {
             "label": "Vu par moi",
@@ -247,11 +255,11 @@
           },
           {
             "label": "Fausse alerte",
-            "body": "Un défaut de contraste annoncé à tort : l’outil ne sait pas lire un mode de fusion."
+            "body": "Un défaut de contraste annoncé à tort : l’outil ne sait pas lire un mode de fusion."
           },
           {
             "label": "Vu par un relecteur",
-            "body": "« Seul développeur front » sur un projet où d’autres ont écrit du code."
+            "body": "« Seul développeur front » sur un projet où d’autres ont écrit du code."
           },
           {
             "label": "Vu par l’agent",
@@ -266,7 +274,7 @@
           {
             "label": "Direction artistique",
             "lead": "12 défauts relevés",
-            "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
+            "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
           },
           {
             "label": "Faits",
@@ -290,11 +298,80 @@
         ],
         "failsTitle": "Ça n’aide pas à",
         "fails": [
-          "Savoir ce qui est vrai sur moi : il faut une source écrite, et quelqu’un pour la contredire.",
-          "Juger son propre travail : la plupart des erreurs listées plus haut passaient les vérifications du moment.",
-          "S’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
+          "Savoir ce qui est vrai sur moi : il faut une source écrite, et quelqu’un pour la contredire.",
+          "Juger son propre travail : la plupart des erreurs listées plus haut passaient les vérifications du moment.",
+          "S’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
         ]
       }
+    },
+    "designSystem": "Voir le design system"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "body": "Cette adresse ne mène à aucune page de ce site.",
+    "home": "Aller à l’accueil",
+    "agents": "Lire l’étude de cas du site"
+  },
+  "DesignSystem": {
+    "metaTitle": "Design system · Aurélien Ravier",
+    "title": "Design system",
+    "back": "Retour à l’accueil",
+    "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
+    "colors": {
+      "title": "Couleurs",
+      "body": "Cinq couleurs de base, les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
+      "ratio": "{value} : 1",
+      "text": "Texte, WCAG AA",
+      "graphic": "Repères graphiques, WCAG AA",
+      "decoration": "Décor seulement, jamais de texte"
+    },
+    "type": {
+      "title": "Typographie",
+      "body": "Fraunces pour les titres, Instrument Sans pour les textes, IBM Plex Sans Condensed pour les étiquettes. Les grandes tailles suivent la largeur de l’écran.",
+      "specimen": "Concevoir"
+    },
+    "spacing": {
+      "title": "Espacements",
+      "body": "Les distances qui grandissent avec l’écran. Les distances fixes prennent l’échelle de Tailwind."
+    },
+    "components": {
+      "title": "Composants",
+      "body": "Chaque composant est montré avec les textes du site. La propriété className sert à le placer ; son aspect ne change que par ses variantes.",
+      "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin.",
+      "label": "Dates, rôles, légendes. Jamais pour une phrase.",
+      "lede": "Premier paragraphe d’une section.",
+      "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran.",
+      "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
+      "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
+      "detailList": "Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande."
+    },
+    "motion": {
+      "title": "Mouvement",
+      "items": [
+        {
+          "label": "Traits glissants",
+          "lead": "Seul transform est animé",
+          "detail": "Le lien est mesuré une fois par changement ; le déplacement ne recalcule pas la mise en page."
+        },
+        {
+          "label": "Apparitions",
+          "lead": "En CSS, au défilement",
+          "detail": "Sans JavaScript. Dans un navigateur qui ne les gère pas, le texte est simplement là."
+        },
+        {
+          "label": "Mouvement réduit",
+          "lead": "Tout s’arrête",
+          "detail": "prefers-reduced-motion coupe les animations et les transitions, fige le grain et le relief."
+        }
+      ]
+    },
+    "missing": {
+      "title": "Ce qui manque",
+      "items": [
+        "Pas de thème sombre.",
+        "Pas de bibliothèque Figma : la source est le code.",
+        "Les composants de ce site seulement : ni formulaire, ni tableau de données."
+      ]
     }
   }
 }

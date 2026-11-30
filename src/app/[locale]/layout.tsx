@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { PaletteSwitch } from "@/components/dev/palette-switch";
 import { routing } from "@/i18n/routing";
 import "@/styles/app.css";
 
@@ -46,7 +47,11 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* The texts stay on the server. */}
+        <NextIntlClientProvider messages={null}>
+          {children}
+        </NextIntlClientProvider>
+        {process.env.NODE_ENV === "development" && <PaletteSwitch />}
       </body>
     </html>
   );
