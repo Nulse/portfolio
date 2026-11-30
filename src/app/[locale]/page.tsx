@@ -303,21 +303,16 @@ export default function HomePage() {
             {email}
           </a>
         </p>
-        <div className="contact-foot reveal">
-          <p>{t("contact.location")}</p>
-          <ul className="contact-links label">
-            <li>
-              <ExternalLink href={LINKEDIN_URL}>
-                {t("links.linkedin")}
-              </ExternalLink>
-            </li>
-            <li>
-              <ExternalLink href={BEHANCE_URL}>
-                {t("links.behance")}
-              </ExternalLink>
-            </li>
-          </ul>
-        </div>
+        <ul className="contact-links label reveal">
+          <li>
+            <ExternalLink href={LINKEDIN_URL}>
+              {t("links.linkedin")}
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink href={BEHANCE_URL}>{t("links.behance")}</ExternalLink>
+          </li>
+        </ul>
       </section>
     </SiteChrome>
   );

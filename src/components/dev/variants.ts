@@ -3,10 +3,15 @@
 // chosen values become the CSS defaults and this file goes.
 
 export const VARIANT_AXES = {
-  palette: {
-    param: "c",
-    label: "Palette",
-    options: { brume: "Brume safran", marine: "Crème marine" },
+  accent: {
+    param: "x",
+    label: "Accent",
+    options: {
+      aucun: "Aucun",
+      safran: "Safran",
+      corail: "Corail",
+      ciel: "Ciel",
+    },
   },
 } as const;
 
