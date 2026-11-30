@@ -23,6 +23,7 @@ Personal site of a senior front-end developer and design engineer. French at the
 
 - Build from the existing primitives and tokens first; a new size, colour or spacing is a design decision, not an arbitrary value
 - `className` on a primitive is for placement only
+- A change to a token or a primitive updates the `/design-system` page in the same commit: demos, code samples and rules, in both languages (`check-design-system` only sees missing components)
 - After a change to the styles, compare screenshots: the tests do not see a lost position
 - A change takes its dead code with it: no unused variant, style, text or dependency left behind
 - Texts in `messages/` and `content/` are not changed without Aurélien's approval

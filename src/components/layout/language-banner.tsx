@@ -40,20 +40,30 @@ export function LanguageBanner({
 
   return (
     <aside
-      className="glass [--glass-opacity:90%] fixed bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl px-6 py-3 text-sm motion-safe:animate-rise"
+      className="glass [--glass-opacity:90%] fixed bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-x-4 rounded-3xl px-6 py-2 text-sm motion-safe:animate-rise"
       lang={other}
       aria-label={text}
     >
-      <p>{text}</p>
-      <a className="link font-medium" href={href} hrefLang={other}>
-        {link}
-      </a>
+      <p className="leading-7">
+        {text}{" "}
+        <a className="link ml-1 font-medium" href={href} hrefLang={other}>
+          {link}
+        </a>
+      </p>
       <button
-        className="cursor-pointer py-1 text-muted hover:text-ink"
+        className="-mr-2 grid size-8 flex-none cursor-pointer place-items-center text-muted hover:text-ink"
         type="button"
+        aria-label={close}
         onClick={dismiss}
       >
-        {close}
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            d="M2 2l12 12M14 2L2 14"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
       </button>
     </aside>
   );

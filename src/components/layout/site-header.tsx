@@ -7,7 +7,14 @@ import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
 type NavItem = { id: string; label: string };
 
-type Language = { href: string; locale: string; code: string; name: string };
+type Language = {
+  href: string;
+  locale: string;
+  code: string;
+  name: string;
+  // Code of the language of the page.
+  current: string;
+};
 
 type SiteHeaderProps = {
   name: string;
@@ -44,40 +51,58 @@ export function SiteHeader({
       <a className="site-name display text-xl" href={`${base}#top`}>
         {name}
       </a>
-      <nav
-        className="site-nav font-label text-label uppercase max-lg:tracking-wider"
-        aria-label={label}
-      >
-        <ul
-          ref={listRef}
-          className="flex flex-wrap gap-x-3.5 gap-y-1 lg:gap-x-8"
+      <LanguageLink language={language} place="name" />
+      <div className="site-tools">
+        <nav
+          className="site-nav font-label text-label uppercase max-lg:tracking-wider"
+          aria-label={label}
         >
-          {items.map((item) => (
-            <li key={item.id}>
-              <a
-                className="block py-1.5"
-                href={`${base}#${item.id}`}
-                aria-current={current === item.id ? "true" : undefined}
-                onClick={() => select(item.id)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-          <li className="lg:border-l lg:border-rule lg:pl-6">
-            <a
-              className="block py-1.5"
-              href={language.href}
-              lang={language.locale}
-              hrefLang={language.locale}
-            >
-              {language.code}
-              <span className="sr-only"> · {language.name}</span>
-            </a>
-          </li>
-        </ul>
-        <Marker ref={markerRef} axis="x" />
-      </nav>
+          <ul
+            ref={listRef}
+            className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
+          >
+            {items.map((item) => (
+              <li key={item.id}>
+                <a
+                  className="block py-1.5"
+                  href={`${base}#${item.id}`}
+                  aria-current={current === item.id ? "true" : undefined}
+                  onClick={() => select(item.id)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Marker ref={markerRef} axis="x" />
+        </nav>
+        <LanguageLink language={language} place="nav" />
+      </div>
     </header>
+  );
+}
+
+type LanguageLinkProps = { language: Language; place: "name" | "nav" };
+
+// On trial: the link is in both places, the development panel shows one.
+function LanguageLink({ language, place }: LanguageLinkProps) {
+  return (
+    <p
+      className="site-language font-label text-label uppercase"
+      data-place={place}
+    >
+      <span className="site-language-current" aria-hidden="true">
+        {language.current}
+      </span>
+      <a
+        className="block py-1.5"
+        href={language.href}
+        lang={language.locale}
+        hrefLang={language.locale}
+      >
+        {language.code}
+        <span className="sr-only"> · {language.name}</span>
+      </a>
+    </p>
   );
 }

@@ -74,9 +74,15 @@ export default function DesignSystemPage() {
               code={`<Heading as="h2" size="section">…</Heading>\n<Heading as="h2" size="title">…</Heading>\n<Heading as="h3" size="item">…</Heading>`}
             >
               <div className="grid gap-4">
-                <p className="display text-5xl">section</p>
-                <p className="display text-3xl">title</p>
-                <p className="display text-2xl">item</p>
+                <Heading as="p" size="section">
+                  section
+                </Heading>
+                <Heading as="p" size="title">
+                  title
+                </Heading>
+                <Heading as="p" size="item">
+                  item
+                </Heading>
               </div>
             </Specimen>
             <Specimen
@@ -97,7 +103,7 @@ export default function DesignSystemPage() {
               <Lede>{sample("steps.intro")}</Lede>
             </Specimen>
             <Specimen
-              name="TextLink"
+              name="TextLink, LinkGroup"
               rule={t("components.textLink")}
               code={`<TextLink href="/agents">…</TextLink>\n<TextLink href="https://…">…</TextLink>`}
             >
@@ -128,9 +134,9 @@ export default function DesignSystemPage() {
               </Quote>
             </Specimen>
             <Specimen
-              name="DetailList"
+              name="DetailList, TextList, TextRow"
               rule={t("components.detailList")}
-              code={`<DetailList rows={[{ label, lead, detail }]} />`}
+              code={`<DetailList rows={[{ label, lead, detail }]} />\n<TextList>\n  <TextRow label="…">…</TextRow>\n</TextList>`}
             >
               <div className="w-full">
                 <DetailList
@@ -143,20 +149,19 @@ export default function DesignSystemPage() {
                   ]}
                 />
               </div>
+              <div className="w-full">
+                <TextList>
+                  <TextRow label="2015">
+                    {sample("career.items.2.body")}
+                  </TextRow>
+                </TextList>
+              </div>
             </Specimen>
           </ul>
         </StudySection>
 
         <StudySection id="motion" title={t("motion.title")}>
           <DetailList rows={t.raw("motion.items") as Row[]} />
-        </StudySection>
-
-        <StudySection id="missing" title={t("missing.title")}>
-          <TextList>
-            {(t.raw("missing.items") as string[]).map((item) => (
-              <TextRow key={item}>{item}</TextRow>
-            ))}
-          </TextList>
         </StudySection>
 
         <LinkGroup>

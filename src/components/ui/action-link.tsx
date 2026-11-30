@@ -17,14 +17,14 @@ export function ActionLink({
 
   return (
     <a
-      className={`action-link inline-flex items-center gap-4 ${className}`}
+      className={`action-link inline-flex items-center gap-3.5 ${className}`}
       href={href}
     >
       <span className={`action-mark ${rotation}`} aria-hidden="true">
         <Arrow />
         <Arrow />
       </span>
-      <span className="font-display text-xl tracking-display">{children}</span>
+      <span className="font-display text-lg tracking-display">{children}</span>
     </a>
   );
 }

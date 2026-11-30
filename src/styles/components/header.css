@@ -1,13 +1,6 @@
-/* Small screens: four items over two lines would cover the text, so the header
-   stays at the top of the page. */
 @layer components {
-  .site-header {
-    @variant max-lg {
-      @apply absolute inset-x-0 top-0 z-45 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
-    }
-  }
-
-  .site-nav {
+  .site-nav,
+  .site-language {
     position: relative;
 
     :focus-visible {
@@ -15,15 +8,34 @@
     }
   }
 
+  /* Small screens: four items over two lines would cover the text, so the header
+     stays at the top of the page. */
+  @variant max-lg {
+    .site-header {
+      @apply absolute inset-x-0 top-0 z-45 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
+    }
+
+    .site-tools {
+      display: contents;
+    }
+
+    .site-nav {
+      @apply order-last w-full;
+    }
+  }
+
   /* Large screens: the name and the links are fixed one by one, each needs its
      own blending with the page. */
   @variant lg {
-    .site-name,
-    .site-nav {
+    .site-header {
       --edge: max(
         var(--spacing-shell),
         calc(50% - var(--container-shell) / 2 + var(--spacing-shell))
       );
+    }
+
+    .site-name,
+    .site-tools {
       @apply fixed top-4 z-45 flex h-12 items-center;
     }
 
@@ -35,15 +47,81 @@
       mix-blend-mode: difference;
     }
 
-    .site-nav {
-      right: var(--edge);
+    /* The glass runs past the edge of the grid. */
+    .site-tools {
+      right: calc(var(--edge) - 1.5rem);
+      @apply gap-2;
     }
 
-    /* Glass behind the links, drawn past them so that they stay on the edge of
-       the grid. */
-    .site-nav::before {
-      content: "";
-      @apply glass absolute -inset-x-6 inset-y-0 -z-1 rounded-full;
+    .site-nav {
+      @apply glass flex h-full items-center rounded-full px-6;
     }
+  }
+}
+
+/* Language link on trial, see LanguagePanel. */
+.site-language-current {
+  display: none;
+}
+
+.site-language {
+  display: flex;
+}
+
+html:not([data-language="nom"]) .site-language[data-place="name"],
+html[data-language="nom"] .site-language[data-place="nav"] {
+  display: none;
+}
+
+/* Two languages, the other one quieter. */
+html[data-language="bascule"] .site-language {
+  gap: 0.6em;
+  align-items: center;
+
+  .site-language-current {
+    display: block;
+  }
+
+  a {
+    color: var(--color-muted);
+  }
+
+  a:hover {
+    color: var(--color-ink);
+  }
+}
+
+@variant lg {
+  html:not([data-language]) .site-language,
+  html[data-language="pastille"] .site-language {
+    @apply glass size-12 items-center justify-center rounded-full;
+  }
+
+  html:is([data-language="discret"], [data-language="bascule"]) {
+    .site-tools {
+      @apply glass gap-8 rounded-full pr-6;
+    }
+
+    .site-nav {
+      padding-right: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+  }
+
+  html[data-language="discret"] .site-language {
+    color: var(--color-muted);
+  }
+
+  html[data-language="bascule"] .site-language {
+    margin-left: 1rem;
+  }
+
+  html[data-language="nom"] .site-language {
+    @apply fixed top-4 z-45 h-12 items-center;
+    left: calc(var(--edge) + clamp(10.25rem, 14.1vw, 12.75rem));
+    color: var(--color-ink-negative);
+    mix-blend-mode: difference;
   }
 }

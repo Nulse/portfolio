@@ -3,12 +3,14 @@ import { DetailList } from "@/components/ui/rows";
 import { contrast } from "@/lib/contrast";
 import type { Token } from "@/lib/tokens";
 
-// Every pair of text and background the site uses, then the accent.
+// Every pair of text and background the site uses, then the marks.
 const PAIRS = [
   ["ink", "cream"],
   ["ink", "mist"],
   ["muted", "cream"],
   ["muted", "mist"],
+  ["signal", "cream"],
+  ["signal", "mist"],
   ["accent", "cream"],
   ["accent", "mist"],
 ] as const;

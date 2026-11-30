@@ -319,7 +319,7 @@
     "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
     "colors": {
       "title": "Colours",
-      "body": "Five base colours, the others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
+      "body": "Cream, blue-grey and navy, a coral for decoration, the same one darker for the marks. The others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
       "ratio": "{value}:1",
       "text": "Text, WCAG AA",
       "graphic": "Graphic marks, WCAG AA",
@@ -343,7 +343,7 @@
       "textLink": "The address decides: another site opens in a new tab, announced to screen readers.",
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Three text sizes aligned on the top of the capitals, with an optical correction on the largest."
+      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest."
     },
     "motion": {
       "title": "Motion",
@@ -363,14 +363,6 @@
           "lead": "Everything stops",
           "detail": "prefers-reduced-motion turns off animations and transitions, and freezes the grain and the contour lines."
         }
-      ]
-    },
-    "missing": {
-      "title": "What is missing",
-      "items": [
-        "No dark theme.",
-        "No Figma library: the code is the source.",
-        "The components of this site only: no form, no data table."
       ]
     }
   }

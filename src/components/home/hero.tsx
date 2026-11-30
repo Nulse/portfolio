@@ -28,7 +28,7 @@ export function Hero() {
           <span className="display block text-4xl text-balance">
             {t("taglineLead")}
           </span>{" "}
-          <span className="mt-fluid-xs block max-w-[46ch] text-lg text-balance">
+          <span className="mt-fluid-xs block max-w-[46ch] text-base text-balance">
             {t("taglineTail")}
           </span>
         </p>

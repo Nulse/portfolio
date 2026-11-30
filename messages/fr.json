@@ -319,7 +319,7 @@
     "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
     "colors": {
       "title": "Couleurs",
-      "body": "Cinq couleurs de base, les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
+      "body": "Le crème, le bleu-gris et le marine, un corail pour le décor, le même plus soutenu pour les repères. Les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
       "ratio": "{value} : 1",
       "text": "Texte, WCAG AA",
       "graphic": "Repères graphiques, WCAG AA",
@@ -343,7 +343,7 @@
       "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande."
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande."
     },
     "motion": {
       "title": "Mouvement",
@@ -363,14 +363,6 @@
           "lead": "Tout s’arrête",
           "detail": "prefers-reduced-motion coupe les animations et les transitions, fige le grain et le relief."
         }
-      ]
-    },
-    "missing": {
-      "title": "Ce qui manque",
-      "items": [
-        "Pas de thème sombre.",
-        "Pas de bibliothèque Figma : la source est le code.",
-        "Les composants de ce site seulement : ni formulaire, ni tableau de données."
       ]
     }
   }

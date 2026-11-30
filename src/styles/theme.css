@@ -7,17 +7,19 @@
   --breakpoint-lg: 56rem;
 
   --color-*: initial;
-  --color-cream: #f3ede0;
-  --color-mist: #e4e6ec;
-  --color-ink: #112378;
-  --color-muted: #4a568f;
-  --color-accent: #ee6b3b;
+  --color-cream: #faf1e8;
+  --color-mist: #ebedf6;
+  --color-ink: #0f207f;
+  --color-muted: #444f95;
+  --color-accent: #ff5519;
+  /* The accent where it alone tells a state: 3:1 on both backgrounds. */
+  --color-signal: #fb4200;
   /* Seen through a difference blend: cream minus ink. */
-  --color-ink-negative: #e2ca68;
+  --color-ink-negative: #ebd169;
   --color-contour: color-mix(in srgb, var(--color-ink) 36%, transparent);
   --color-underline: color-mix(in srgb, var(--color-ink) 30%, transparent);
   --color-rule: color-mix(in oklch, var(--color-ink) 18%, transparent);
-  --color-surface: color-mix(in oklch, var(--color-ink) 6%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-ink) 4%, transparent);
 
   --text-*: initial;
   --text-label: 0.78rem;

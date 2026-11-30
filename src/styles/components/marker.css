@@ -2,7 +2,7 @@
    long: its scale is the size of the current link, in pixels. */
 @layer components {
   .marker {
-    @apply absolute bg-accent opacity-0;
+    @apply absolute bg-signal opacity-0;
     transition:
       transform 0.55s var(--ease-slide),
       opacity 0.3s var(--ease-soft);
