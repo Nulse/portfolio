@@ -9,8 +9,8 @@
       "role": "Design engineer",
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
-      "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface.",
-      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA : ils écrivent le code, je vérifie et je décide.",
+      "taglineLead": "Je m’imprègne d’un métier<inside> de l’intérieur</inside>, puis je le traduis en interface.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nils écrivent le code, je vérifie et je décide.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },

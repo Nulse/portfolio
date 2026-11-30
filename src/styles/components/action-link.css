@@ -17,7 +17,7 @@
 
 @layer components {
   .action-mark {
-    @apply relative w-11 flex-none overflow-clip rounded-full border border-accent/45;
+    @apply relative w-11 flex-none overflow-clip rounded-full border border-accent;
     aspect-ratio: 1;
 
     svg {

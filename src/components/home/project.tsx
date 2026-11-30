@@ -25,7 +25,7 @@ export function Project({
 }: ProjectProps) {
   return (
     <article className="page-grid reveal grid-rows-[auto_1fr] gap-y-fluid-sm">
-      <header className="col-span-full grid content-start gap-3 lg:-col-end-6">
+      <header className="col-span-full grid content-start gap-3 lg:-col-end-6 lg:pr-fluid-sm">
         <Heading as={heading} size="title">
           {title}
         </Heading>
@@ -37,7 +37,7 @@ export function Project({
         {children}
       </div>
       {notes && (
-        <div className="col-span-full grid max-w-[52ch] gap-3 self-start lg:-col-end-6">
+        <div className="col-span-full grid max-w-[52ch] gap-3 self-start lg:-col-end-6 lg:pr-fluid-sm">
           {notes}
         </div>
       )}

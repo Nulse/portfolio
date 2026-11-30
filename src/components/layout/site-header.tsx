@@ -7,14 +7,7 @@ import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
 type NavItem = { id: string; label: string };
 
-type Language = {
-  href: string;
-  locale: string;
-  code: string;
-  name: string;
-  // Code of the language of the page.
-  current: string;
-};
+type Language = { href: string; locale: string; code: string; name: string };
 
 type SiteHeaderProps = {
   name: string;
@@ -51,7 +44,6 @@ export function SiteHeader({
       <a className="site-name display text-xl" href={`${base}#top`}>
         {name}
       </a>
-      <LanguageLink language={language} place="name" />
       <div className="site-tools">
         <nav
           className="site-nav font-label text-label uppercase max-lg:tracking-wider"
@@ -76,33 +68,16 @@ export function SiteHeader({
           </ul>
           <Marker ref={markerRef} axis="x" />
         </nav>
-        <LanguageLink language={language} place="nav" />
+        <a
+          className="site-language font-label text-label uppercase"
+          href={language.href}
+          lang={language.locale}
+          hrefLang={language.locale}
+        >
+          {language.code}
+          <span className="sr-only"> · {language.name}</span>
+        </a>
       </div>
     </header>
-  );
-}
-
-type LanguageLinkProps = { language: Language; place: "name" | "nav" };
-
-// On trial: the link is in both places, the development panel shows one.
-function LanguageLink({ language, place }: LanguageLinkProps) {
-  return (
-    <p
-      className="site-language font-label text-label uppercase"
-      data-place={place}
-    >
-      <span className="site-language-current" aria-hidden="true">
-        {language.current}
-      </span>
-      <a
-        className="block py-1.5"
-        href={language.href}
-        lang={language.locale}
-        hrefLang={language.locale}
-      >
-        {language.code}
-        <span className="sr-only"> · {language.name}</span>
-      </a>
-    </p>
   );
 }

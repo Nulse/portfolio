@@ -16,8 +16,9 @@
       @apply bottom-0 left-0 size-px origin-left lg:bottom-2.5;
     }
 
+    /* Two pixels, centred on the line of the rail, a border outside the box. */
     &[data-axis="y"] {
-      @apply top-0 -left-[0.5px] h-px w-0.5 origin-top;
+      @apply top-0 -left-[1.5px] h-px w-0.5 origin-top;
     }
   }
 }

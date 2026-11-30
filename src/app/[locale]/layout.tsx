@@ -6,7 +6,7 @@ import {
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { LanguagePanel } from "@/components/dev/language-panel";
+import { TrialPanel } from "@/components/dev/trial-panel";
 import { routing } from "@/i18n/routing";
 import "@/styles/app.css";
 
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={null}>
           {children}
         </NextIntlClientProvider>
-        {process.env.NODE_ENV === "development" && <LanguagePanel />}
+        {process.env.NODE_ENV === "development" && <TrialPanel />}
       </body>
     </html>
   );

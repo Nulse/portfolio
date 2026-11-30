@@ -26,6 +26,11 @@
     transition: background-color 1.4s var(--ease-soft);
   }
 
+  /* On trial, see TrialPanel. */
+  html[data-accroche="sans"] .tagline-inside {
+    display: none;
+  }
+
   /* Paper grain, drawn by an SVG turbulence filter: no bitmap. Grayscale
      noise at full contrast, blended over the page and jittered a few times
      per second. */

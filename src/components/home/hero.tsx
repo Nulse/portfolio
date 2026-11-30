@@ -26,13 +26,17 @@ export function Hero() {
         </h1>
         <p className="animate-rise [animation-delay:0.12s]">
           <span className="display block text-4xl text-balance">
-            {t("taglineLead")}
+            {t.rich("taglineLead", {
+              inside: (chunks) => (
+                <span className="tagline-inside">{chunks}</span>
+              ),
+            })}
           </span>{" "}
-          <span className="mt-fluid-xs block max-w-[46ch] text-base text-balance">
+          <span className="mt-fluid-xs block max-w-[52ch] text-base text-balance whitespace-pre-line">
             {t("taglineTail")}
           </span>
         </p>
-        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-18 gap-y-4 font-medium [animation-delay:0.24s]">
+        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-14 gap-y-4 font-medium [animation-delay:0.24s]">
           <ActionLink href="#projects" direction="down">
             {t("ctaProjects")}
           </ActionLink>

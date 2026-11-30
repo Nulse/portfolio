@@ -51,7 +51,6 @@ export function SiteChrome({ path, children }: SiteChromeProps) {
           locale: other,
           code: t("language.code"),
           name: t("language.name"),
-          current: locale,
         }}
       />
       <main id="content">

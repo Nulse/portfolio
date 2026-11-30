@@ -1,11 +1,6 @@
 @layer components {
-  .site-nav,
-  .site-language {
+  .site-nav {
     position: relative;
-
-    :focus-visible {
-      outline-color: currentColor;
-    }
   }
 
   /* Small screens: four items over two lines would cover the text, so the header
@@ -56,72 +51,18 @@
     .site-nav {
       @apply glass flex h-full items-center rounded-full px-6;
     }
-  }
-}
 
-/* Language link on trial, see LanguagePanel. */
-.site-language-current {
-  display: none;
-}
+    /* No room for a drawn line here: the glass clears and its edge shows. */
+    .site-language {
+      @apply glass grid size-12 place-items-center rounded-full;
+      transition:
+        background-color 1.4s var(--ease-soft),
+        box-shadow 0.5s var(--ease-soft);
 
-.site-language {
-  display: flex;
-}
-
-html:not([data-language="nom"]) .site-language[data-place="name"],
-html[data-language="nom"] .site-language[data-place="nav"] {
-  display: none;
-}
-
-/* Two languages, the other one quieter. */
-html[data-language="bascule"] .site-language {
-  gap: 0.6em;
-  align-items: center;
-
-  .site-language-current {
-    display: block;
-  }
-
-  a {
-    color: var(--color-muted);
-  }
-
-  a:hover {
-    color: var(--color-ink);
-  }
-}
-
-@variant lg {
-  html:not([data-language]) .site-language,
-  html[data-language="pastille"] .site-language {
-    @apply glass size-12 items-center justify-center rounded-full;
-  }
-
-  html:is([data-language="discret"], [data-language="bascule"]) {
-    .site-tools {
-      @apply glass gap-8 rounded-full pr-6;
+      &:is(:hover, :focus-visible) {
+        --glass-opacity: 92%;
+        --glass-edge: var(--color-accent);
+      }
     }
-
-    .site-nav {
-      padding-right: 0;
-      background: none;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
-  }
-
-  html[data-language="discret"] .site-language {
-    color: var(--color-muted);
-  }
-
-  html[data-language="bascule"] .site-language {
-    margin-left: 1rem;
-  }
-
-  html[data-language="nom"] .site-language {
-    @apply fixed top-4 z-45 h-12 items-center;
-    left: calc(var(--edge) + clamp(10.25rem, 14.1vw, 12.75rem));
-    color: var(--color-ink-negative);
-    mix-blend-mode: difference;
   }
 }
