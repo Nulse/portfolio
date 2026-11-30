@@ -6,8 +6,6 @@ import {
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { VariantPanel } from "@/components/dev/variant-panel";
-import { AXES, defaultValue, variantScript } from "@/components/dev/variants";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -31,12 +29,6 @@ const fontVariables = [fraunces, instrumentSans, plexCondensed]
   .map((font) => font.variable)
   .join(" ");
 
-const isDevelopment = process.env.NODE_ENV === "development";
-
-const defaultAttributes = Object.fromEntries(
-  AXES.map((axis) => [`data-${axis}`, defaultValue(axis)]),
-);
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -52,24 +44,9 @@ export default async function LocaleLayout({
   const locale = await getLocale();
 
   return (
-    <html
-      lang={locale}
-      className={fontVariables}
-      {...defaultAttributes}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
-      <head>
-        {isDevelopment && (
-          <script
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: constant inline script, development only
-            dangerouslySetInnerHTML={{ __html: variantScript }}
-          />
-        )}
-      </head>
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        {isDevelopment && <VariantPanel />}
       </body>
     </html>
   );

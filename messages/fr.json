@@ -9,8 +9,8 @@
       "role": "Design engineer",
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
-      "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface,",
-      "taglineTail": "que je conçois et construis aujourd’hui avec des agents IA : Claude Code écrit, je décide et je vérifie.",
+      "taglineLead": "Je m’imprègne d’un métier de l’intérieur, puis je le traduis en interface.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA : ils écrivent le code, je vérifie et je décide.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -153,7 +153,7 @@
     "contact": {
       "title": "Contact",
       "lead": "Je suis disponible pour rejoindre une équipe, comme design engineer ou développeur front-end senior.",
-      "body": "Je vis dans la région d’Annecy et de Genève. Si ce que vous avez lu vous parle, écrivez-moi : j’aurai plaisir à en discuter.",
+      "body": "Je vis dans la région d’Annecy et de Genève. Un poste, une question sur mon travail ? Écrivez-moi, j’aurai plaisir à en discuter.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Aller au contenu"

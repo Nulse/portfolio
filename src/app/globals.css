@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-/*
- * Exploration stage: one axis left, set on <html> by the development panel:
- *   data-nav   what lies behind the navigation
- * Once the choice is made, it becomes the default and the other blocks go.
- */
-
 /* ---------- Shared tokens ---------- */
 :root {
   --font-text: var(--font-instrument-sans), system-ui, sans-serif;
@@ -36,8 +30,8 @@
 }
 
 /* ---------- Colours ---------- */
-/* Desaturated cream, navy and coral. --header-ink and --header-accent are seen
-   through a difference blend: each is tone-1 minus the colour to obtain. */
+/* Desaturated cream, navy and coral. --header-ink is seen
+   through a difference blend: tone-1 minus the colour to obtain. */
 :root {
   --tone-1: #f3ede0;
   --tone-2: #e4e6ec;
@@ -46,7 +40,6 @@
   --accent: #ee6b3b;
   --lines: rgb(17 35 120 / 0.36);
   --header-ink: #e2ca68;
-  --header-accent: #0582a5;
 }
 
 :root {
@@ -54,12 +47,10 @@
   --rule: color-mix(in oklch, var(--ink) 18%, transparent);
   --placeholder: color-mix(in oklch, var(--ink) 6%, transparent);
   --page-bg: var(--tone-1);
-  --page-bg-other: var(--tone-2);
 }
 
 html[data-tone="2"] {
   --page-bg: var(--tone-2);
-  --page-bg-other: var(--tone-1);
 }
 
 /* ---------- Base ---------- */
@@ -359,8 +350,7 @@ main {
 
 /* In difference with the page: letters passing underneath stay readable as a
    negative. */
-.site-name,
-html[data-nav="negatif"] .site-nav {
+.site-name {
   color: var(--header-ink);
   mix-blend-mode: difference;
 }
@@ -369,43 +359,18 @@ html[data-nav="negatif"] .site-nav {
   outline-color: currentColor;
 }
 
-/* Drawn past the links, so that they stay on the edge of the grid. */
-html:is([data-nav="verre"], [data-nav="voile"], [data-nav="teinte"])
-  .site-nav::before {
+/* Glass behind the links, drawn past them so that they stay on the edge of the
+   grid. */
+.site-nav::before {
   content: "";
   position: absolute;
   inset: 0 -1.5rem;
   z-index: -1;
   border-radius: 100vmax;
-  transition: background-color 1.4s var(--ease-out);
-}
-
-html[data-nav="verre"] .site-nav::before {
   background-color: color-mix(in srgb, var(--page-bg) 45%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
   backdrop-filter: blur(14px);
-}
-
-html[data-nav="voile"] .site-nav::before {
-  background-color: color-mix(in srgb, var(--page-bg) 90%, transparent);
-}
-
-html[data-nav="teinte"] .site-nav::before {
-  background-color: var(--page-bg-other);
-}
-
-html[data-nav="fondu"] .site-header::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 44;
-  height: 7rem;
-  background: var(--page-bg);
-  backdrop-filter: blur(10px);
-  mask-image: linear-gradient(black 45%, transparent);
-  opacity: 0.94;
   transition: background-color 1.4s var(--ease-out);
-  pointer-events: none;
 }
 
 .site-nav ul {
@@ -430,10 +395,6 @@ html[data-nav="fondu"] .site-header::before {
   transform-origin: left;
 }
 
-html[data-nav="negatif"] .nav-marker {
-  background: var(--header-accent);
-}
-
 .rail-marker,
 .nav-marker {
   opacity: 0;
@@ -455,7 +416,7 @@ html[data-nav="negatif"] .nav-marker {
   column-gap: var(--gutter);
   align-items: end;
   min-height: 100svh;
-  padding-block: 6rem clamp(2rem, 5vw, 4rem);
+  padding-block: 6rem clamp(3rem, 7vw, 6rem);
 }
 
 .hero-text {
@@ -1184,7 +1145,7 @@ html[data-nav="negatif"] .nav-marker {
   }
 
   .site-name,
-  html[data-nav] .site-nav {
+  .site-nav {
     position: relative;
     inset: auto;
     height: auto;
@@ -1192,16 +1153,15 @@ html[data-nav="negatif"] .nav-marker {
     mix-blend-mode: normal;
   }
 
-  html[data-nav] .site-nav {
+  .site-nav {
     letter-spacing: 0.08em;
   }
 
-  html[data-nav] .nav-marker {
+  .nav-marker {
     bottom: 0;
-    background: var(--accent);
   }
 
-  html[data-nav] :is(.site-header, .site-nav)::before {
+  .site-nav::before {
     content: none;
   }
 
@@ -1248,58 +1208,4 @@ html[data-nav="negatif"] .nav-marker {
     animation: none !important;
     transition: none !important;
   }
-}
-
-/* ---------- Development variant panel ---------- */
-.variant-panel {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 70;
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  font:
-    500 0.75rem / 1.4 ui-sans-serif,
-    system-ui,
-    sans-serif;
-  color: #111;
-  background: #fff;
-  border: 1px solid #0002;
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 30px #0002;
-}
-
-.variant-panel fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.variant-panel legend {
-  width: 100%;
-  margin-bottom: 0.25rem;
-  color: #555;
-}
-
-.variant-panel button {
-  padding: 0.3rem 0.6rem;
-  font: inherit;
-  color: inherit;
-  background: #f2f2f2;
-  border: 1px solid #0001;
-  border-radius: 0.375rem;
-  cursor: pointer;
-}
-
-.variant-panel button[aria-pressed="true"] {
-  color: #fff;
-  background: #111;
-}
-
-.variant-panel p {
-  color: #777;
 }

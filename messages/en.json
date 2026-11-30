@@ -9,8 +9,8 @@
       "role": "Design engineer",
       "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
-      "taglineLead": "I get to know a line of work from the inside, then turn it into an interface",
-      "taglineTail": "that I design and build, now with AI agents: Claude Code writes, I decide and I check.",
+      "taglineLead": "I get to know a line of work from the inside, then turn it into an interface.",
+      "taglineTail": "I now design and build with AI agents: they write the code, I check and I decide.",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
     },
@@ -153,7 +153,7 @@
     "contact": {
       "title": "Contact",
       "lead": "I’m available to join a team, as a design engineer or senior front-end developer.",
-      "body": "I live in the Annecy and Geneva area. If what you’ve read here speaks to you, write to me: I’d be glad to talk about it.",
+      "body": "I live in the Annecy and Geneva area. A role, a question about my work? Write to me, I’d be glad to talk about it.",
       "email": "contact@aurelienravier.com"
     },
     "skipLink": "Skip to content"
