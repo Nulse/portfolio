@@ -2,7 +2,7 @@ import type { Locale } from "next-intl";
 
 export const SITE_URL = "https://ravier.dev";
 
-export const EMAIL = "contact@ravier.dev";
+export const EMAIL = "aurelien@ravier.dev";
 
 // Page of another site, with its language when it has only one.
 export type ExternalLink = { url: string; language?: Locale };
