@@ -13,12 +13,12 @@ import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import type { Media } from "@/components/media/types";
+import { NextStudy } from "@/components/study/next-study";
 import { type Round, Rounds } from "@/components/study/rounds";
+import { StudyHeader } from "@/components/study/study-header";
 import { StudySection } from "@/components/study/study-section";
 import { Heading } from "@/components/ui/heading";
-import { Lede } from "@/components/ui/lede";
 import { DetailList, TextList, TextRow } from "@/components/ui/rows";
-import { LinkGroup, TextLink } from "@/components/ui/text-link";
 
 type Row = { label: string; lead: string; detail: string };
 type Miss = { label: string; body: string };
@@ -60,15 +60,17 @@ export default function AgentsPage() {
   return (
     <SiteChrome path="/agents" back={{ to: "home", hash: "agents" }}>
       <article
-        className="shell grid gap-fluid-xl pt-page pb-section"
+        className="shell grid gap-fluid-xl pt-page"
         data-section-tone="1"
       >
-        <header className="grid gap-fluid-md">
-          <Heading as="h1" size="section" className="max-w-[12ch]">
-            {t("agents.title")}
-          </Heading>
-          <Lede>{t("agents.lede")}</Lede>
-        </header>
+        <StudyHeader
+          title={t("agents.title")}
+          lede={t("agents.lede")}
+          links={{
+            label: t("links"),
+            items: [{ href: "/design-system", label: t("designSystem") }],
+          }}
+        />
 
         <StudySection id="roles" title={t("agents.roles.title")}>
           <DetailList rows={t.raw("agents.roles.items") as Row[]} />
@@ -110,12 +112,8 @@ export default function AgentsPage() {
             />
           </div>
         </StudySection>
-
-        <LinkGroup>
-          <TextLink href="/">{t("back")}</TextLink>
-          <TextLink href="/design-system">{t("designSystem")}</TextLink>
-        </LinkGroup>
       </article>
+      <NextStudy to="archie" />
     </SiteChrome>
   );
 }

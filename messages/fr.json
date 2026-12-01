@@ -185,7 +185,8 @@
     }
   },
   "Study": {
-    "back": "Retour à l’accueil",
+    "next": "Étude suivante",
+    "links": "À voir",
     "pending": "Étude de cas en cours d’écriture.",
     "agents": {
       "title": "Ce site, fait avec des agents IA",
@@ -357,36 +358,51 @@
         ]
       }
     },
-    "designSystem": "Voir le design system",
+    "designSystem": "Le design system du site",
     "archie": {
       "title": "Archie",
       "description": "Étude de cas Archie, Paris La Défense : couleurs par événement, animations GSAP, accessibilité passée de 44,4 % à 69,8 % entre deux audits RGAA.",
       "lede": "Une application d’événements très animée, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
-      "roles": {
-        "title": "Qui a fait quoi",
-        "items": [
-          {
-            "label": "Moi",
-            "lead": "Le visuel, la performance, l’accessibilité",
-            "detail": "Système de couleurs, composants d’interface, animations, corrections d’accessibilité.\nFormulaires partagés avec le CTO."
-          },
-          {
-            "label": "Clint Agency",
-            "lead": "L’identité et la direction artistique",
-            "detail": "Nom, charte, maquettes."
-          },
-          {
-            "label": "Unflux",
-            "lead": "L’architecture et le back-end",
-            "detail": "Le CTO et le reste de l’équipe technique.\nNext.js, contenus servis par WordPress."
-          },
-          {
-            "label": "Délai",
-            "lead": "Moins de trois mois",
-            "detail": "Le développement a commencé pendant la conception.\nLancement en mai 2024."
-          }
-        ]
+      "links": {
+        "site": "Archie en ligne",
+        "statement": "Déclaration d’accessibilité",
+        "article": "Étude de cas d’Unflux"
       },
+      "facts": [
+        {
+          "label": "Projet",
+          "lines": [
+            "Application d’événements pour Paris La Défense",
+            "Lancée en mai 2024, en moins de trois mois"
+          ]
+        },
+        {
+          "label": "Mon rôle",
+          "lines": [
+            "Composants d’interface",
+            "Système de couleurs",
+            "Animations",
+            "Performance",
+            "Accessibilité"
+          ]
+        },
+        {
+          "label": "Avec",
+          "lines": [
+            "Clint Agency : nom, charte, maquettes",
+            "Le CTO et l’équipe d’Unflux : architecture, back-end, une partie des composants"
+          ]
+        },
+        {
+          "label": "Outils",
+          "lines": [
+            "Next.js, React, TypeScript",
+            "Tailwind, CVA, Radix UI",
+            "GSAP",
+            "GraphQL, WordPress headless"
+          ]
+        }
+      ],
       "choices": {
         "title": "Trois choix",
         "items": [
@@ -440,22 +456,17 @@
       },
       "audit": {
         "title": "L’audit",
-        "body": "Un cabinet indépendant, Ideance, a audité le site sur le RGAA 4.1.2, avec NVDA, JAWS et VoiceOver. Son premier rapport montrait que la plupart des non-conformités venaient des contenus.",
+        "body": "Un cabinet indépendant, Ideance, a audité le site sur le RGAA 4.1.2, avec NVDA, JAWS et VoiceOver.",
         "items": [
           {
             "label": "Taux global",
             "lead": "De 44,4 % à 69,8 %",
-            "detail": "Part des critères respectés parmi ceux qui s’appliquent, entre les deux audits."
+            "detail": "Part des critères respectés parmi ceux qui s’appliquent, entre les deux audits. Statut déclaré : partiellement conforme."
           },
           {
             "label": "Moyenne par page",
             "lead": "De 71,2 % à 87,3 %",
             "detail": "Entre les deux mêmes audits."
-          },
-          {
-            "label": "Contenus",
-            "lead": "Corrigés, puis expliqués",
-            "detail": "J’ai corrigé les contenus et accompagné les contributeurs, sans guide écrit, au fil du projet."
           },
           {
             "label": "Code",
@@ -464,14 +475,29 @@
           }
         ]
       },
-      "rest": {
-        "title": "Ce qui reste",
-        "body": "Le site est déclaré partiellement conforme. La déclaration publique liste 16 critères non respectés, et tous ne viennent pas des contenus : contrastes, focus visible, usage au clavier, étiquettes de formulaire. Le taux seul ne le dit pas."
+      "lasting": {
+        "title": "Faire durer les corrections",
+        "items": [
+          {
+            "label": "Le problème",
+            "lead": "Un site qui change à chaque événement",
+            "detail": "Le premier rapport portait surtout sur les contenus : images, iframes. Chaque événement en apporte de nouveaux."
+          },
+          {
+            "label": "La correction",
+            "lead": "Les contenus déjà en ligne",
+            "detail": "J’ai repris ceux que l’audit avait relevés."
+          },
+          {
+            "label": "La suite",
+            "lead": "Des recommandations pour les prochains",
+            "detail": "Données à l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
+          }
+        ]
       },
-      "quote": "Je trouve vraiment très bien la coordination Clint & unflux.",
-      "quoteSource": "Paris La Défense, étude de cas d’Unflux, octobre 2024",
-      "siteLabel": "Voir Archie en ligne",
-      "articleLabel": "Lire l’étude de cas d’Unflux",
+      "quote": "Très content du travail qui a été fait, on n’a rien à redire.",
+      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense. Sur le travail de Clint et d’Unflux, octobre 2024",
+      "quoteRest": "La suite du témoignage parle de réactivité, de planning respecté et d’étapes claires.",
       "heroAlt": "Planche d’écrans d’Archie sur fond violet : accueil, pages d’événements, classement, connexion"
     }
   },
@@ -484,7 +510,6 @@
   "DesignSystem": {
     "metaTitle": "Design system · Aurélien Ravier",
     "title": "Design system",
-    "back": "Retour à l’accueil",
     "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
     "colors": {
       "title": "Couleurs",
@@ -513,7 +538,7 @@
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
       "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne.",
-      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause. Le temps du chargement, un fond pervenche traversé d’une lueur tient la place."
+      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause. Le temps du chargement, un fond à peine teinté traversé d’une lueur tient la place."
     },
     "motion": {
       "title": "Mouvement",

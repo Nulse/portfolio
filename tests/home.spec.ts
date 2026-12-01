@@ -216,3 +216,15 @@ test("other pages lead back to their place on the home page", async ({
   await expect(page).toHaveURL(/\/en#verify$/);
   await expect(page.locator("#verify")).toBeInViewport();
 });
+
+test("a study leads to the next one", async ({ page }) => {
+  await page.goto("/archie");
+  await page
+    .getByRole("navigation", { name: "Étude suivante" })
+    .getByRole("link")
+    .click();
+  await expect(page).toHaveURL(/\/agents$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Ce site, fait avec des agents IA",
+  );
+});

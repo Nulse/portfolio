@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Project } from "@/components/home/project";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { NextStudy } from "@/components/study/next-study";
 import { Callout } from "@/components/ui/callout";
-import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import { Visual } from "@/components/ui/visual";
 
 type PendingStudyProps = { path: string };
@@ -14,7 +14,7 @@ export function PendingStudy({ path }: PendingStudyProps) {
 
   return (
     <SiteChrome path={path} back={{ to: "projects", hash: "design" }}>
-      <div className="shell pt-page pb-section" data-section-tone="1">
+      <div className="shell pt-page" data-section-tone="1">
         <Project
           heading="h1"
           title={home("design.project")}
@@ -23,11 +23,9 @@ export function PendingStudy({ path }: PendingStudyProps) {
         >
           <Callout>{t("pending")}</Callout>
           <p>{home("design.body")}</p>
-          <LinkGroup>
-            <TextLink href="/">{t("back")}</TextLink>
-          </LinkGroup>
         </Project>
       </div>
+      <NextStudy to="archie" />
     </SiteChrome>
   );
 }

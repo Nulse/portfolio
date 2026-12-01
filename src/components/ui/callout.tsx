@@ -1,3 +1,4 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 import { Label } from "@/components/ui/label";
 
@@ -9,12 +10,25 @@ export function Callout({ children }: { children: ReactNode }) {
   return <p className={CALLOUT}>{children}</p>;
 }
 
-type QuoteProps = { source: string; children: ReactNode };
+const quote = cva("", {
+  variants: {
+    size: {
+      md: `${CALLOUT} grid gap-4`,
+      lg: "display grid gap-fluid-sm text-4xl text-balance",
+    },
+  },
+  defaultVariants: { size: "md" },
+});
+
+type QuoteProps = VariantProps<typeof quote> & {
+  source: string;
+  children: ReactNode;
+};
 
 // Someone else's words, with their source.
-export function Quote({ source, children }: QuoteProps) {
+export function Quote({ size, source, children }: QuoteProps) {
   return (
-    <figure className={`${CALLOUT} grid gap-4`}>
+    <figure className={quote({ size })}>
       <blockquote>
         <p className="before:content-[open-quote] after:content-[close-quote]">
           {children}

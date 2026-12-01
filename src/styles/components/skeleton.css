@@ -1,10 +1,10 @@
 @layer components {
-  /* Ground of an image that is still loading: the periwinkle, and a slow
+  /* Ground of an image that is still loading: the surface colour, and a slow
      light that stops when the image arrives. */
   .skeleton {
     position: relative;
     overflow: hidden;
-    background-color: var(--color-mist);
+    background-color: var(--color-surface);
 
     &:has(> .picture[data-loaded="false"])::before {
       content: "";

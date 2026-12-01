@@ -12,7 +12,7 @@ const heading = cva("display", {
 });
 
 type HeadingProps = VariantProps<typeof heading> & {
-  as: "h1" | "h2" | "h3" | "p";
+  as: "h1" | "h2" | "h3" | "p" | "span";
   size: "section" | "title" | "item";
   id?: string;
   // Placement only: the look belongs to the sizes.

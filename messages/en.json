@@ -185,7 +185,8 @@
     }
   },
   "Study": {
-    "back": "Back to the home page",
+    "next": "Next study",
+    "links": "See also",
     "pending": "This case study is being written.",
     "agents": {
       "title": "This site, made with AI agents",
@@ -357,36 +358,51 @@
         ]
       }
     },
-    "designSystem": "See the design system",
+    "designSystem": "The design system of this site",
     "archie": {
       "title": "Archie",
       "description": "Archie case study, Paris La Défense: colours per event, GSAP animations, accessibility up from 44.4% to 69.8% between two RGAA audits.",
       "lede": "A heavily animated events app, put through an accessibility audit. I was in sole charge of the visual layer, performance and accessibility, so making all three work together was my job.",
-      "roles": {
-        "title": "Who did what",
-        "items": [
-          {
-            "label": "Me",
-            "lead": "The visual layer, performance, accessibility",
-            "detail": "Colour system, interface components, animations, accessibility fixes.\nForms shared with the CTO."
-          },
-          {
-            "label": "Clint Agency",
-            "lead": "Identity and art direction",
-            "detail": "Name, brand, mockups."
-          },
-          {
-            "label": "Unflux",
-            "lead": "Architecture and back end",
-            "detail": "The CTO and the rest of the technical team.\nNext.js, content served by WordPress."
-          },
-          {
-            "label": "Timing",
-            "lead": "Less than three months",
-            "detail": "Development started while the design was still under way.\nLaunched in May 2024."
-          }
-        ]
+      "links": {
+        "site": "Archie online (in French)",
+        "statement": "Accessibility statement (in French)",
+        "article": "Unflux case study (in French)"
       },
+      "facts": [
+        {
+          "label": "Project",
+          "lines": [
+            "Events app for Paris La Défense",
+            "Launched in May 2024, in less than three months"
+          ]
+        },
+        {
+          "label": "My role",
+          "lines": [
+            "Interface components",
+            "Colour system",
+            "Animations",
+            "Performance",
+            "Accessibility"
+          ]
+        },
+        {
+          "label": "With",
+          "lines": [
+            "Clint Agency: name, brand, mockups",
+            "The CTO and the Unflux team: architecture, back end, part of the components"
+          ]
+        },
+        {
+          "label": "Tools",
+          "lines": [
+            "Next.js, React, TypeScript",
+            "Tailwind, CVA, Radix UI",
+            "GSAP",
+            "GraphQL, headless WordPress"
+          ]
+        }
+      ],
       "choices": {
         "title": "Three choices",
         "items": [
@@ -440,22 +456,17 @@
       },
       "audit": {
         "title": "The audit",
-        "body": "An independent firm, Ideance, audited the site against the RGAA 4.1.2 (the French WCAG-based standard), with NVDA, JAWS and VoiceOver. Its first report showed that most issues came from the content.",
+        "body": "An independent firm, Ideance, audited the site against the RGAA 4.1.2 (the French WCAG-based standard), with NVDA, JAWS and VoiceOver.",
         "items": [
           {
             "label": "Overall rate",
             "lead": "From 44.4% to 69.8%",
-            "detail": "Share of applicable criteria that are met, between the two audits."
+            "detail": "Share of applicable criteria that are met, between the two audits. Declared status: partially compliant."
           },
           {
             "label": "Average per page",
             "lead": "From 71.2% to 87.3%",
             "detail": "Between the same two audits."
-          },
-          {
-            "label": "Content",
-            "lead": "Fixed, then explained",
-            "detail": "I fixed the content and guided the contributors as the project went on, with no written guide."
           },
           {
             "label": "Code",
@@ -464,14 +475,29 @@
           }
         ]
       },
-      "rest": {
-        "title": "What is left",
-        "body": "The site is declared partially compliant. The public statement lists 16 criteria that are not met, and not all of them come from the content: contrast, visible focus, keyboard use, form labels. The rate alone does not say so."
+      "lasting": {
+        "title": "Making the fixes last",
+        "items": [
+          {
+            "label": "The problem",
+            "lead": "A site that changes with every event",
+            "detail": "The first report was mostly about content: images, iframes. Every event brings more of it."
+          },
+          {
+            "label": "The fix",
+            "lead": "The content already online",
+            "detail": "I corrected what the audit had pointed out."
+          },
+          {
+            "label": "What follows",
+            "lead": "Recommendations for what comes next",
+            "detail": "Given to the Paris La Défense team as the project went on, so that a new page starts out right."
+          }
+        ]
       },
-      "quote": "I think the coordination between Clint and unflux is really very good.",
-      "quoteSource": "Paris La Défense, Unflux case study, October 2024 (translated from French)",
-      "siteLabel": "See Archie online (in French)",
-      "articleLabel": "Read the Unflux case study (in French)",
+      "quote": "Very happy with the work that was done, we can’t fault it.",
+      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense. On the work of Clint and Unflux, October 2024 (translated from French)",
+      "quoteRest": "The rest of the testimonial mentions responsiveness, a schedule that was kept and clear steps.",
       "heroAlt": "Board of Archie screens on a purple background: home page, event pages, ranking, sign-in"
     }
   },
@@ -484,7 +510,6 @@
   "DesignSystem": {
     "metaTitle": "Design system · Aurélien Ravier",
     "title": "Design system",
-    "back": "Back to the home page",
     "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
     "colors": {
       "title": "Colours",
@@ -513,7 +538,7 @@
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
       "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line.",
-      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused. While it loads, a periwinkle ground crossed by a slow light holds its place."
+      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused. While it loads, a faintly tinted ground crossed by a slow light holds its place."
     },
     "motion": {
       "title": "Motion",

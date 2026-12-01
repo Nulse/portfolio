@@ -10,14 +10,13 @@ import motion from "@/assets/archie/motion.webp";
 import screens from "@/assets/archie/screens.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import type { Media } from "@/components/media/types";
+import { NextStudy } from "@/components/study/next-study";
 import { type Round, Rounds } from "@/components/study/rounds";
+import { type Fact, StudyHeader } from "@/components/study/study-header";
 import { StudySection } from "@/components/study/study-section";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
-import { Heading } from "@/components/ui/heading";
-import { Lede } from "@/components/ui/lede";
 import { DetailList, TextRow } from "@/components/ui/rows";
-import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import {
   ARCHIE_ARTICLE_URL,
   ARCHIE_STATEMENT_URL,
@@ -46,25 +45,27 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ArchiePage() {
   const t = useTranslations("Study.archie");
   const study = useTranslations("Study");
-  const steps = useTranslations("Home.steps");
 
   return (
     <SiteChrome path="/archie" back={{ to: "projects", hash: "verify" }}>
       <article
-        className="shell grid gap-fluid-xl pt-page pb-section"
+        className="shell grid gap-fluid-xl pt-page"
         data-section-tone="1"
       >
-        <header className="grid gap-fluid-md">
-          <Heading as="h1" size="section">
-            {t("title")}
-          </Heading>
-          <Lede>{t("lede")}</Lede>
-          <Gallery items={[{ media: screens, alt: t("heroAlt") }]} />
-        </header>
-
-        <StudySection id="roles" title={t("roles.title")}>
-          <DetailList rows={t.raw("roles.items") as Row[]} />
-        </StudySection>
+        <StudyHeader
+          title={t("title")}
+          lede={t("lede")}
+          links={{
+            label: study("links"),
+            items: [
+              { href: ARCHIE_URL, label: t("links.site") },
+              { href: ARCHIE_STATEMENT_URL, label: t("links.statement") },
+              { href: ARCHIE_ARTICLE_URL, label: t("links.article") },
+            ],
+          }}
+          facts={t.raw("facts") as Fact[]}
+          visual={<Gallery items={[{ media: screens, alt: t("heroAlt") }]} />}
+        />
 
         <StudySection id="choices" title={t("choices.title")}>
           <Rounds rounds={t.raw("choices.items") as Round[]} images={IMAGES} />
@@ -75,24 +76,18 @@ export default function ArchiePage() {
           <DetailList rows={t.raw("audit.items") as Row[]} />
         </StudySection>
 
-        <StudySection id="rest" title={t("rest.title")}>
-          <TextRow>{t("rest.body")}</TextRow>
-          <div className="page-grid">
-            <div className="col-span-full lg:col-start-4 lg:col-end-11">
-              <Quote source={t("quoteSource")}>{t("quote")}</Quote>
-            </div>
-          </div>
+        <StudySection id="lasting" title={t("lasting.title")}>
+          <DetailList rows={t.raw("lasting.items") as Row[]} />
         </StudySection>
 
-        <LinkGroup>
-          <TextLink href="/">{study("back")}</TextLink>
-          <TextLink href={ARCHIE_URL}>{t("siteLabel")}</TextLink>
-          <TextLink href={ARCHIE_STATEMENT_URL}>
-            {steps("verify.linkLabel")}
-          </TextLink>
-          <TextLink href={ARCHIE_ARTICLE_URL}>{t("articleLabel")}</TextLink>
-        </LinkGroup>
+        <div className="grid gap-fluid-sm">
+          <Quote size="lg" source={t("quoteSource")}>
+            {t("quote")}
+          </Quote>
+          <p className="max-w-[52ch] text-pretty">{t("quoteRest")}</p>
+        </div>
       </article>
+      <NextStudy to="agents" />
     </SiteChrome>
   );
 }

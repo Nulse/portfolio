@@ -10,6 +10,8 @@ import { Swatches } from "@/components/design-system/swatches";
 import { TypeScale } from "@/components/design-system/type-scale";
 import { ArchieBento } from "@/components/home/archie-bento";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import { NextStudy } from "@/components/study/next-study";
+import { StudyHeader } from "@/components/study/study-header";
 import { StudySection } from "@/components/study/study-section";
 import { ActionLink } from "@/components/ui/action-link";
 import { Callout, Quote } from "@/components/ui/callout";
@@ -36,19 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function DesignSystemPage() {
   const t = useTranslations("DesignSystem");
   const sample = useTranslations("Home");
+  const study = useTranslations("Study");
 
   return (
     <SiteChrome path="/design-system" back={{ to: "home", hash: "agents" }}>
       <article
-        className="shell grid gap-fluid-xl pt-page pb-section"
+        className="shell grid gap-fluid-xl pt-page"
         data-section-tone="1"
       >
-        <header className="grid gap-fluid-md">
-          <Heading as="h1" size="section">
-            {t("title")}
-          </Heading>
-          <Lede>{t("lede")}</Lede>
-        </header>
+        <StudyHeader title={t("title")} lede={t("lede")} />
 
         <StudySection id="colors" title={t("colors.title")}>
           <TextRow>{t("colors.body")}</TextRow>
@@ -116,7 +114,7 @@ export default function DesignSystemPage() {
               </LinkGroup>
             </Specimen>
             <Specimen
-              name="ActionLink"
+              name="ActionLink, ActionMark"
               rule={t("components.actionLink")}
               code={`<ActionLink href="#projects" direction="down">…</ActionLink>`}
             >
@@ -127,11 +125,14 @@ export default function DesignSystemPage() {
             <Specimen
               name="Callout, Quote"
               rule={t("components.callout")}
-              code={`<Callout>…</Callout>\n<Quote source="…">…</Quote>`}
+              code={`<Callout>…</Callout>\n<Quote source="…">…</Quote>\n<Quote size="lg" source="…">…</Quote>`}
             >
               <Callout>{sample("ludotheque.result")}</Callout>
               <Quote source={sample("steps.design.quoteSource")}>
                 {sample("steps.design.quote")}
+              </Quote>
+              <Quote size="lg" source={study("archie.quoteSource")}>
+                {study("archie.quote")}
               </Quote>
             </Specimen>
             <Specimen
@@ -171,12 +172,8 @@ export default function DesignSystemPage() {
         <StudySection id="motion" title={t("motion.title")}>
           <DetailList rows={t.raw("motion.items") as Row[]} />
         </StudySection>
-
-        <LinkGroup>
-          <TextLink href="/">{t("back")}</TextLink>
-          <TextLink href="/agents">{sample("agents.linkLabel")}</TextLink>
-        </LinkGroup>
       </article>
+      <NextStudy to="agents" />
     </SiteChrome>
   );
 }
