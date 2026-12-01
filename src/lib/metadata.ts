@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
+import type { Locale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import shareEn from "@/assets/share/en.jpg";
 import shareFr from "@/assets/share/fr.jpg";
 import type { Page } from "@/lib/pages";
 import { localizedUrls, pageUrl } from "@/lib/urls";
 
-const SHARE_IMAGES: Record<string, StaticImageData> = {
+const SHARE_IMAGES: Record<Locale, StaticImageData> = {
   fr: shareFr,
   en: shareEn,
 };

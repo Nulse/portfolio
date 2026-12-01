@@ -1,12 +1,13 @@
 "use client";
 
+import type { Locale } from "next-intl";
 import { useEffect, useState } from "react";
 import { CloseIcon } from "@/components/icons";
 
 const STORAGE_KEY = "language-banner";
 
 type LanguageBannerProps = {
-  locale: string;
+  locale: Locale;
   // The same page in the other language.
   href: string;
   text: string;

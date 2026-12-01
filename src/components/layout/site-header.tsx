@@ -1,5 +1,6 @@
 "use client";
 
+import type { Locale } from "next-intl";
 import { useRef } from "react";
 import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
@@ -8,7 +9,7 @@ import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
 type NavItem = { id: string; label: string };
 
-type Language = { href: string; locale: string; code: string; name: string };
+type Language = { href: string; locale: Locale; code: string; name: string };
 
 type SiteHeaderProps = {
   name: string;
