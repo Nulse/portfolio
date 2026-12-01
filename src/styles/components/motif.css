@@ -19,7 +19,8 @@
     height: 124%;
   }
 
-  .motif-contact {
+  /* Beside a block of text: contact, page not found. */
+  .motif-side {
     --motif-x: 0.52;
     --motif-y: 0.32;
     --motif-solid: 70%;
