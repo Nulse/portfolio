@@ -8,22 +8,16 @@ import gardenParvis from "@/assets/archie/garden-parvis.webp";
 import motionVideo from "@/assets/archie/motion.mp4";
 import motion from "@/assets/archie/motion.webp";
 import screens from "@/assets/archie/screens.webp";
-import { SiteChrome } from "@/components/layout/site-chrome";
 import type { Media } from "@/components/media/types";
-import { NextStudy } from "@/components/study/next-study";
 import { type Round, Rounds } from "@/components/study/rounds";
-import { type Fact, StudyHeader } from "@/components/study/study-header";
+import { type Score, Scores } from "@/components/study/scores";
+import type { Fact } from "@/components/study/study-header";
+import { StudyPage } from "@/components/study/study-page";
 import { StudySection } from "@/components/study/study-section";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
-import { DetailList, TextRow } from "@/components/ui/rows";
-import {
-  ARCHIE_ARTICLE_URL,
-  ARCHIE_STATEMENT_URL,
-  ARCHIE_URL,
-} from "@/lib/site";
-
-type Row = { label: string; lead: string; detail: string };
+import { DetailList, type DetailRow, TextRow } from "@/components/ui/rows";
+import { LINKS } from "@/lib/site";
 
 const IMAGES: Record<string, Media> = {
   anchors,
@@ -35,11 +29,7 @@ const IMAGES: Record<string, Media> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.archie");
-  const home = await getTranslations("Home");
-  return {
-    title: `${t("title")} · ${home("hero.name")}`,
-    description: t("description"),
-  };
+  return { title: t("title"), description: t("description") };
 }
 
 export default function ArchiePage() {
@@ -47,47 +37,46 @@ export default function ArchiePage() {
   const study = useTranslations("Study");
 
   return (
-    <SiteChrome path="/archie" back={{ to: "projects", hash: "verify" }}>
-      <article
-        className="shell grid gap-fluid-xl pt-page"
-        data-section-tone="1"
-      >
-        <StudyHeader
-          title={t("title")}
-          lede={t("lede")}
-          links={{
-            label: study("links"),
-            items: [
-              { href: ARCHIE_URL, label: t("links.site") },
-              { href: ARCHIE_STATEMENT_URL, label: t("links.statement") },
-              { href: ARCHIE_ARTICLE_URL, label: t("links.article") },
-            ],
-          }}
-          facts={t.raw("facts") as Fact[]}
-          visual={<Gallery items={[{ media: screens, alt: t("heroAlt") }]} />}
-        />
+    <StudyPage
+      page="archie"
+      header={{
+        title: t("title"),
+        lede: t("lede"),
+        summary: t("summary"),
+        date: t("date"),
+        facts: t.raw("facts") as Fact[],
+        links: {
+          label: study("links"),
+          items: [
+            { href: LINKS.archie, label: t("links.site") },
+            { href: LINKS.archieStatement, label: t("links.statement") },
+            { href: LINKS.archieArticle, label: t("links.article") },
+          ],
+        },
+        visual: <Gallery items={[{ media: screens, alt: t("heroAlt") }]} />,
+      }}
+    >
+      <StudySection id="choices" title={t("choices.title")}>
+        <Rounds rounds={t.raw("choices.items") as Round[]} images={IMAGES} />
+      </StudySection>
 
-        <StudySection id="choices" title={t("choices.title")}>
-          <Rounds rounds={t.raw("choices.items") as Round[]} images={IMAGES} />
-        </StudySection>
+      <StudySection id="scores" title={t("scores.title")}>
+        <TextRow>{t("scores.body")}</TextRow>
+        <Scores scores={t.raw("scores.items") as Score[]} />
+      </StudySection>
 
-        <StudySection id="audit" title={t("audit.title")}>
-          <TextRow>{t("audit.body")}</TextRow>
-          <DetailList rows={t.raw("audit.items") as Row[]} />
-        </StudySection>
+      <StudySection id="audit" title={t("audit.title")}>
+        <TextRow>{t("audit.body")}</TextRow>
+        <DetailList rows={t.raw("audit.items") as DetailRow[]} />
+      </StudySection>
 
-        <StudySection id="lasting" title={t("lasting.title")}>
-          <DetailList rows={t.raw("lasting.items") as Row[]} />
-        </StudySection>
+      <StudySection id="lasting" title={t("lasting.title")}>
+        <DetailList rows={t.raw("lasting.items") as DetailRow[]} />
+      </StudySection>
 
-        <div className="grid gap-fluid-sm">
-          <Quote size="lg" source={t("quoteSource")}>
-            {t("quote")}
-          </Quote>
-          <p className="max-w-[52ch] text-pretty">{t("quoteRest")}</p>
-        </div>
-      </article>
-      <NextStudy to="agents" />
-    </SiteChrome>
+      <Quote size="lg" source={t("quoteSource")}>
+        {t("quote")}
+      </Quote>
+    </StudyPage>
   );
 }

@@ -7,7 +7,7 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { ChevronIcon, CloseIcon } from "@/components/media/icons";
+import { ChevronIcon, CloseIcon } from "@/components/icons";
 import type { GalleryItem, MediaLabels } from "@/components/media/types";
 import { Label } from "@/components/ui/label";
 
@@ -99,11 +99,11 @@ export function Lightbox({
           <>
             <button
               type="button"
-              className={BUTTON}
+              className={`${BUTTON} rotate-180`}
               aria-label={labels.previous}
               onClick={() => onMove(-1)}
             >
-              <ChevronIcon direction="left" />
+              <ChevronIcon />
             </button>
             <Label as="p" tone="muted" className="tabular-nums">
               <span aria-live="polite">
@@ -116,7 +116,7 @@ export function Lightbox({
               aria-label={labels.next}
               onClick={() => onMove(1)}
             >
-              <ChevronIcon direction="right" />
+              <ChevronIcon />
             </button>
           </>
         )}

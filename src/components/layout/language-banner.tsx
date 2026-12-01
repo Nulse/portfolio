@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CloseIcon } from "@/components/icons";
 
 const STORAGE_KEY = "language-banner";
 
@@ -56,14 +57,7 @@ export function LanguageBanner({
         aria-label={close}
         onClick={dismiss}
       >
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path
-            d="M2 2l12 12M14 2L2 14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-        </svg>
+        <CloseIcon size={16} />
       </button>
     </aside>
   );

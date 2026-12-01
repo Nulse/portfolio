@@ -1,3 +1,5 @@
+import { ArrowIcon } from "@/components/icons";
+
 type ActionLinkProps = {
   href: string;
   children: string;
@@ -32,21 +34,8 @@ export function ActionMark({ direction = "right" }: ActionMarkProps) {
 
   return (
     <span className={`action-mark ${rotation}`} aria-hidden="true">
-      <Arrow />
-      <Arrow />
+      <ArrowIcon />
+      <ArrowIcon />
     </span>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path
-        d="M1 8h13M9 3l5 5-5 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-    </svg>
   );
 }

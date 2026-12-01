@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 const ROW = "page-grid reveal items-start gap-y-2";
 const LABEL = "trim-caps col-span-full lg:col-span-3";
 
-type DetailRowProps = {
+export type DetailRow = {
   label: string;
   lead: string;
   // First line of the detail, darker: a company, a school.
@@ -14,7 +14,7 @@ type DetailRowProps = {
 };
 
 // Rows on the columns of the rail: label, main text, detail.
-export function DetailList({ rows }: { rows: DetailRowProps[] }) {
+export function DetailList({ rows }: { rows: DetailRow[] }) {
   return (
     <dl className="grid gap-fluid-sm">
       {rows.map(({ label, lead, name, detail }) => (

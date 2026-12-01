@@ -11,16 +11,20 @@ import reliefPanelEn from "@/assets/study/relief-panel-en.webp";
 import reliefPanelFr from "@/assets/study/relief-panel-fr.webp";
 import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
-import { SiteChrome } from "@/components/layout/site-chrome";
 import type { Media } from "@/components/media/types";
-import { NextStudy } from "@/components/study/next-study";
 import { type Round, Rounds } from "@/components/study/rounds";
-import { StudyHeader } from "@/components/study/study-header";
+import type { Fact } from "@/components/study/study-header";
+import { StudyPage } from "@/components/study/study-page";
 import { StudySection } from "@/components/study/study-section";
 import { Heading } from "@/components/ui/heading";
-import { DetailList, TextList, TextRow } from "@/components/ui/rows";
+import {
+  DetailList,
+  type DetailRow,
+  TextList,
+  TextRow,
+} from "@/components/ui/rows";
+import { PAGES } from "@/lib/pages";
 
-type Row = { label: string; lead: string; detail: string };
 type Miss = { label: string; body: string };
 
 const IMAGES: Record<Locale, Record<string, Media>> = {
@@ -44,11 +48,7 @@ const IMAGES: Record<Locale, Record<string, Media>> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.agents");
-  const home = await getTranslations("Home");
-  return {
-    title: `${t("title")} · ${home("hero.name")}`,
-    description: t("description"),
-  };
+  return { title: t("title"), description: t("description") };
 }
 
 export default function AgentsPage() {
@@ -58,63 +58,61 @@ export default function AgentsPage() {
   const misses = t.raw("agents.misses.items") as Miss[];
 
   return (
-    <SiteChrome path="/agents" back={{ to: "home", hash: "agents" }}>
-      <article
-        className="shell grid gap-fluid-xl pt-page"
-        data-section-tone="1"
-      >
-        <StudyHeader
-          title={t("agents.title")}
-          lede={t("agents.lede")}
-          links={{
-            label: t("links"),
-            items: [{ href: "/design-system", label: t("designSystem") }],
-          }}
-        />
+    <StudyPage
+      page="agents"
+      header={{
+        title: t("agents.title"),
+        lede: t("agents.lede"),
+        summary: t("agents.summary"),
+        date: t("agents.date"),
+        facts: t.raw("agents.facts") as Fact[],
+        links: {
+          label: t("links"),
+          items: [{ href: PAGES.designSystem.path, label: t("designSystem") }],
+        },
+      }}
+    >
+      <StudySection id="roles" title={t("agents.roles.title")}>
+        <DetailList rows={t.raw("agents.roles.items") as DetailRow[]} />
+      </StudySection>
 
-        <StudySection id="roles" title={t("agents.roles.title")}>
-          <DetailList rows={t.raw("agents.roles.items") as Row[]} />
-        </StudySection>
+      <StudySection id="rounds" title={t("agents.rounds.title")}>
+        <Rounds rounds={rounds} images={images} />
+        <div className="page-grid">
+          <p className="col-span-full text-sm text-muted lg:col-start-4">
+            {t("agents.rounds.note")}
+          </p>
+        </div>
+      </StudySection>
 
-        <StudySection id="rounds" title={t("agents.rounds.title")}>
-          <Rounds rounds={rounds} images={images} />
-          <div className="page-grid">
-            <p className="col-span-full text-sm text-muted lg:col-start-4">
-              {t("agents.rounds.note")}
-            </p>
-          </div>
-        </StudySection>
+      <StudySection id="misses" title={t("agents.misses.title")}>
+        <TextList>
+          {misses.map(({ label, body }) => (
+            <TextRow key={body} label={label}>
+              {body}
+            </TextRow>
+          ))}
+        </TextList>
+      </StudySection>
 
-        <StudySection id="misses" title={t("agents.misses.title")}>
-          <TextList>
-            {misses.map(({ label, body }) => (
-              <TextRow key={body} label={label}>
-                {body}
-              </TextRow>
-            ))}
-          </TextList>
-        </StudySection>
+      <StudySection id="reviewers" title={t("agents.reviewers.title")}>
+        <TextRow>{t("agents.reviewers.body")}</TextRow>
+        <DetailList rows={t.raw("agents.reviewers.items") as DetailRow[]} />
+      </StudySection>
 
-        <StudySection id="reviewers" title={t("agents.reviewers.title")}>
-          <TextRow>{t("agents.reviewers.body")}</TextRow>
-          <DetailList rows={t.raw("agents.reviewers.items") as Row[]} />
-        </StudySection>
-
-        <StudySection id="limits" title={t("agents.limits.title")}>
-          <div className="grid gap-x-gutter gap-y-12 lg:grid-cols-2">
-            <List
-              title={t("agents.limits.helpsTitle")}
-              items={t.raw("agents.limits.helps") as string[]}
-            />
-            <List
-              title={t("agents.limits.failsTitle")}
-              items={t.raw("agents.limits.fails") as string[]}
-            />
-          </div>
-        </StudySection>
-      </article>
-      <NextStudy to="archie" />
-    </SiteChrome>
+      <StudySection id="limits" title={t("agents.limits.title")}>
+        <div className="grid gap-x-gutter gap-y-12 lg:grid-cols-2">
+          <List
+            title={t("agents.limits.helpsTitle")}
+            items={t.raw("agents.limits.helps") as string[]}
+          />
+          <List
+            title={t("agents.limits.failsTitle")}
+            items={t.raw("agents.limits.fails") as string[]}
+          />
+        </div>
+      </StudySection>
+    </StudyPage>
   );
 }
 

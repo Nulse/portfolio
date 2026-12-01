@@ -4,13 +4,13 @@ import { LanguageBanner } from "@/components/layout/language-banner";
 import { SectionTones } from "@/components/layout/section-tones";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getPathname } from "@/i18n/navigation";
+import type { Back } from "@/lib/pages";
 
 type SiteChromeProps = {
   // Path of the page without its language, as in "/agents".
   path: string;
-  // Place of the home page the back link returns to. Without it, the page is the
-  // home page and the links go to its sections.
-  back?: { to: "projects" | "home"; hash?: string };
+  // Without it, the page is the home page and the links go to its sections.
+  back?: Back;
   children: ReactNode;
 };
 

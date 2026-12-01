@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
+import { Tooltip } from "@/components/ui/tooltip";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
@@ -59,18 +61,7 @@ export function SiteHeader({
             {back && (
               <li>
                 <a className="back-link" href={back.href}>
-                  <svg
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M15 8H2M7 3L2 8l5 5"
-                      fill="none"
-                      stroke="currentColor"
-                    />
-                  </svg>
+                  <ArrowIcon size={14} />
                   {back.label}
                 </a>
               </li>
@@ -96,8 +87,7 @@ export function SiteHeader({
           lang={language.locale}
           hrefLang={language.locale}
         >
-          {language.code}
-          <span className="sr-only"> · {language.name}</span>
+          {language.code} <Tooltip>{language.name}</Tooltip>
         </a>
       </div>
     </header>

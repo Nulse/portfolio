@@ -1,12 +1,12 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 
-const heading = cva("display", {
+const heading = cva("text-balance", {
   variants: {
     size: {
-      section: "text-5xl text-balance",
-      title: "text-3xl text-balance",
-      item: "text-2xl text-balance",
+      section: "display text-5xl",
+      title: "display text-3xl",
+      item: "text-xl font-semibold",
     },
   },
 });

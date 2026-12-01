@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PauseIcon, PlayIcon } from "@/components/media/icons";
+import { PauseIcon, PlayIcon } from "@/components/icons";
 import { Picture } from "@/components/media/picture";
 import type { Media, MediaLabels } from "@/components/media/types";
 

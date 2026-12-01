@@ -8,7 +8,6 @@ type ProjectProps = {
   children: ReactNode;
   notes?: ReactNode;
   visual: ReactNode;
-  heading?: "h1" | "h3";
 };
 
 // Title and notes on the left, text on the last five columns, the visual across
@@ -20,13 +19,12 @@ export function Project({
   children,
   notes,
   visual,
-  heading = "h3",
 }: ProjectProps) {
   return (
     <article className="reveal grid gap-fluid-md">
       <div className="page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
         <header className="col-span-full grid content-start gap-5 lg:-col-end-6 lg:pr-fluid-sm">
-          <Heading as={heading} size="title">
+          <Heading as="h3" size="title">
             {title}
           </Heading>
           <Label as="p" tone="muted">

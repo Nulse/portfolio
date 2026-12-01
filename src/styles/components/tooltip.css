@@ -1,0 +1,27 @@
+@layer components {
+  :has(> .tooltip) {
+    position: relative;
+  }
+
+  .tooltip {
+    @apply pointer-events-none absolute top-full right-0 mt-2.5 w-max rounded-xs bg-ink px-2.5 py-1 font-sans text-sm font-normal tracking-normal text-cream normal-case opacity-0;
+    transition: opacity 0.3s var(--ease-soft);
+
+    /* The pointer can cross the gap without closing it. */
+    &::before {
+      content: "";
+      @apply absolute inset-x-0 -top-2.5 h-2.5;
+    }
+  }
+
+  :is(a, button):focus-visible > .tooltip[data-dismissed="false"] {
+    @apply pointer-events-auto opacity-100;
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover > .tooltip[data-dismissed="false"] {
+      @apply pointer-events-auto opacity-100;
+      transition-delay: 0.25s;
+    }
+  }
+}

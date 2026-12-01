@@ -1,28 +1,39 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import type { ExternalLink } from "@/lib/site";
 
-type TextLinkProps = { href: string; className?: string; children: ReactNode };
+type TextLinkProps = {
+  href: string | ExternalLink;
+  className?: string;
+  children: ReactNode;
+};
 
 // Underlined link. The address decides the rest: another site opens a new tab,
-// announced to screen readers; a path goes through the router and keeps the
-// language; an anchor or an email is a plain link.
+// announced to screen readers, and says so when it is in another language; a path
+// goes through the router and keeps the language; an anchor or an email is a
+// plain link.
 export function TextLink({
   href,
   className = "link",
   children,
 }: TextLinkProps) {
   const t = useTranslations("Home.links");
+  const locale = useLocale();
 
-  if (href.startsWith("http")) {
+  if (typeof href !== "string") {
+    const isForeign = href.language !== undefined && href.language !== locale;
     return (
       <a
         className={className}
-        href={href}
+        href={href.url}
+        hrefLang={href.language}
+        title={isForeign ? t("otherLanguage") : undefined}
         target="_blank"
         rel="noopener noreferrer"
       >
         {children}
+        {isForeign && <span aria-hidden="true"> ({href.language})</span>}
         <span className="sr-only"> {t("newTab")}</span>
       </a>
     );

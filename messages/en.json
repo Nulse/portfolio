@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Aurélien Ravier, design engineer and senior front-end developer",
-    "description": "Design engineer and senior front-end developer, Annecy and Geneva area. I design product interfaces and build them with AI agents."
+    "description": "Design engineer and senior front-end developer, Annecy and Geneva area. I design product interfaces and build them with AI agents.",
+    "name": "Aurélien Ravier"
   },
   "Home": {
     "hero": {
@@ -28,7 +29,8 @@
     "links": {
       "linkedin": "LinkedIn",
       "behance": "Behance",
-      "newTab": "(new tab)"
+      "newTab": "(new tab)",
+      "otherLanguage": "In French"
     },
     "steps": {
       "title": "How I work",
@@ -73,7 +75,7 @@
         "body": "A heavily animated events web app, audited against the RGAA (the French WCAG-based standard) by an independent firm. In sole charge of the visual layer, performance and accessibility, on Clint Agency’s art direction, I designed the animations with that audit in mind. The first report showed that most issues came from the content: I fixed that content and guided the contributors. Overall compliance went from 44.4% to 69.8% between the two audits; the site is declared partially compliant.",
         "also": "build the GSAP animations and the app’s visual layer.",
         "credit": "Clint Agency for the art direction, a colleague for the architecture and back end.",
-        "linkLabel": "Read the accessibility statement (in French)",
+        "linkLabel": "Read the accessibility statement",
         "images": {
           "gardenParvis": "Garden Parvis event page on a laptop and a phone",
           "stripes": "Archie’s three stripes rise one after the other",
@@ -192,6 +194,31 @@
       "title": "This site, made with AI agents",
       "description": "What I decided, what I turned down, what the agents got wrong and how I saw it.",
       "lede": "I directed, Claude Code wrote the code. Here is what I decided, what I turned down, and what the agents got wrong.",
+      "summary": "Portfolio designed and written with Claude Code",
+      "date": "Since November 2026",
+      "facts": [
+        {
+          "label": "My role",
+          "lines": ["Direction", "Choices and settings", "Review"]
+        },
+        {
+          "label": "With",
+          "lines": [
+            {
+              "name": "Claude Code:",
+              "text": "code, variants, first drafts of the texts, checks"
+            }
+          ]
+        },
+        {
+          "label": "Tools",
+          "lines": [
+            "Next.js, React, TypeScript",
+            "Tailwind, CVA",
+            "Playwright, axe, Biome"
+          ]
+        }
+      ],
       "roles": {
         "title": "Who does what",
         "items": [
@@ -363,19 +390,14 @@
       "title": "Archie",
       "description": "Archie case study, Paris La Défense: colours per event, GSAP animations, accessibility up from 44.4% to 69.8% between two RGAA audits.",
       "lede": "A heavily animated events app, put through an accessibility audit. I was in sole charge of the visual layer, performance and accessibility, so making all three work together was my job.",
+      "summary": "Events app for Paris La Défense",
+      "date": "Launched in May 2024, in less than three months",
       "links": {
-        "site": "Archie online (in French)",
-        "statement": "Accessibility statement (in French)",
-        "article": "Unflux case study (in French)"
+        "site": "Archie online",
+        "statement": "Accessibility statement",
+        "article": "Unflux case study"
       },
       "facts": [
-        {
-          "label": "Project",
-          "lines": [
-            "Events app for Paris La Défense",
-            "Launched in May 2024, in less than three months"
-          ]
-        },
         {
           "label": "My role",
           "lines": [
@@ -389,8 +411,14 @@
         {
           "label": "With",
           "lines": [
-            "Clint Agency: name, brand, mockups",
-            "The CTO and the Unflux team: architecture, back end, part of the components"
+            {
+              "name": "Clint Agency:",
+              "text": "name, brand, mockups"
+            },
+            {
+              "name": "Unflux, the CTO and the team:",
+              "text": "architecture, back end, part of the components"
+            }
           ]
         },
         {
@@ -414,7 +442,7 @@
               {
                 "image": "garden-parvis",
                 "alt": "Garden Parvis page, in green and navy, on a laptop and a phone",
-                "caption": "Garden Parvis, 2024 (site in French)"
+                "caption": "Garden Parvis, 2024"
               },
               {
                 "image": "event",
@@ -451,6 +479,28 @@
                 "caption": "The link reached by keyboard"
               }
             ]
+          }
+        ]
+      },
+      "scores": {
+        "title": "Measured in 2024",
+        "body": "Lighthouse scores of the home page, published by Unflux in the year of the launch. The 100 for accessibility comes from automated tests, which only see part of the criteria: the audit went further.",
+        "items": [
+          {
+            "label": "Performance",
+            "value": "100"
+          },
+          {
+            "label": "Accessibility",
+            "value": "100"
+          },
+          {
+            "label": "Best practices",
+            "value": "96"
+          },
+          {
+            "label": "SEO",
+            "value": "100"
           }
         ]
       },
@@ -495,9 +545,8 @@
           }
         ]
       },
-      "quote": "Very happy with the work that was done, we can’t fault it.",
-      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense. On the work of Clint and Unflux, October 2024 (translated from French)",
-      "quoteRest": "The rest of the testimonial mentions responsiveness, a schedule that was kept and clear steps.",
+      "quote": "We are delighted with the result. I think the coordination between Clint and unflux is really very good. […] You are always very responsive when we have a comment, and the schedule is kept.",
+      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense (translated from French)",
       "heroAlt": "Board of Archie screens on a purple background: home page, event pages, ranking, sign-in"
     }
   },
@@ -508,7 +557,6 @@
     "agents": "Read the case study of this site"
   },
   "DesignSystem": {
-    "metaTitle": "Design system · Aurélien Ravier",
     "title": "Design system",
     "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
     "colors": {
@@ -534,7 +582,8 @@
       "heading": "The level of a title and its size are chosen apart: the outline of the page does not depend on the design.",
       "label": "Dates, roles, captions. Never a sentence.",
       "lede": "First paragraph of a section.",
-      "textLink": "The address decides: another site opens in a new tab, announced to screen readers.",
+      "textLink": "The address decides: another site opens in a new tab, announced to screen readers, and gives its language when it is not the one of the page.",
+      "tooltip": "Completes the name of a short link. It opens on hover and with the keyboard, closes with Escape, and is read by screen readers.",
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
       "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line.",

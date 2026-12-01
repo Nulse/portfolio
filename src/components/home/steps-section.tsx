@@ -9,7 +9,7 @@ import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import { Visual } from "@/components/ui/visual";
-import { ARCHIE_STATEMENT_URL } from "@/lib/site";
+import { LINKS } from "@/lib/site";
 
 const STEPS = ["understand", "design", "build", "verify"] as const;
 
@@ -80,9 +80,7 @@ export function StepsSection() {
             >
               <p>{t("build.body")}</p>
               <LinkGroup>
-                <TextLink href="https://store.ligier.fr/">
-                  {t("build.linkLabel")}
-                </TextLink>
+                <TextLink href={LINKS.ligier}>{t("build.linkLabel")}</TextLink>
               </LinkGroup>
             </Project>
             <Project
@@ -112,7 +110,7 @@ export function StepsSection() {
               <p>{t("verify.body")}</p>
               <LinkGroup>
                 <TextLink href="/archie">{t("caseStudyLabel")}</TextLink>
-                <TextLink href={ARCHIE_STATEMENT_URL}>
+                <TextLink href={LINKS.archieStatement}>
                   {t("verify.linkLabel")}
                 </TextLink>
               </LinkGroup>

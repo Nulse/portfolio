@@ -7,6 +7,7 @@
     @apply flex items-center gap-2 py-1.5;
 
     svg {
+      rotate: 180deg;
       transition: translate 0.5s var(--ease-soft);
     }
 
@@ -19,7 +20,7 @@
      stays at the top of the page. */
   @variant max-lg {
     .site-header {
-      @apply absolute inset-x-0 top-0 z-45 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
+      @apply absolute inset-x-0 top-0 z-55 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
     }
 
     .site-tools {
@@ -43,7 +44,7 @@
 
     .site-name,
     .site-tools {
-      @apply fixed top-4 z-45 flex h-12 items-center;
+      @apply fixed top-4 z-55 flex h-12 items-center;
     }
 
     /* In difference with the page: letters passing underneath stay readable as a

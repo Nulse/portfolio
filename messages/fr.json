@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Aurélien Ravier, design engineer et développeur front-end senior",
-    "description": "Design engineer et développeur front-end senior, région d’Annecy et de Genève. Je conçois des interfaces métier et les construis avec des agents IA."
+    "description": "Design engineer et développeur front-end senior, région d’Annecy et de Genève. Je conçois des interfaces métier et les construis avec des agents IA.",
+    "name": "Aurélien Ravier"
   },
   "Home": {
     "hero": {
@@ -28,7 +29,8 @@
     "links": {
       "linkedin": "LinkedIn",
       "behance": "Behance",
-      "newTab": "(nouvel onglet)"
+      "newTab": "(nouvel onglet)",
+      "otherLanguage": "En anglais"
     },
     "steps": {
       "title": "Comment je travaille",
@@ -192,6 +194,31 @@
       "title": "Ce site, fait avec des agents IA",
       "description": "Ce que j’ai décidé, ce que j’ai refusé, ce que les agents ont raté et comment je l’ai vu.",
       "lede": "J’ai dirigé, Claude Code a écrit le code. Voici ce que j’ai décidé, ce que j’ai refusé, et ce que les agents ont raté.",
+      "summary": "Portfolio conçu et écrit avec Claude Code",
+      "date": "Depuis novembre 2026",
+      "facts": [
+        {
+          "label": "Mon rôle",
+          "lines": ["Direction", "Choix et réglages", "Relecture"]
+        },
+        {
+          "label": "Avec",
+          "lines": [
+            {
+              "name": "Claude Code :",
+              "text": "code, variantes, premiers jets des textes, vérifications"
+            }
+          ]
+        },
+        {
+          "label": "Outils",
+          "lines": [
+            "Next.js, React, TypeScript",
+            "Tailwind, CVA",
+            "Playwright, axe, Biome"
+          ]
+        }
+      ],
       "roles": {
         "title": "Qui fait quoi",
         "items": [
@@ -363,19 +390,14 @@
       "title": "Archie",
       "description": "Étude de cas Archie, Paris La Défense : couleurs par événement, animations GSAP, accessibilité passée de 44,4 % à 69,8 % entre deux audits RGAA.",
       "lede": "Une application d’événements très animée, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "summary": "Application d’événements pour Paris La Défense",
+      "date": "Lancée en mai 2024, en moins de trois mois",
       "links": {
         "site": "Archie en ligne",
         "statement": "Déclaration d’accessibilité",
         "article": "Étude de cas d’Unflux"
       },
       "facts": [
-        {
-          "label": "Projet",
-          "lines": [
-            "Application d’événements pour Paris La Défense",
-            "Lancée en mai 2024, en moins de trois mois"
-          ]
-        },
         {
           "label": "Mon rôle",
           "lines": [
@@ -389,8 +411,14 @@
         {
           "label": "Avec",
           "lines": [
-            "Clint Agency : nom, charte, maquettes",
-            "Le CTO et l’équipe d’Unflux : architecture, back-end, une partie des composants"
+            {
+              "name": "Clint Agency :",
+              "text": "nom, charte, maquettes"
+            },
+            {
+              "name": "Unflux, le CTO et l’équipe :",
+              "text": "architecture, back-end, une partie des composants"
+            }
           ]
         },
         {
@@ -454,6 +482,28 @@
           }
         ]
       },
+      "scores": {
+        "title": "Les mesures de 2024",
+        "body": "Scores Lighthouse de l’accueil, publiés par Unflux l’année du lancement. Le 100 en accessibilité vient de tests automatiques, qui ne voient qu’une partie des critères : l’audit est allé plus loin.",
+        "items": [
+          {
+            "label": "Performance",
+            "value": "100"
+          },
+          {
+            "label": "Accessibilité",
+            "value": "100"
+          },
+          {
+            "label": "Bonnes pratiques",
+            "value": "96"
+          },
+          {
+            "label": "SEO",
+            "value": "100"
+          }
+        ]
+      },
       "audit": {
         "title": "L’audit",
         "body": "Un cabinet indépendant, Ideance, a audité le site sur le RGAA 4.1.2, avec NVDA, JAWS et VoiceOver.",
@@ -495,9 +545,8 @@
           }
         ]
       },
-      "quote": "Très content du travail qui a été fait, on n’a rien à redire.",
-      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense. Sur le travail de Clint et d’Unflux, octobre 2024",
-      "quoteRest": "La suite du témoignage parle de réactivité, de planning respecté et d’étapes claires.",
+      "quote": "Nous sommes ravis du résultat. Je trouve vraiment très bien la coordination Clint & unflux. […] Vous êtes toujours hyper réactifs dès qu’on a une remarque, on respecte le planning.",
+      "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense",
       "heroAlt": "Planche d’écrans d’Archie sur fond violet : accueil, pages d’événements, classement, connexion"
     }
   },
@@ -508,7 +557,6 @@
     "agents": "Lire l’étude de cas du site"
   },
   "DesignSystem": {
-    "metaTitle": "Design system · Aurélien Ravier",
     "title": "Design system",
     "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
     "colors": {
@@ -534,7 +582,8 @@
       "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin.",
       "label": "Dates, rôles, légendes. Jamais pour une phrase.",
       "lede": "Premier paragraphe d’une section.",
-      "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran.",
+      "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran, et donne sa langue si ce n’est pas celle de la page.",
+      "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
       "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne.",

@@ -107,9 +107,9 @@ test("other projects open one at a time with the keyboard", async ({
 
 test("the language link leads to the same page", async ({ page }) => {
   await page.goto("/agents");
-  await page.getByRole("link", { name: "EN · English version" }).click();
+  await page.getByRole("link", { name: "EN English version" }).click();
   await expect(page).toHaveURL(/\/en\/agents$/);
-  await page.getByRole("link", { name: "FR · Version française" }).click();
+  await page.getByRole("link", { name: "FR Version française" }).click();
   await expect(page).toHaveURL(/\/agents$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 });
@@ -227,4 +227,17 @@ test("a study leads to the next one", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Ce site, fait avec des agents IA",
   );
+});
+
+test("the tooltip of the language opens with the keyboard and Escape closes it", async ({
+  page,
+}) => {
+  await page.goto("/archie");
+  const tooltip = page.locator(".site-language .tooltip");
+  await expect(tooltip).toHaveCSS("opacity", "0");
+  await page.getByRole("link", { name: "Contact" }).first().focus();
+  await page.keyboard.press("Tab");
+  await expect(tooltip).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toHaveCSS("opacity", "0");
 });

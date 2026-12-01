@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { BEHANCE_URL, LINKEDIN_URL } from "@/lib/site";
+import { LINKS } from "@/lib/site";
 
 export function ContactSection() {
   const t = useTranslations("Home");
@@ -40,12 +40,12 @@ export function ContactSection() {
       <ul className="reveal flex gap-8">
         <li>
           <Label>
-            <TextLink href={LINKEDIN_URL}>{t("links.linkedin")}</TextLink>
+            <TextLink href={LINKS.linkedin}>{t("links.linkedin")}</TextLink>
           </Label>
         </li>
         <li>
           <Label>
-            <TextLink href={BEHANCE_URL}>{t("links.behance")}</TextLink>
+            <TextLink href={LINKS.behance}>{t("links.behance")}</TextLink>
           </Label>
         </li>
       </ul>
