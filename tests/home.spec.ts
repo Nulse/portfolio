@@ -202,3 +202,17 @@ test("a loop waits to be in view, and for the reader with reduced motion", async
     page.getByRole("button", { name: "Mettre la vidéo en pause" }),
   ).toBeVisible();
 });
+
+test("other pages lead back to their place on the home page", async ({
+  page,
+}) => {
+  await page.goto("/en/archie");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(nav.getByRole("link")).toHaveText([
+    "Back to projects",
+    "Contact",
+  ]);
+  await nav.getByRole("link", { name: "Back to projects" }).click();
+  await expect(page).toHaveURL(/\/en#verify$/);
+  await expect(page.locator("#verify")).toBeInViewport();
+});

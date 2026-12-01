@@ -8,23 +8,27 @@ import { getPathname } from "@/i18n/navigation";
 type SiteChromeProps = {
   // Path of the page without its language, as in "/agents".
   path: string;
+  // Place of the home page the back link returns to. Without it, the page is the
+  // home page and the links go to its sections.
+  back?: { to: "projects" | "home"; hash?: string };
   children: ReactNode;
 };
 
-// Skip link, language banner, header and main of every page. The links go to the
-// sections of the home page.
-export function SiteChrome({ path, children }: SiteChromeProps) {
+// Skip link, language banner, header and main of every page.
+export function SiteChrome({ path, back, children }: SiteChromeProps) {
   const t = useTranslations("Home");
   const locale = useLocale();
   const other = locale === "fr" ? "en" : "fr";
   const otherHref = getPathname({ href: path, locale: other });
-  const base = path === "/" ? "" : getPathname({ href: "/", locale });
-  const items = [
-    { id: "projects", label: t("nav.projects") },
-    { id: "agents", label: t("nav.agents") },
-    { id: "skills", label: t("nav.skills") },
-    { id: "contact", label: t("nav.contact") },
-  ];
+  const home = getPathname({ href: "/", locale });
+  const items = back
+    ? [{ id: "contact", label: t("nav.contact") }]
+    : [
+        { id: "projects", label: t("nav.projects") },
+        { id: "agents", label: t("nav.agents") },
+        { id: "skills", label: t("nav.skills") },
+        { id: "contact", label: t("nav.contact") },
+      ];
 
   return (
     <>
@@ -45,7 +49,13 @@ export function SiteChrome({ path, children }: SiteChromeProps) {
         name={t("hero.name")}
         items={items}
         label={t("nav.label")}
-        base={base}
+        base={back ? home : ""}
+        back={
+          back && {
+            href: `${home}${back.hash ? `#${back.hash}` : ""}`,
+            label: t(`nav.back.${back.to}`),
+          }
+        }
         language={{
           href: otherHref,
           locale: other,

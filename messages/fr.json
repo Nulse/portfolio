@@ -19,7 +19,11 @@
       "projects": "Projets",
       "agents": "Agents IA",
       "skills": "Compétences",
-      "contact": "Contact"
+      "contact": "Contact",
+      "back": {
+        "projects": "Retour aux projets",
+        "home": "Retour à l’accueil"
+      }
     },
     "links": {
       "linkedin": "LinkedIn",

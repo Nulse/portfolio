@@ -13,7 +13,7 @@ export function PendingStudy({ path }: PendingStudyProps) {
   const t = useTranslations("Study");
 
   return (
-    <SiteChrome path={path}>
+    <SiteChrome path={path} back={{ to: "projects", hash: "design" }}>
       <div className="shell pt-page pb-section" data-section-tone="1">
         <Project
           heading="h1"

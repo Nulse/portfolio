@@ -8,7 +8,7 @@ export default function NotFound() {
   const t = useTranslations("NotFound");
 
   return (
-    <SiteChrome path="/">
+    <SiteChrome path="/" back={{ to: "home" }}>
       <div
         className="shell grid min-h-svh content-center gap-8 py-section"
         data-section-tone="1"

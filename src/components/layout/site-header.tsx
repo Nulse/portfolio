@@ -15,6 +15,8 @@ type SiteHeaderProps = {
   label: string;
   // Path of the home page, empty on the home page itself.
   base: string;
+  // On the other pages.
+  back?: { href: string; label: string };
   // The same page in the other language.
   language: Language;
 };
@@ -29,6 +31,7 @@ export function SiteHeader({
   items,
   label,
   base,
+  back,
   language,
 }: SiteHeaderProps) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -53,6 +56,25 @@ export function SiteHeader({
             ref={listRef}
             className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
           >
+            {back && (
+              <li>
+                <a className="back-link" href={back.href}>
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M15 8H2M7 3L2 8l5 5"
+                      fill="none"
+                      stroke="currentColor"
+                    />
+                  </svg>
+                  {back.label}
+                </a>
+              </li>
+            )}
             {items.map((item) => (
               <li key={item.id}>
                 <a

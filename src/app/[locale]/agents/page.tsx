@@ -58,7 +58,7 @@ export default function AgentsPage() {
   const misses = t.raw("agents.misses.items") as Miss[];
 
   return (
-    <SiteChrome path="/agents">
+    <SiteChrome path="/agents" back={{ to: "home", hash: "agents" }}>
       <article
         className="shell grid gap-fluid-xl pt-page pb-section"
         data-section-tone="1"

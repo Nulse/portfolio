@@ -38,7 +38,7 @@ export default function DesignSystemPage() {
   const sample = useTranslations("Home");
 
   return (
-    <SiteChrome path="/design-system">
+    <SiteChrome path="/design-system" back={{ to: "home", hash: "agents" }}>
       <article
         className="shell grid gap-fluid-xl pt-page pb-section"
         data-section-tone="1"

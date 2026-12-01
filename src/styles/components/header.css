@@ -3,6 +3,18 @@
     position: relative;
   }
 
+  .back-link {
+    @apply flex items-center gap-2 py-1.5;
+
+    svg {
+      transition: translate 0.5s var(--ease-soft);
+    }
+
+    &:is(:hover, :focus-visible) svg {
+      translate: -0.25rem;
+    }
+  }
+
   /* Small screens: four items over two lines would cover the text, so the header
      stays at the top of the page. */
   @variant max-lg {

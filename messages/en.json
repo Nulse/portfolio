@@ -19,7 +19,11 @@
       "projects": "Projects",
       "agents": "AI agents",
       "skills": "Skills",
-      "contact": "Contact"
+      "contact": "Contact",
+      "back": {
+        "projects": "Back to projects",
+        "home": "Back to home"
+      }
     },
     "links": {
       "linkedin": "LinkedIn",

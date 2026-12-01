@@ -49,7 +49,7 @@ export default function ArchiePage() {
   const steps = useTranslations("Home.steps");
 
   return (
-    <SiteChrome path="/archie">
+    <SiteChrome path="/archie" back={{ to: "projects", hash: "verify" }}>
       <article
         className="shell grid gap-fluid-xl pt-page pb-section"
         data-section-tone="1"
