@@ -8,24 +8,24 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:3124";
 const PATHS = { fr: "/", en: "/en" };
 const ICON_SIZE = 180;
 
-// The hero, with only what stays readable in a small preview: the name, the
-// roles and the sentence, larger, over the relief.
+// The sentence of the hero, large enough to read in a small preview, with the
+// first role above it. The name is written beside the preview anyway.
 const SHARE_CSS = `
-  nextjs-portal, body::after, .site-tools, #top figure img { display: none }
+  nextjs-portal, body::after, .site-header, #top figure img { display: none }
   #top p:has(> a), #top h1 + p > span + span { display: none }
-  #top { align-items: end; padding-block: 0 3.5rem }
-  #top > div { grid-column: 1 / -1 }
-  #top h1 { margin-bottom: 1.75rem; font-size: 1.5rem; line-height: 1 }
-  #top h1 + p > span { font-size: 5.5rem }
+  #top { display: block; min-height: 0; height: 100svh; padding: 0 }
+  #top > div { position: absolute; inset: 5.5rem; display: flex; flex-direction: column; justify-content: space-between }
+  #top h1 { margin: 0; font-size: 1.75rem; line-height: 1 }
+  #top h1 + p > span { font-size: 7.375rem; line-height: 1.02; font-weight: 400 }
   #top figure { position: absolute; inset: 0 }
-  .site-name { top: 2.75rem; font-size: 2.25rem }
   .motif-portrait {
-    --motif-x: 0.72;
-    --motif-y: 0.4;
-    --motif-solid: 45%;
-    inset: -45% -22% auto auto;
-    width: 95%;
-    height: 170%;
+    --motif-x: 0.6;
+    --motif-y: 0.45;
+    --motif-solid: 55%;
+    inset: -45% -20% auto auto;
+    width: 70%;
+    height: 190%;
+    color: var(--color-ink);
   }
 `;
 
@@ -38,6 +38,13 @@ for (const [locale, path] of Object.entries(PATHS)) {
   });
   await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: SHARE_CSS });
+  // The first role only, without the name kept for screen readers.
+  await page.locator("#top h1").evaluate((title) => {
+    const role = [...title.childNodes].find(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+    );
+    title.textContent = role?.textContent ?? "";
+  });
   await page.waitForTimeout(3000);
   await page.screenshot({
     path: `src/assets/share/${locale}.jpg`,
