@@ -11,7 +11,7 @@
     "format": "biome format --write",
     "check:i18n": "node scripts/check-messages.mts",
     "check:css": "node scripts/check-css.mts",
-    "verify:fast": "biome check && tsc --noEmit && node scripts/check-messages.mts && node scripts/check-css.mts && node scripts/check-design-system.mts && node --test --test-reporter=dot \"src/**/*.test.ts\" && knip",
+    "verify:fast": "biome check && next typegen && tsc --noEmit && node scripts/check-messages.mts && node scripts/check-css.mts && node scripts/check-design-system.mts && node --test --test-reporter=dot \"src/**/*.test.ts\" && knip",
     "verify": "pnpm verify:fast && pnpm build && playwright test",
     "capture": "node scripts/capture-tiles.mts",
     "capture:share": "node scripts/capture-share.mts",
