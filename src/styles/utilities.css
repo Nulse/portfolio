@@ -26,27 +26,23 @@
 
 /* Two lines drawn as backgrounds: a faint one, and a full one that comes in from
    the left on hover and leaves towards the right. */
-@utility drawn-line {
+@utility link {
+  padding-bottom: 0.28em;
   background:
-    linear-gradient(var(--color-accent), var(--color-accent)) 100%
-    var(--line-y, 100%) / 0 1px no-repeat,
-    linear-gradient(var(--color-underline), var(--color-underline)) 0
-    var(--line-y, 100%) / 100% 1px no-repeat;
+    linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 0 1px
+    no-repeat,
+    linear-gradient(var(--color-underline), var(--color-underline)) 0 100% /
+    100% 1px no-repeat;
   transition: background-size 0.5s var(--ease-soft);
 
   &:is(:hover, :focus-visible) {
     background-position:
-      0 var(--line-y, 100%),
-      0 var(--line-y, 100%);
+      0 100%,
+      0 100%;
     background-size:
       100% 1px,
       100% 1px;
   }
-}
-
-@utility link {
-  @apply drawn-line;
-  padding-bottom: 0.28em;
 }
 
 /* Surface over the page: what passes underneath stays visible, blurred. */

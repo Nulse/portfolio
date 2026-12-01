@@ -191,10 +191,11 @@
     "links": "À voir",
     "pending": "Étude de cas en cours d’écriture.",
     "agents": {
-      "title": "Ce site, fait avec des agents IA",
+      "title": "Portfolio",
+      "metaTitle": "Portfolio fait avec des agents IA",
       "description": "Ce que j’ai décidé, ce que j’ai refusé, ce que les agents ont raté et comment je l’ai vu.",
       "lede": "J’ai dirigé, Claude Code a écrit le code. Voici ce que j’ai décidé, ce que j’ai refusé, et ce que les agents ont raté.",
-      "summary": "Portfolio conçu et écrit avec Claude Code",
+      "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
       "facts": [
         {
@@ -496,7 +497,8 @@
           },
           {
             "label": "Bonnes pratiques",
-            "value": 96
+            "value": 96,
+            "note": "4 points de moins avec tarteaucitron, le gestionnaire de cookies demandé par la DSI."
           },
           {
             "label": "SEO",

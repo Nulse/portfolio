@@ -8,8 +8,7 @@ import { Link } from "@/i18n/navigation";
 
 type NextLinkProps = { href: string; image: Media; children: ReactNode };
 
-// Large link with its image beside the pointer. The line above is drawn again on
-// hover, like the one under the text links.
+// Large link with its image beside the pointer.
 export function NextLink({ href, image, children }: NextLinkProps) {
   const areaRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -21,7 +20,7 @@ export function NextLink({ href, image, children }: NextLinkProps) {
       onPointerLeave={() => setIsHovered(false)}
     >
       <Link
-        className="action-link drawn-line grid gap-fluid-md pt-fluid-sm [--line-y:0%]"
+        className="action-link grid gap-fluid-md border-t border-rule pt-fluid-sm"
         href={href}
       >
         {children}

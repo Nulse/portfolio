@@ -224,9 +224,7 @@ test("a study leads to the next one", async ({ page }) => {
     .getByRole("link")
     .click();
   await expect(page).toHaveURL(/\/agents$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Ce site, fait avec des agents IA",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
 });
 
 test("the tooltip of the language opens with the keyboard and Escape closes it", async ({

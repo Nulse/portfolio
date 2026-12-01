@@ -21,7 +21,7 @@ export function NextStudy({ id }: { id: StudyId }) {
 
   return (
     <nav
-      className="shell py-section"
+      className="shell pt-section pb-fluid-lg"
       aria-label={t("next")}
       data-section-tone="2"
     >

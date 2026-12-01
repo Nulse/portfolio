@@ -48,7 +48,7 @@ const IMAGES: Record<Locale, Record<string, Media>> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.agents");
-  return { title: t("title"), description: t("description") };
+  return { title: t("metaTitle"), description: t("description") };
 }
 
 export default function AgentsPage() {

@@ -191,10 +191,11 @@
     "links": "See also",
     "pending": "This case study is being written.",
     "agents": {
-      "title": "This site, made with AI agents",
+      "title": "Portfolio",
+      "metaTitle": "A portfolio made with AI agents",
       "description": "What I decided, what I turned down, what the agents got wrong and how I saw it.",
       "lede": "I directed, Claude Code wrote the code. Here is what I decided, what I turned down, and what the agents got wrong.",
-      "summary": "Portfolio designed and written with Claude Code",
+      "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
       "facts": [
         {
@@ -496,7 +497,8 @@
           },
           {
             "label": "Best practices",
-            "value": 96
+            "value": 96,
+            "note": "4 points lost to tarteaucitron, the cookie manager required by the client’s IT department."
           },
           {
             "label": "SEO",
