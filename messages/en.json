@@ -509,7 +509,7 @@
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
       "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line.",
-      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused."
+      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused. While it loads, a periwinkle ground crossed by a slow light holds its place."
     },
     "motion": {
       "title": "Motion",

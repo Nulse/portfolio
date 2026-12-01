@@ -2,10 +2,6 @@
   .gallery-tile {
     @apply block size-full cursor-zoom-in overflow-hidden;
 
-    img {
-      transition: scale 1.2s var(--ease-soft);
-    }
-
     &:hover img {
       scale: 1.02;
     }

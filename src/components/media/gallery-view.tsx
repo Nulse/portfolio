@@ -1,11 +1,11 @@
 "use client";
 
 import { cva } from "class-variance-authority";
-import Image from "next/image";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Lightbox } from "@/components/media/lightbox";
 import { LoopVideo } from "@/components/media/loop-video";
+import { Picture } from "@/components/media/picture";
 import type {
   GalleryItem,
   GalleryLayout,
@@ -104,22 +104,23 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
       {items.map(({ media, alt, caption, span }, index) => (
         <figure key={media.src} className={tile({ layout, span })}>
           {media.video ? (
-            <div className="relative size-full">
+            <div className="skeleton size-full">
               <LoopVideo
                 media={media}
                 alt={alt}
                 labels={labels}
                 className={fill}
+                sizes={SIZES[layout]}
               />
             </div>
           ) : (
             <button
               type="button"
-              className="gallery-tile"
+              className="gallery-tile skeleton"
               aria-label={`${labels.open}${alt}`}
               onClick={() => open(index)}
             >
-              <Image
+              <Picture
                 ref={(element) => {
                   tiles.current[index] = element;
                 }}

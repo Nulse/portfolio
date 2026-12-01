@@ -1,0 +1,44 @@
+@layer components {
+  /* Ground of an image that is still loading: the periwinkle, and a slow
+     light that stops when the image arrives. */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-mist);
+
+    &:has(> .picture[data-loaded="false"])::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        transparent 20%,
+        color-mix(in oklab, var(--color-cream) 70%, transparent) 50%,
+        transparent 80%
+      );
+      animation: skeleton 2.4s ease-in-out infinite;
+    }
+  }
+
+  /* Hidden only where a script can show it again. */
+  @media (scripting: enabled) {
+    .picture {
+      transition:
+        opacity 0.7s var(--ease-soft),
+        scale 1.2s var(--ease-soft);
+
+      &[data-loaded="false"] {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@keyframes skeleton {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/media/icons";
+import { Picture } from "@/components/media/picture";
 import type { Media, MediaLabels } from "@/components/media/types";
 
 type LoopVideoProps = {
@@ -9,11 +10,18 @@ type LoopVideoProps = {
   alt: string;
   labels: MediaLabels;
   className: string;
+  sizes: string;
 };
 
 // Short silent loop. Nothing is downloaded before it comes into view, it stops
 // out of view, and it waits for the button when motion is reduced.
-export function LoopVideo({ media, alt, labels, className }: LoopVideoProps) {
+export function LoopVideo({
+  media,
+  alt,
+  labels,
+  className,
+  sizes,
+}: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stopped, setStopped] = useState(false);
 
@@ -44,13 +52,12 @@ export function LoopVideo({ media, alt, labels, className }: LoopVideoProps) {
 
   return (
     <>
+      {/* Stands in for the poster, which browsers load without waiting. */}
+      <Picture className={className} src={media} alt="" sizes={sizes} />
       <video
         ref={videoRef}
-        className={className}
+        className="absolute inset-0 size-full object-cover"
         src={media.video}
-        poster={media.src}
-        width={media.width}
-        height={media.height}
         preload="none"
         muted
         loop
