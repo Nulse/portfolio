@@ -23,8 +23,8 @@ export function Project({
   heading = "h3",
 }: ProjectProps) {
   return (
-    <article className="grid gap-fluid-md">
-      <div className="reveal page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
+    <article className="reveal grid gap-fluid-md">
+      <div className="page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
         <header className="col-span-full grid content-start gap-5 lg:-col-end-6 lg:pr-fluid-sm">
           <Heading as={heading} size="title">
             {title}
@@ -42,7 +42,7 @@ export function Project({
           </div>
         )}
       </div>
-      <div className="reveal relative z-35">{visual}</div>
+      {visual}
     </article>
   );
 }

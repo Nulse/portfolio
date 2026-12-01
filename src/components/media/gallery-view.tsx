@@ -100,7 +100,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
   const fill = layout === "bento" ? "size-full object-cover" : "h-auto w-full";
 
   return (
-    <div className={grid({ layout, className: "relative z-35" })}>
+    <div className={grid({ layout })}>
       {items.map(({ media, alt, caption, span }, index) => (
         <figure key={media.src} className={tile({ layout, span })}>
           {media.video ? (
