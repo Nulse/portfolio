@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Link } from "@/i18n/navigation";
 import type { ExternalLink } from "@/lib/site";
 
@@ -28,13 +29,13 @@ export function TextLink({
         className={className}
         href={href.url}
         hrefLang={href.language}
-        title={isForeign ? t("otherLanguage") : undefined}
         target="_blank"
         rel="noopener noreferrer"
       >
         {children}
         {isForeign && <span aria-hidden="true"> ({href.language})</span>}
-        <span className="sr-only"> {t("newTab")}</span>
+        <span className="sr-only"> {t("newTab")} </span>
+        {isForeign && <Tooltip>{t("otherLanguage")}</Tooltip>}
       </a>
     );
   }

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-// Last child of a link. Shown under it on hover and focus, closed by Escape;
-// always part of the name of the link, so it replaces a hidden text.
+// Last child of a link. Shown beside it on hover and focus, where it covers no
+// other link, closed by Escape. Always part of the name of the link, so it
+// replaces a hidden text.
 export function Tooltip({ children }: { children: string }) {
   const [isDismissed, setIsDismissed] = useState(false);
 

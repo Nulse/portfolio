@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
-import { Tooltip } from "@/components/ui/tooltip";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useSlidingMarker } from "@/hooks/use-sliding-marker";
 
@@ -87,7 +86,7 @@ export function SiteHeader({
           lang={language.locale}
           hrefLang={language.locale}
         >
-          {language.code} <Tooltip>{language.name}</Tooltip>
+          {language.code} <span className="sr-only">{language.name}</span>
         </a>
       </div>
     </header>

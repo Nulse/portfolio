@@ -227,14 +227,17 @@ test("a study leads to the next one", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
 });
 
-test("the tooltip of the language opens with the keyboard and Escape closes it", async ({
+test("the language of a link shows with the keyboard and Escape hides it", async ({
   page,
 }) => {
-  await page.goto("/archie");
-  const tooltip = page.locator(".site-language .tooltip");
+  await page.goto("/en/archie");
+  const link = page.getByRole("link", { name: /^Archie online .*In French$/ });
+  const tooltip = link.locator(".tooltip");
   await expect(tooltip).toHaveCSS("opacity", "0");
   await page.getByRole("link", { name: "Contact" }).first().focus();
   await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
   await expect(tooltip).toHaveCSS("opacity", "1");
   await page.keyboard.press("Escape");
   await expect(tooltip).toHaveCSS("opacity", "0");
