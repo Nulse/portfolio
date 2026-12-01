@@ -64,7 +64,7 @@ export function StudyHeader({
           ))}
           {links && (
             <Column label={links.label}>
-              <ul className="grid gap-2 text-sm">
+              <ul className="grid gap-3 text-sm">
                 {links.items.map(({ href, label }) => (
                   <li key={label}>
                     <TextLink href={href}>{label}</TextLink>

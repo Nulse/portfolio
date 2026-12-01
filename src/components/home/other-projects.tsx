@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { PointerPreview } from "@/components/media/pointer-preview";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
 
@@ -14,60 +15,12 @@ export type OtherProject = {
 
 type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
 
-const FOLLOW_EASE = 0.14;
-const SETTLED = 0.5;
-
 // Table of the projects that get no page of their own. Hovering a row shows
 // its image beside the pointer; opening it shows the text and the image.
 export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
   const listRef = useRef<HTMLUListElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<OtherProject | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    const preview = previewRef.current;
-    if (!list || !preview) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const target = { x: 0, y: 0 };
-    const position = { x: 0, y: 0 };
-    let frame = 0;
-
-    const follow = () => {
-      const ease = reducedMotion.matches ? 1 : FOLLOW_EASE;
-      position.x += (target.x - position.x) * ease;
-      position.y += (target.y - position.y) * ease;
-      preview.style.translate = `${position.x}px ${position.y}px`;
-      const remaining = Math.hypot(
-        target.x - position.x,
-        target.y - position.y,
-      );
-      frame = remaining > SETTLED ? requestAnimationFrame(follow) : 0;
-    };
-
-    const onEnter = (event: PointerEvent) => {
-      // Appear under the pointer instead of flying in from the last position.
-      position.x = event.clientX;
-      position.y = event.clientY;
-      onMove(event);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      target.x = event.clientX;
-      target.y = event.clientY;
-      if (!frame) frame = requestAnimationFrame(follow);
-    };
-
-    list.addEventListener("pointerenter", onEnter);
-    list.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      list.removeEventListener("pointerenter", onEnter);
-      list.removeEventListener("pointermove", onMove);
-    };
-  }, []);
 
   const previewed = hovered && hovered.id !== opened ? hovered : null;
 
@@ -127,15 +80,12 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
           );
         })}
       </ul>
-      <div
-        ref={previewRef}
-        className="disclosure-preview pointer-events-none fixed top-0 left-0 z-40 -mt-24 ml-8 grid aspect-16/10 w-[min(24rem,30vw)] content-between bg-page bg-linear-to-b from-surface to-surface p-4 text-muted"
-        data-visible={previewed !== null}
-        aria-hidden="true"
-      >
-        <Label>{hovered?.project}</Label>
-        <Label>{placeholder}</Label>
-      </div>
+      <PointerPreview areaRef={listRef} isVisible={previewed !== null}>
+        <div className="grid content-between bg-linear-to-b from-surface to-surface p-4 text-muted">
+          <Label>{hovered?.project}</Label>
+          <Label>{placeholder}</Label>
+        </div>
+      </PointerPreview>
     </>
   );
 }

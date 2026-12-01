@@ -241,3 +241,20 @@ test("the tooltip of the language opens with the keyboard and Escape closes it",
   await page.keyboard.press("Escape");
   await expect(tooltip).toHaveCSS("opacity", "0");
 });
+
+test("the scores count up to their value when they come into view", async ({
+  page,
+}) => {
+  const read = () =>
+    page
+      .locator(".count")
+      .evaluateAll((nodes) =>
+        nodes.map((node) =>
+          getComputedStyle(node, "::before").getPropertyValue("--count"),
+        ),
+      );
+  await page.goto("/archie", { waitUntil: "networkidle" });
+  expect(await read()).toEqual(["0", "0", "0", "0"]);
+  await page.locator(".count").first().scrollIntoViewIfNeeded();
+  await expect.poll(read).toEqual(["100", "100", "96", "100"]);
+});

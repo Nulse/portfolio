@@ -488,19 +488,19 @@
         "items": [
           {
             "label": "Performance",
-            "value": "100"
+            "value": 100
           },
           {
             "label": "Accessibility",
-            "value": "100"
+            "value": 100
           },
           {
             "label": "Best practices",
-            "value": "96"
+            "value": 96
           },
           {
             "label": "SEO",
-            "value": "100"
+            "value": 100
           }
         ]
       },

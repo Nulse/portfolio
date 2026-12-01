@@ -20,7 +20,7 @@ type RoundsProps = {
 // Steps of a story, in order, each with its screenshots.
 export function Rounds({ rounds, images }: RoundsProps) {
   return (
-    <ol className="grid gap-fluid-md">
+    <ol className="grid gap-fluid-lg">
       {rounds.map(({ label, title, body, figures }) => (
         <li key={title} className="page-grid items-start gap-y-2">
           <Label

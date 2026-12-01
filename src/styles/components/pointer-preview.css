@@ -1,0 +1,14 @@
+@layer components {
+  .pointer-preview {
+    opacity: 0;
+    scale: 0.92;
+    transition:
+      opacity 0.35s var(--ease-soft),
+      scale 0.5s var(--ease-soft);
+
+    &[data-visible="true"] {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+}

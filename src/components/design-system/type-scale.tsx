@@ -4,6 +4,7 @@ import type { Token } from "@/lib/tokens";
 // Families and cases follow the site: label, text, then the display family.
 const FAMILIES: Record<string, string> = {
   label: "font-label uppercase",
+  item: "font-label uppercase",
   sm: "font-sans",
   base: "font-sans",
   lg: "font-sans",

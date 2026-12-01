@@ -1,0 +1,32 @@
+/* Whole number animated by the browser: no frame runs in JavaScript. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  /* The real value keeps the place and is what is read and copied; the number
+     that counts is drawn over it. */
+  .count {
+    @apply relative inline-block tabular-nums;
+
+    &::before {
+      --count: var(--value);
+      content: counter(count) / "";
+      counter-reset: count var(--count);
+      @apply absolute top-0 left-0;
+      transition: --count 1.6s var(--ease-soft);
+    }
+
+    & > span {
+      @apply opacity-0;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .count[data-seen="false"]::before {
+      --count: 0;
+    }
+  }
+}
