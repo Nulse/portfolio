@@ -245,6 +245,36 @@
           }
         ]
       },
+      "technical": {
+        "title": "Les choix techniques",
+        "items": [
+          {
+            "label": "Rendu",
+            "lead": "Des pages prêtes d’avance",
+            "detail": "Next.js génère le HTML à la construction du site. Astro suffirait ; Next.js est l’outil des équipes produit que je vise."
+          },
+          {
+            "label": "Système",
+            "lead": "Une classe hors système n’existe pas",
+            "detail": "Les couleurs, tailles et points de rupture par défaut de Tailwind sont retirés : une couleur passe par les tokens du design system."
+          },
+          {
+            "label": "Composants",
+            "lead": "Les variantes portent l’apparence",
+            "detail": "className ne sert qu’à placer. Un composant garde le même aspect partout."
+          },
+          {
+            "label": "Langues",
+            "lead": "Une adresse par langue",
+            "detail": "Ni cookie ni redirection. Une traduction absente arrête la construction."
+          },
+          {
+            "label": "Contrôles",
+            "lead": "Rien ne finit en échec",
+            "detail": "L’agent est renvoyé une fois au travail si les contrôles rapides échouent. GitHub refait tout à chaque envoi. axe ne voit qu’une partie des défauts."
+          }
+        ]
+      },
       "rounds": {
         "title": "Six tours",
         "items": [
@@ -553,10 +583,11 @@
     }
   },
   "NotFound": {
-    "title": "Page introuvable",
-    "body": "Cette adresse ne mène à aucune page de ce site.",
-    "home": "Aller à l’accueil",
-    "agents": "Lire l’étude de cas du site"
+    "label": "Erreur 404",
+    "title": "Hors de la carte",
+    "body": "Cette adresse ne mène à aucune page. Le lien est peut-être ancien, ou mal recopié.",
+    "home": "Revenir à l’accueil",
+    "agents": "Voir comment ce site est fait"
   },
   "Legal": {
     "title": "Mentions légales",

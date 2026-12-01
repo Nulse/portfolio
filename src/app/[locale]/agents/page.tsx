@@ -80,6 +80,10 @@ export default function AgentsPage() {
         <DetailList rows={t.raw("agents.roles.items") as DetailRow[]} />
       </StudySection>
 
+      <StudySection id="technical" title={t("agents.technical.title")}>
+        <DetailList rows={t.raw("agents.technical.items") as DetailRow[]} />
+      </StudySection>
+
       <StudySection id="rounds" title={t("agents.rounds.title")}>
         <Rounds rounds={rounds} images={images} />
         <div className="page-grid">
