@@ -31,7 +31,7 @@ export function NextLink({ href, image, children }: NextLinkProps) {
           className="size-full object-cover"
           src={image}
           alt=""
-          sizes="17rem"
+          sizes="20.5rem"
         />
       </PointerPreview>
     </div>

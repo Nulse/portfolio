@@ -95,8 +95,11 @@ export default function AgentsPage() {
         </TextList>
       </StudySection>
 
-      <StudySection id="reviewers" title={t("agents.reviewers.title")}>
-        <TextRow>{t("agents.reviewers.body")}</TextRow>
+      <StudySection
+        id="reviewers"
+        title={t("agents.reviewers.title")}
+        intro={t("agents.reviewers.body")}
+      >
         <DetailList rows={t.raw("agents.reviewers.items") as DetailRow[]} />
       </StudySection>
 

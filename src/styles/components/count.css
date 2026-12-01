@@ -28,7 +28,7 @@
       --count: var(--value);
       content: counter(count) / "";
       counter-reset: count var(--count);
-      @apply absolute top-0 left-0;
+      @apply absolute top-0 right-0;
       transition: --count 1.6s var(--ease-soft) var(--delay);
     }
 

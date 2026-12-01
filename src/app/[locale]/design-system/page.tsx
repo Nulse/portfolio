@@ -48,24 +48,32 @@ export default function DesignSystemPage() {
       page="designSystem"
       header={{ title: t("title"), lede: t("lede") }}
     >
-      <StudySection id="colors" title={t("colors.title")}>
-        <TextRow>{t("colors.body")}</TextRow>
+      <StudySection
+        id="colors"
+        title={t("colors.title")}
+        intro={t("colors.body")}
+      >
         <Swatches colors={colors} />
         <Contrasts colors={colors} />
       </StudySection>
 
-      <StudySection id="type" title={t("type.title")}>
-        <TextRow>{t("type.body")}</TextRow>
+      <StudySection id="type" title={t("type.title")} intro={t("type.body")}>
         <TypeScale sizes={sizes} specimen={t("type.specimen")} />
       </StudySection>
 
-      <StudySection id="spacing" title={t("spacing.title")}>
-        <TextRow>{t("spacing.body")}</TextRow>
+      <StudySection
+        id="spacing"
+        title={t("spacing.title")}
+        intro={t("spacing.body")}
+      >
         <SpacingScale spacings={spacings} />
       </StudySection>
 
-      <StudySection id="components" title={t("components.title")}>
-        <TextRow>{t("components.body")}</TextRow>
+      <StudySection
+        id="components"
+        title={t("components.title")}
+        intro={t("components.body")}
+      >
         <ul className="grid gap-fluid-md">
           <Specimen
             name="Heading"

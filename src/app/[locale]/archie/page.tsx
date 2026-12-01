@@ -16,7 +16,7 @@ import { StudyPage } from "@/components/study/study-page";
 import { StudySection } from "@/components/study/study-section";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
-import { DetailList, type DetailRow, TextRow } from "@/components/ui/rows";
+import { DetailList, type DetailRow } from "@/components/ui/rows";
 import { LINKS } from "@/lib/site";
 
 const IMAGES: Record<string, Media> = {
@@ -60,13 +60,15 @@ export default function ArchiePage() {
         <Rounds rounds={t.raw("choices.items") as Round[]} images={IMAGES} />
       </StudySection>
 
-      <StudySection id="scores" title={t("scores.title")}>
-        <TextRow>{t("scores.body")}</TextRow>
+      <StudySection
+        id="scores"
+        title={t("scores.title")}
+        intro={t("scores.body")}
+      >
         <Scores scores={t.raw("scores.items") as Score[]} />
       </StudySection>
 
-      <StudySection id="audit" title={t("audit.title")}>
-        <TextRow>{t("audit.body")}</TextRow>
+      <StudySection id="audit" title={t("audit.title")} intro={t("audit.body")}>
         <DetailList rows={t.raw("audit.items") as DetailRow[]} />
       </StudySection>
 

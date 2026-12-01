@@ -6,7 +6,7 @@ const heading = cva("text-balance", {
     size: {
       section: "display text-5xl",
       title: "display text-3xl",
-      item: "text-item uppercase",
+      item: "font-label text-item uppercase",
     },
   },
 });

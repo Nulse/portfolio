@@ -9,7 +9,7 @@ const preview = cva(
   {
     variants: {
       size: {
-        sm: "-mt-18 w-[min(17rem,22vw)]",
+        sm: "-mt-21 w-[min(20.5rem,26vw)]",
         md: "-mt-24 w-[min(24rem,30vw)]",
       },
     },
