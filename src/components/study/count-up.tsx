@@ -1,9 +1,23 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-// Number that counts from zero, once, when it comes into view.
-export function CountUp({ value }: { value: number }) {
+type CountUpProps = {
+  value: number;
+  // Place among the numbers that start together: each waits for the one before.
+  order: number;
+  // What follows the number, and comes in with it.
+  children: ReactNode;
+};
+
+// Number that comes in and counts from zero, once, when it comes into view.
+export function CountUp({ value, order, children }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [isSeen, setIsSeen] = useState(false);
 
@@ -27,9 +41,14 @@ export function CountUp({ value }: { value: number }) {
       ref={ref}
       className="count"
       data-seen={isSeen}
-      style={{ "--value": value } as CSSProperties}
+      style={{ "--value": value, "--order": order } as CSSProperties}
     >
-      <span>{value}</span>
+      <span className="count-body">
+        <span className="count-number display text-5xl">
+          <span>{value}</span>
+        </span>
+        {children}
+      </span>
     </span>
   );
 }

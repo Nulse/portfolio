@@ -247,7 +247,7 @@ test("the scores count up to their value when they come into view", async ({
 }) => {
   const read = () =>
     page
-      .locator(".count")
+      .locator(".count-number")
       .evaluateAll((nodes) =>
         nodes.map((node) =>
           getComputedStyle(node, "::before").getPropertyValue("--count"),
@@ -255,6 +255,6 @@ test("the scores count up to their value when they come into view", async ({
       );
   await page.goto("/archie", { waitUntil: "networkidle" });
   expect(await read()).toEqual(["0", "0", "0", "0"]);
-  await page.locator(".count").first().scrollIntoViewIfNeeded();
+  await page.locator(".count-number").first().scrollIntoViewIfNeeded();
   await expect.poll(read).toEqual(["100", "100", "96", "100"]);
 });

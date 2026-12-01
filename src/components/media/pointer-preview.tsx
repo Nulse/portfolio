@@ -1,9 +1,23 @@
 "use client";
 
+import { cva, type VariantProps } from "class-variance-authority";
 import { type ReactNode, type RefObject, useRef } from "react";
 import { usePointerFollow } from "@/hooks/use-pointer-follow";
 
-type PointerPreviewProps = {
+const preview = cva(
+  "pointer-preview pointer-events-none fixed top-0 left-0 z-40 ml-8 grid aspect-16/10 grid-rows-1 bg-page",
+  {
+    variants: {
+      size: {
+        sm: "-mt-18 w-[min(17rem,22vw)]",
+        md: "-mt-24 w-[min(24rem,30vw)]",
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+type PointerPreviewProps = VariantProps<typeof preview> & {
   areaRef: RefObject<HTMLElement | null>;
   isVisible: boolean;
   children: ReactNode;
@@ -14,6 +28,7 @@ type PointerPreviewProps = {
 export function PointerPreview({
   areaRef,
   isVisible,
+  size,
   children,
 }: PointerPreviewProps) {
   const followerRef = useRef<HTMLDivElement>(null);
@@ -22,7 +37,7 @@ export function PointerPreview({
   return (
     <div
       ref={followerRef}
-      className="pointer-preview pointer-events-none fixed top-0 left-0 z-40 -mt-24 ml-8 grid aspect-16/10 grid-rows-1 w-[min(24rem,30vw)] bg-page"
+      className={preview({ size })}
       data-visible={isVisible}
       aria-hidden="true"
     >

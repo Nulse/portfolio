@@ -7,12 +7,11 @@ export type Score = { label: string; value: number };
 export function Scores({ scores }: { scores: Score[] }) {
   return (
     <Columns>
-      {scores.map(({ label, value }) => (
+      {scores.map(({ label, value }, index) => (
         <Column key={label} label={label} width="half">
-          <span className="display text-5xl">
-            <CountUp value={value} />
-          </span>
-          <span className="text-muted"> / 100</span>
+          <CountUp value={value} order={index}>
+            <span className="text-muted"> / 100</span>
+          </CountUp>
         </Column>
       ))}
     </Columns>

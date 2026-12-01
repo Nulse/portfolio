@@ -26,12 +26,12 @@ export function NextLink({ href, image, children }: NextLinkProps) {
       >
         {children}
       </Link>
-      <PointerPreview areaRef={areaRef} isVisible={isHovered}>
+      <PointerPreview areaRef={areaRef} isVisible={isHovered} size="sm">
         <Picture
           className="size-full object-cover"
           src={image}
           alt=""
-          sizes="24rem"
+          sizes="17rem"
         />
       </PointerPreview>
     </div>

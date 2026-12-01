@@ -6,9 +6,22 @@
 }
 
 @layer components {
+  /* This box does not move: it tells when the number is in view. */
+  .count {
+    --delay: calc(var(--order) * 0.14s);
+    @apply block;
+  }
+
+  .count-body {
+    @apply block;
+    transition:
+      opacity 0.7s var(--ease-soft) var(--delay),
+      translate 0.9s var(--ease-soft) var(--delay);
+  }
+
   /* The real value keeps the place and is what is read and copied; the number
      that counts is drawn over it. */
-  .count {
+  .count-number {
     @apply relative inline-block tabular-nums;
 
     &::before {
@@ -16,7 +29,7 @@
       content: counter(count) / "";
       counter-reset: count var(--count);
       @apply absolute top-0 left-0;
-      transition: --count 1.6s var(--ease-soft);
+      transition: --count 1.6s var(--ease-soft) var(--delay);
     }
 
     & > span {
@@ -25,8 +38,14 @@
   }
 
   @media (scripting: enabled) {
-    .count[data-seen="false"]::before {
-      --count: 0;
+    .count[data-seen="false"] {
+      .count-body {
+        @apply translate-y-6 opacity-0;
+      }
+
+      .count-number::before {
+        --count: 0;
+      }
     }
   }
 }
