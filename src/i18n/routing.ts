@@ -8,4 +8,6 @@ export const routing = defineRouting({
   localePrefix: "as-needed",
   localeDetection: false,
   localeCookie: false,
+  // The metadata of the pages tell the other language.
+  alternateLinks: false,
 });

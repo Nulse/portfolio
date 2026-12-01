@@ -79,6 +79,52 @@ for (const { name, path } of PAGES) {
   });
 }
 
+test("each page tells its addresses and has a link preview", async ({
+  page,
+  request,
+}) => {
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    const read = (selector: string, attribute: string) =>
+      page.locator(selector).first().getAttribute(attribute);
+    const slug = path.replace(/^\/en(?=\/|$)/, "").replace(/\/$/, "");
+    const french = `https://ravier.dev${slug}`;
+    const english = `https://ravier.dev/en${slug}`;
+
+    expect(await read('link[rel="canonical"]', "href")).toBe(
+      path.startsWith("/en") ? english : french,
+    );
+    expect(await read('link[hreflang="fr"]', "href")).toBe(french);
+    expect(await read('link[hreflang="en"]', "href")).toBe(english);
+    expect(await read('link[hreflang="x-default"]', "href")).toBe(english);
+    expect(await read('meta[property="og:title"]', "content")).toContain(
+      "Aurélien Ravier",
+    );
+    const image = await read('meta[property="og:image"]', "content");
+    const response = await request.get(new URL(image ?? "").pathname);
+    expect(response.headers()["content-type"]).toBe("image/jpeg");
+  }
+});
+
+test("search engines stay out before the launch, and of a pending page", async ({
+  page,
+  request,
+}) => {
+  const robots = page.locator('meta[name="robots"]');
+  await page.goto("/");
+  const isOpen = process.env.SITE_INDEXED === "true";
+  await expect(robots).toHaveAttribute("content", isOpen ? "index" : "noindex");
+  await page.goto("/cockpit-medical");
+  await expect(robots).toHaveAttribute("content", "noindex");
+
+  expect(await (await request.get("/robots.txt")).text()).toContain(
+    "https://ravier.dev/sitemap.xml",
+  );
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("<loc>https://ravier.dev/en/archie</loc>");
+  expect(sitemap).not.toContain("cockpit");
+});
+
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

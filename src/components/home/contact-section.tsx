@@ -5,11 +5,10 @@ import { Label } from "@/components/ui/label";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { LINKS } from "@/lib/site";
+import { EMAIL, LINKS } from "@/lib/site";
 
 export function ContactSection() {
   const t = useTranslations("Home");
-  const email = t("contact.email");
 
   return (
     <Section
@@ -31,10 +30,10 @@ export function ContactSection() {
       <p className="reveal">
         {/* At this size, the usual distance to the line looks too large. */}
         <TextLink
-          href={`mailto:${email}`}
+          href={`mailto:${EMAIL}`}
           className="link display pb-0 text-2xl lg:text-3xl"
         >
-          {email}
+          {EMAIL}
         </TextLink>
       </p>
       <ul className="reveal flex gap-8">

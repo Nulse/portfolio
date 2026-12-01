@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import {
   Fraunces,
@@ -7,6 +8,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 import "@/styles/app.css";
 
 // All under the SIL Open Font License.
@@ -36,8 +38,11 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${t("name")}` },
     description: t("description"),
+    // Until the launch. Set on Vercel, for the production only.
+    robots: { index: process.env.SITE_INDEXED === "true" },
   };
 }
 
@@ -53,6 +58,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={null}>
           {children}
         </NextIntlClientProvider>
+        {/* No cookie. The script only exists on Vercel. */}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

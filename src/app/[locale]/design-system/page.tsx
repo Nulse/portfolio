@@ -24,6 +24,8 @@ import {
 } from "@/components/ui/rows";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import { Tooltip } from "@/components/ui/tooltip";
+import { pageMetadata } from "@/lib/metadata";
+import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 import { readTokens } from "@/lib/tokens";
 
@@ -35,7 +37,10 @@ const spacings = readTokens(theme, "spacing");
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DesignSystem");
-  return { title: t("title"), description: t("lede") };
+  return pageMetadata(PAGES.designSystem, {
+    title: t("title"),
+    description: t("lede"),
+  });
 }
 
 export default function DesignSystemPage() {

@@ -3,7 +3,13 @@ export type Back = { to: "projects" | "home"; hash?: string };
 
 export type StudyId = "archie" | "agents";
 
-type Page = { path: string; back: Back; next: StudyId };
+export type Page = {
+  path: string;
+  back: Back;
+  next: StudyId;
+  // Not written yet: kept out of search engines.
+  pending?: boolean;
+};
 
 // Where each page comes from and what it leads to. The studies read as a loop;
 // a page that is not one enters it.
@@ -22,6 +28,7 @@ export const PAGES = {
     path: "/cockpit-medical",
     back: { to: "projects", hash: "design" },
     next: "archie",
+    pending: true,
   },
   designSystem: {
     path: "/design-system",

@@ -4,10 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { StudyPage } from "@/components/study/study-page";
 import { TextRow } from "@/components/ui/rows";
 import { Visual } from "@/components/ui/visual";
+import { pageMetadata } from "@/lib/metadata";
+import { PAGES } from "@/lib/pages";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Home.steps.design");
-  return { title: t("project"), robots: { index: false } };
+  return pageMetadata(PAGES.cockpit, { title: t("project") });
 }
 
 // Not written yet: the summary of the home page, and a plain notice.

@@ -17,6 +17,8 @@ import { StudySection } from "@/components/study/study-section";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
 import { DetailList, type DetailRow } from "@/components/ui/rows";
+import { pageMetadata } from "@/lib/metadata";
+import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 
 const IMAGES: Record<string, Media> = {
@@ -29,7 +31,10 @@ const IMAGES: Record<string, Media> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.archie");
-  return { title: t("title"), description: t("description") };
+  return pageMetadata(PAGES.archie, {
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default function ArchiePage() {

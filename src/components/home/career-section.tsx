@@ -3,6 +3,7 @@ import { ActionLink } from "@/components/ui/action-link";
 import { Heading } from "@/components/ui/heading";
 import { DetailList } from "@/components/ui/rows";
 import { Section } from "@/components/ui/section";
+import { EMAIL } from "@/lib/site";
 
 type CareerItem = {
   label: string;
@@ -27,7 +28,7 @@ export function CareerSection() {
       <DetailList rows={t.raw("career.items") as CareerItem[]} />
       <p className="page-grid">
         <ActionLink
-          href={`mailto:${t("contact.email")}?subject=${subject}`}
+          href={`mailto:${EMAIL}?subject=${subject}`}
           className="col-span-full justify-self-start lg:col-start-4"
         >
           {t("career.cv")}

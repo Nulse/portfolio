@@ -23,6 +23,7 @@ import {
   TextList,
   TextRow,
 } from "@/components/ui/rows";
+import { pageMetadata } from "@/lib/metadata";
 import { PAGES } from "@/lib/pages";
 
 type Miss = { label: string; body: string };
@@ -48,7 +49,10 @@ const IMAGES: Record<Locale, Record<string, Media>> = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.agents");
-  return { title: t("metaTitle"), description: t("description") };
+  return pageMetadata(PAGES.agents, {
+    title: t("metaTitle"),
+    description: t("description"),
+  });
 }
 
 export default function AgentsPage() {
