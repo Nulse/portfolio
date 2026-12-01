@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
 const SLUGS = [
   "",
@@ -15,6 +15,17 @@ const PAGES = SLUGS.flatMap((slug) => [
 ]);
 const WIDTHS = [375, 768, 1440, 1920];
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+// A slow machine shows the page before React answers on it.
+async function expectHydrated(locator: Locator) {
+  await expect
+    .poll(() =>
+      locator.evaluate((node) =>
+        Object.keys(node).some((key) => key.startsWith("__reactProps")),
+      ),
+    )
+    .toBe(true);
+}
 
 for (const { name, path } of PAGES) {
   for (const width of WIDTHS) {
@@ -151,6 +162,7 @@ test("other projects open one at a time with the keyboard", async ({
 }) => {
   await page.goto("/");
   const buttons = page.locator("#others").getByRole("button");
+  await expectHydrated(buttons.nth(0));
   await buttons.nth(0).focus();
   await page.keyboard.press("Enter");
   await expect(buttons.nth(0)).toHaveAttribute("aria-expanded", "true");
@@ -219,6 +231,7 @@ test("a picture opens, changes and closes with the keyboard", async ({
   const tiles = page.locator("#verify").getByRole("button", {
     name: /^Agrandir/,
   });
+  await expectHydrated(tiles.first());
   await tiles.first().focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
@@ -288,6 +301,7 @@ test("the language of a link shows with the keyboard and Escape hides it", async
   await page.goto("/en/archie");
   const link = page.getByRole("link", { name: /^Archie online .*In French$/ });
   const tooltip = link.locator(".tooltip");
+  await expectHydrated(tooltip);
   await expect(tooltip).toHaveCSS("opacity", "0");
   await page.getByRole("link", { name: "Contact" }).first().focus();
   await page.keyboard.press("Tab");
