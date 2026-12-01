@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import archieHome from "@/assets/archie/home.webp";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
@@ -7,6 +8,7 @@ import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
+import { ARCHIE_STATEMENT_URL } from "@/lib/site";
 
 const STEPS = ["understand", "design", "build", "verify"] as const;
 
@@ -37,7 +39,7 @@ export function StepsSection() {
             <Project
               title={t("understand.project")}
               meta={t("understand.meta")}
-              placeholder={placeholder}
+              visualLabel={placeholder}
               notes={
                 <>
                   <Note label={t("alsoLabel")}>{t("understand.also")}</Note>
@@ -53,7 +55,7 @@ export function StepsSection() {
             <Project
               title={t("design.project")}
               meta={t("design.meta")}
-              placeholder={placeholder}
+              visualLabel={placeholder}
               notes={<Note label={t("alsoLabel")}>{t("design.also")}</Note>}
             >
               <p>{t("design.body")}</p>
@@ -72,7 +74,7 @@ export function StepsSection() {
             <Project
               title={t("build.project")}
               meta={t("build.meta")}
-              placeholder={placeholder}
+              visualLabel={placeholder}
               notes={<Note label={t("creditLabel")}>{t("build.credit")}</Note>}
             >
               <p>{t("build.body")}</p>
@@ -85,7 +87,7 @@ export function StepsSection() {
             <Project
               title={t("build.villa.project")}
               meta={t("build.villa.meta")}
-              placeholder={placeholder}
+              visualLabel={placeholder}
               notes={
                 <Note label={t("alsoLabel")}>{t("build.villa.also")}</Note>
               }
@@ -98,7 +100,8 @@ export function StepsSection() {
             <Project
               title={t("verify.project")}
               meta={t("verify.meta")}
-              placeholder={placeholder}
+              visualLabel={t("verify.imageAlt")}
+              image={archieHome}
               notes={
                 <>
                   <Note label={t("alsoLabel")}>{t("verify.also")}</Note>
@@ -109,7 +112,7 @@ export function StepsSection() {
               <p>{t("verify.body")}</p>
               <LinkGroup>
                 <TextLink href="/archie">{t("caseStudyLabel")}</TextLink>
-                <TextLink href="https://archie.parisladefense.com/accessibilite">
+                <TextLink href={ARCHIE_STATEMENT_URL}>
                   {t("verify.linkLabel")}
                 </TextLink>
               </LinkGroup>

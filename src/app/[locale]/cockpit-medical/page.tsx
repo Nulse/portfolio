@@ -11,5 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function CockpitMedicalPage() {
-  return <PendingStudy step="design" path="/cockpit-medical" />;
+  return <PendingStudy path="/cockpit-medical" />;
 }

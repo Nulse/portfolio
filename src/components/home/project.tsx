@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui/heading";
 import { Label } from "@/components/ui/label";
@@ -8,7 +9,9 @@ type ProjectProps = {
   meta: string;
   children: ReactNode;
   notes?: ReactNode;
-  placeholder: string;
+  // Alternative text of the image, or what its empty place says.
+  visualLabel: string;
+  image?: StaticImageData;
   heading?: "h1" | "h3";
 };
 
@@ -20,7 +23,8 @@ export function Project({
   meta,
   children,
   notes,
-  placeholder,
+  visualLabel,
+  image,
   heading = "h3",
 }: ProjectProps) {
   return (
@@ -43,7 +47,7 @@ export function Project({
           </div>
         )}
       </div>
-      <Visual label={placeholder} />
+      <Visual label={visualLabel} image={image} />
     </article>
   );
 }

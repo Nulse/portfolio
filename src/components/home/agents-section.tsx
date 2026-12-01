@@ -38,7 +38,7 @@ export function AgentsSection() {
       <Project
         title={t("ludotheque.project")}
         meta={t("ludotheque.meta")}
-        placeholder={t("steps.placeholder")}
+        visualLabel={t("steps.placeholder")}
       >
         <p>{t("ludotheque.body")}</p>
         <Callout>{t("ludotheque.result")}</Callout>

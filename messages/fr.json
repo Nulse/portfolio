@@ -69,7 +69,8 @@
         "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
         "also": "construire les animations GSAP et la couche visuelle de l’application.",
         "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
-        "linkLabel": "Lire la déclaration d’accessibilité"
+        "linkLabel": "Lire la déclaration d’accessibilité",
+        "imageAlt": "Accueil d’Archie : un titre, trois bandes orange, violette et jaune, et l’événement de Noël"
       },
       "caseStudyLabel": "Lire l’étude de cas",
       "placeholder": "Capture à venir",
@@ -347,7 +348,110 @@
         ]
       }
     },
-    "designSystem": "Voir le design system"
+    "designSystem": "Voir le design system",
+    "archie": {
+      "title": "Archie",
+      "description": "Étude de cas Archie, Paris La Défense : couleurs par événement, animations GSAP, accessibilité passée de 44,4 % à 69,8 % entre deux audits RGAA.",
+      "lede": "Une application d’événements très animée, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "roles": {
+        "title": "Qui a fait quoi",
+        "items": [
+          {
+            "label": "Moi",
+            "lead": "Le visuel, la performance, l’accessibilité",
+            "detail": "Système de couleurs, composants d’interface, animations, corrections d’accessibilité.\nFormulaires partagés avec le CTO."
+          },
+          {
+            "label": "Clint Agency",
+            "lead": "L’identité et la direction artistique",
+            "detail": "Nom, charte, maquettes."
+          },
+          {
+            "label": "Unflux",
+            "lead": "L’architecture et le back-end",
+            "detail": "Le CTO et le reste de l’équipe technique.\nNext.js, contenus servis par WordPress."
+          },
+          {
+            "label": "Délai",
+            "lead": "Moins de trois mois",
+            "detail": "Le développement a commencé pendant la conception.\nLancement en mai 2024."
+          }
+        ]
+      },
+      "choices": {
+        "title": "Trois choix",
+        "items": [
+          {
+            "label": "Couleurs",
+            "title": "Trois couleurs par événement",
+            "body": "Chaque événement arrive avec sa propre affiche. J’ai bâti le système sur trois couleurs qui changent d’une page à l’autre : une principale, une secondaire, une foncée. Les blocs de contenu lisent ces trois variables au lieu de couleurs écrites en dur.",
+            "figures": [
+              {
+                "image": "event",
+                "alt": "Page de l’événement de Noël : affiche bleu nuit, fond marine et bouton jaune",
+                "caption": "Noël à Paris La Défense, décembre 2026"
+              }
+            ]
+          },
+          {
+            "label": "Mouvement",
+            "title": "Animer seulement pour qui le veut",
+            "body": "Trois bandes montent à l’ouverture de l’accueil, la navigation descend, l’affiche se pose. Un mois avant le lancement, j’ai repris ces animations pour qu’elles n’existent que si le visiteur n’a pas demandé à les réduire. Sans elles, rien n’attend pour s’afficher. J’ai aussi avancé le départ des bandes et sorti la grille d’événements de l’animation, pour alléger le chargement."
+          },
+          {
+            "label": "Navigation",
+            "title": "Le même repère, vu ou entendu",
+            "body": "Sur une page d’événement, un trait glisse d’un lien à l’autre selon la section affichée. Avec les animations réduites, il change de place sans glisser. Dans ma première version, la section en cours n’était connue que du style. Je l’ai corrigé avec aria-current : un lecteur d’écran peut annoncer la section que le trait montre.",
+            "figures": [
+              {
+                "image": "anchors",
+                "alt": "Barre d’ancres, le lien Patinoire souligné en jaune au-dessus de la section de la patinoire",
+                "caption": "La section en cours"
+              },
+              {
+                "image": "focus",
+                "alt": "Même barre, le lien Illuminations entouré en bleu",
+                "caption": "Le lien atteint au clavier"
+              }
+            ]
+          }
+        ]
+      },
+      "audit": {
+        "title": "L’audit",
+        "body": "Un cabinet indépendant, Ideance, a audité le site sur le RGAA 4.1.2, avec NVDA, JAWS et VoiceOver. Son premier rapport montrait que la plupart des non-conformités venaient des contenus.",
+        "items": [
+          {
+            "label": "Taux global",
+            "lead": "De 44,4 % à 69,8 %",
+            "detail": "Part des critères respectés parmi ceux qui s’appliquent, entre les deux audits."
+          },
+          {
+            "label": "Moyenne par page",
+            "lead": "De 71,2 % à 87,3 %",
+            "detail": "Entre les deux mêmes audits."
+          },
+          {
+            "label": "Contenus",
+            "lead": "Corrigés, puis expliqués",
+            "detail": "J’ai corrigé les contenus et accompagné les contributeurs, sans guide écrit, au fil du projet."
+          },
+          {
+            "label": "Code",
+            "lead": "Clavier, focus, formulaires",
+            "detail": "Erreurs de saisie reliées à leur champ, focus rendu au bouton quand une fenêtre se ferme, diapositives cachées sorties du parcours au clavier."
+          }
+        ]
+      },
+      "rest": {
+        "title": "Ce qui reste",
+        "body": "Le site est déclaré partiellement conforme. La déclaration publique liste 16 critères non respectés, et tous ne viennent pas des contenus : contrastes, focus visible, usage au clavier, étiquettes de formulaire. Le taux seul ne le dit pas."
+      },
+      "quote": "Je trouve vraiment très bien la coordination Clint & unflux.",
+      "quoteSource": "Paris La Défense, étude de cas d’Unflux, octobre 2024",
+      "siteLabel": "Voir Archie en ligne",
+      "articleLabel": "Lire l’étude de cas d’Unflux"
+    }
   },
   "NotFound": {
     "title": "Page introuvable",

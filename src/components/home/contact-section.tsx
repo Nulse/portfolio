@@ -22,7 +22,9 @@ export function ContactSection() {
       <Heading as="h2" size="section" id="contact-title" className="reveal">
         {t("contact.title")}
       </Heading>
-      <Lede className="reveal lg:max-w-[29ch]">{t("contact.lead")}</Lede>
+      <Lede className="reveal whitespace-pre-line lg:max-w-[29ch]">
+        {t("contact.lead")}
+      </Lede>
       <p className="reveal max-w-[46ch] text-balance whitespace-pre-line">
         {t("contact.body")}
       </p>
