@@ -17,7 +17,7 @@ type PageTexts = { title?: string; description?: string };
 // Addresses and link preview of a page. Without texts, those of the layout. The
 // preview takes the title and the description of the page.
 export async function pageMetadata(
-  { path, pending }: Pick<Page, "path" | "pending">,
+  { path, unlisted }: Pick<Page, "path" | "unlisted">,
   texts: PageTexts = {},
 ): Promise<Metadata> {
   const locale = await getLocale();
@@ -27,7 +27,7 @@ export async function pageMetadata(
 
   return {
     ...texts,
-    ...(pending && { robots: { index: false } }),
+    ...(unlisted && { robots: { index: false } }),
     alternates: {
       canonical: pageUrl(path, locale),
       languages: localizedUrls(path),

@@ -29,6 +29,7 @@
     "links": {
       "linkedin": "LinkedIn",
       "behance": "Behance",
+      "legal": "Mentions légales",
       "newTab": "(nouvel onglet)",
       "otherLanguage": "En anglais"
     },
@@ -556,6 +557,21 @@
     "body": "Cette adresse ne mène à aucune page de ce site.",
     "home": "Aller à l’accueil",
     "agents": "Lire l’étude de cas du site"
+  },
+  "Legal": {
+    "title": "Mentions légales",
+    "publisher": {
+      "label": "Éditeur",
+      "text": "Aurélien Ravier, site personnel édité à titre non professionnel."
+    },
+    "host": {
+      "label": "Hébergeur",
+      "text": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis."
+    },
+    "audience": {
+      "label": "Mesure d’audience",
+      "text": "Vercel Web Analytics compte les visites sans cookie, pour savoir quelles pages sont lues (intérêt légitime). Vercel, société américaine, enregistre la page vue, sa provenance, la localisation approximative, l’appareil et le navigateur. L’identifiant de visite est effacé après 24 heures. Pour une question ou pour exercer vos droits, écrivez-moi ; vous pouvez aussi saisir la CNIL."
+    }
   },
   "DesignSystem": {
     "title": "Design system",

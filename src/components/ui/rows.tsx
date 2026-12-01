@@ -47,7 +47,7 @@ export function TextRow({ label, children }: TextRowProps) {
           {label}
         </Label>
       )}
-      <p className="trim-caps col-span-full lg:col-start-4 lg:col-end-11">
+      <p className="trim-caps col-span-full text-pretty lg:col-start-4 lg:col-end-11">
         {children}
       </p>
     </div>

@@ -29,6 +29,7 @@
     "links": {
       "linkedin": "LinkedIn",
       "behance": "Behance",
+      "legal": "Legal notice",
       "newTab": "(new tab)",
       "otherLanguage": "In French"
     },
@@ -556,6 +557,21 @@
     "body": "This address does not lead to any page of this site.",
     "home": "Go to the home page",
     "agents": "Read the case study of this site"
+  },
+  "Legal": {
+    "title": "Legal notice",
+    "publisher": {
+      "label": "Publisher",
+      "text": "Aurélien Ravier, personal, non-professional website."
+    },
+    "host": {
+      "label": "Host",
+      "text": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States."
+    },
+    "audience": {
+      "label": "Audience measurement",
+      "text": "Vercel Web Analytics counts visits without cookies, to show which pages are read (legitimate interest). Vercel, a US company, records the page viewed, the referrer, the approximate location, the device and the browser. The visit identifier is deleted after 24 hours. To ask a question or exercise your rights, write to me; you can also contact the CNIL, the French data protection authority."
+    }
   },
   "DesignSystem": {
     "title": "Design system",

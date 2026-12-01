@@ -7,8 +7,8 @@ export type Page = {
   path: string;
   back: Back;
   next: StudyId;
-  // Not written yet: kept out of search engines.
-  pending?: boolean;
+  // Kept out of search engines.
+  unlisted?: boolean;
 };
 
 // Where each page comes from and what it leads to. The studies read as a loop;
@@ -28,7 +28,8 @@ export const PAGES = {
     path: "/cockpit-medical",
     back: { to: "projects", hash: "design" },
     next: "archie",
-    pending: true,
+    // Not written yet.
+    unlisted: true,
   },
   designSystem: {
     path: "/design-system",
@@ -36,3 +37,10 @@ export const PAGES = {
     next: "agents",
   },
 } satisfies Record<string, Page>;
+
+// Outside the loop of the studies.
+export const LEGAL = {
+  path: "/legal",
+  back: { to: "home", hash: "contact" },
+  unlisted: true,
+} satisfies Omit<Page, "next">;

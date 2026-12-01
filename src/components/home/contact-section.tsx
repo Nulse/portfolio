@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
+import { LEGAL } from "@/lib/pages";
 import { EMAIL, LINKS } from "@/lib/site";
 
 export function ContactSection() {
@@ -36,7 +37,7 @@ export function ContactSection() {
           {EMAIL}
         </TextLink>
       </p>
-      <ul className="reveal flex gap-8">
+      <ul className="reveal flex flex-wrap items-baseline gap-x-8 gap-y-4">
         <li>
           <Label>
             <TextLink href={LINKS.linkedin}>{t("links.linkedin")}</TextLink>
@@ -46,6 +47,14 @@ export function ContactSection() {
           <Label>
             <TextLink href={LINKS.behance}>{t("links.behance")}</TextLink>
           </Label>
+        </li>
+        <li className="ml-auto">
+          <TextLink
+            href={LEGAL.path}
+            className="text-sm text-muted hover:text-ink hover:underline"
+          >
+            {t("links.legal")}
+          </TextLink>
         </li>
       </ul>
     </Section>

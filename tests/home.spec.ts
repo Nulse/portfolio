@@ -1,7 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const SLUGS = ["", "agents", "design-system", "cockpit-medical", "archie"];
+const SLUGS = [
+  "",
+  "agents",
+  "design-system",
+  "cockpit-medical",
+  "archie",
+  "legal",
+];
 const PAGES = SLUGS.flatMap((slug) => [
   { name: `fr/${slug}`, path: `/${slug}` },
   { name: `en/${slug}`, path: `/en/${slug}`.replace(/\/$/, "") },
@@ -106,7 +113,7 @@ test("each page tells its addresses and has a link preview", async ({
   }
 });
 
-test("search engines stay out before the launch, and of a pending page", async ({
+test("search engines stay out before the launch, and of unlisted pages", async ({
   page,
   request,
 }) => {
@@ -114,15 +121,17 @@ test("search engines stay out before the launch, and of a pending page", async (
   await page.goto("/");
   const isOpen = process.env.SITE_INDEXED === "true";
   await expect(robots).toHaveAttribute("content", isOpen ? "index" : "noindex");
-  await page.goto("/cockpit-medical");
-  await expect(robots).toHaveAttribute("content", "noindex");
+  for (const path of ["/cockpit-medical", "/legal"]) {
+    await page.goto(path);
+    await expect(robots).toHaveAttribute("content", "noindex");
+  }
 
   expect(await (await request.get("/robots.txt")).text()).toContain(
     "https://ravier.dev/sitemap.xml",
   );
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("<loc>https://ravier.dev/en/archie</loc>");
-  expect(sitemap).not.toContain("cockpit");
+  expect(sitemap).not.toMatch(/cockpit|legal/);
 });
 
 test("rail marks the step chosen with the keyboard", async ({ page }) => {

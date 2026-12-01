@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: Page[] = Object.values(PAGES);
   const paths = [
     "/",
-    ...pages.filter(({ pending }) => !pending).map(({ path }) => path),
+    ...pages.filter(({ unlisted }) => !unlisted).map(({ path }) => path),
   ];
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({
