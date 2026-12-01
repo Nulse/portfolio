@@ -12,12 +12,14 @@ type CountUpProps = {
   value: number;
   // Place among the numbers that start together: each waits for the one before.
   order: number;
+  // Comes in once the number has settled.
+  note?: ReactNode;
   // What follows the number, and comes in with it.
   children: ReactNode;
 };
 
 // Number that comes in and counts from zero, once, when it comes into view.
-export function CountUp({ value, order, children }: CountUpProps) {
+export function CountUp({ value, order, note, children }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [isSeen, setIsSeen] = useState(false);
 
@@ -49,6 +51,7 @@ export function CountUp({ value, order, children }: CountUpProps) {
         </span>
         {children}
       </span>
+      {note && <span className="count-note">{note}</span>}
     </span>
   );
 }

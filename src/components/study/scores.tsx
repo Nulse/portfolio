@@ -10,14 +10,9 @@ export function Scores({ scores }: { scores: Score[] }) {
     <Columns>
       {scores.map(({ label, value, note }, index) => (
         <Column key={label} label={label} width="half">
-          <CountUp value={value} order={index}>
+          <CountUp value={value} order={index} note={note}>
             <span className="text-muted"> / 100</span>
           </CountUp>
-          {note && (
-            <span className="mt-3 block text-sm text-pretty text-muted">
-              {note}
-            </span>
-          )}
         </Column>
       ))}
     </Columns>

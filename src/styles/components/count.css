@@ -19,6 +19,14 @@
       translate 0.9s var(--ease-soft) var(--delay);
   }
 
+  .count-note {
+    @apply mt-3 block text-sm text-pretty text-muted;
+    transition:
+      opacity 0.7s var(--ease-soft),
+      translate 0.9s var(--ease-soft);
+    transition-delay: calc(var(--delay) + 0.65s);
+  }
+
   /* The real value keeps the place and is what is read and copied; the number
      that counts is drawn over it. */
   .count-number {
@@ -41,6 +49,10 @@
     .count[data-seen="false"] {
       .count-body {
         @apply translate-y-6 opacity-0;
+      }
+
+      .count-note {
+        @apply translate-y-2 opacity-0;
       }
 
       .count-number::before {
