@@ -7,8 +7,6 @@
   /* Tone of the section in view, set by <SectionTones>. */
   html[data-tone="2"] {
     --page: var(--color-mist);
-    /* The same navy shows more on the blue. */
-    --color-rule: color-mix(in oklab, var(--color-ink) 10%, transparent);
   }
 
   html {

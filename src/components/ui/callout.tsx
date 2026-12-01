@@ -14,7 +14,7 @@ const quote = cva("", {
   variants: {
     size: {
       md: `${CALLOUT} grid gap-4`,
-      lg: "display grid gap-fluid-sm text-3xl leading-tight text-pretty",
+      lg: "display grid gap-fluid-sm text-3xl leading-tight text-pretty [&_p]:before:text-signal [&_p]:after:text-signal",
     },
   },
   defaultVariants: { size: "md" },

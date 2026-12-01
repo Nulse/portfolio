@@ -18,7 +18,7 @@
   --color-ink-negative: oklch(86.19% 0.127 95.5);
   /* Mixed in oklab: in oklch, `transparent` takes the hue away. */
   --color-underline: color-mix(in oklab, var(--color-ink) 30%, transparent);
-  --color-rule: color-mix(in oklab, var(--color-ink) 18%, transparent);
+  --color-rule: color-mix(in oklab, var(--color-ink) 10%, transparent);
   --color-surface: color-mix(in oklab, var(--color-ink) 4%, transparent);
 
   --text-*: initial;

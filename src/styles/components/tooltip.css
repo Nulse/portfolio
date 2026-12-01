@@ -4,8 +4,10 @@
   }
 
   .tooltip {
-    @apply pointer-events-none absolute top-full right-0 mt-2.5 w-max rounded-xs bg-ink px-2.5 py-1 font-sans text-sm font-normal tracking-normal text-cream normal-case opacity-0;
-    transition: opacity 0.3s var(--ease-soft);
+    @apply pointer-events-none absolute top-full right-0 mt-2.5 w-max -translate-y-1 rounded-full bg-page px-3 py-1 font-sans text-label font-normal tracking-normal text-ink normal-case opacity-0 inset-ring inset-ring-rule;
+    transition:
+      opacity 0.3s var(--ease-soft),
+      translate 0.5s var(--ease-soft);
 
     /* The pointer can cross the gap without closing it. */
     &::before {
@@ -15,12 +17,12 @@
   }
 
   :is(a, button):focus-visible > .tooltip[data-dismissed="false"] {
-    @apply pointer-events-auto opacity-100;
+    @apply pointer-events-auto translate-y-0 opacity-100;
   }
 
   @media (hover: hover) {
     :is(a, button):hover > .tooltip[data-dismissed="false"] {
-      @apply pointer-events-auto opacity-100;
+      @apply pointer-events-auto translate-y-0 opacity-100;
       transition-delay: 0.25s;
     }
   }

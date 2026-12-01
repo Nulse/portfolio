@@ -2,13 +2,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ReactNode } from "react";
 import { Label } from "@/components/ui/label";
 
-// Up to four columns under a line: a label, then what it names.
+// Up to four columns under a line that starts in the accent: a label, then what it
+// names.
 export function Columns({ children }: { children: ReactNode }) {
   return <dl className="page-grid gap-y-8">{children}</dl>;
 }
 
 const column = cva(
-  "grid content-start gap-3 border-t border-rule pt-4 lg:col-span-3",
+  "relative grid content-start gap-3 border-t border-rule pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-7 before:bg-accent lg:col-span-3",
   {
     variants: {
       // On small screens: alone on its row, or two by two.
