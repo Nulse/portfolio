@@ -1,7 +1,9 @@
-import type { StaticImageData } from "next/image";
-import { type Figure, Figures } from "@/components/study/figures";
+import type { Media } from "@/components/media/types";
+import { Gallery } from "@/components/ui/gallery";
 import { Heading } from "@/components/ui/heading";
 import { Label } from "@/components/ui/label";
+
+type Figure = { image: string; alt: string; caption?: string };
 
 export type Round = {
   label: string;
@@ -12,7 +14,7 @@ export type Round = {
 
 type RoundsProps = {
   rounds: Round[];
-  images: Record<string, StaticImageData>;
+  images: Record<string, Media>;
 };
 
 // Steps of a story, in order, each with its screenshots.
@@ -34,7 +36,16 @@ export function Rounds({ rounds, images }: RoundsProps) {
             </Heading>
             <p>{body}</p>
           </div>
-          {figures && <Figures figures={figures} images={images} />}
+          {figures && (
+            <div className="col-span-full mt-fluid-sm lg:col-start-4">
+              <Gallery
+                items={figures.map(({ image, ...figure }) => ({
+                  ...figure,
+                  media: images[image],
+                }))}
+              />
+            </div>
+          )}
         </li>
       ))}
     </ol>

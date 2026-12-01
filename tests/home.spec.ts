@@ -156,3 +156,49 @@ test.describe("with a browser in English", () => {
     await expect(page.getByRole("complementary")).toHaveCount(0);
   });
 });
+
+test("a picture opens, changes and closes with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const tiles = page.locator("#verify").getByRole("button", {
+    name: /^Agrandir/,
+  });
+  await tiles.first().focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("1 / 3");
+  const { violations } = await new AxeBuilder({ page })
+    .include("dialog")
+    .withTags(WCAG)
+    .analyze();
+  expect(violations.map(({ id }) => id)).toEqual([]);
+
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog).toContainText("2 / 3");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(tiles.nth(1)).toBeFocused();
+});
+
+test("a loop waits to be in view, and for the reader with reduced motion", async ({
+  page,
+}) => {
+  const videos: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith(".mp4")) videos.push(request.url());
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(videos).toEqual([]);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/archie", { waitUntil: "networkidle" });
+  const play = page.getByRole("button", { name: "Lire la vidéo" });
+  await play.scrollIntoViewIfNeeded();
+  expect(videos).toEqual([]);
+  await play.click();
+  await expect(
+    page.getByRole("button", { name: "Mettre la vidéo en pause" }),
+  ).toBeVisible();
+});

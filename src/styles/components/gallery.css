@@ -1,0 +1,64 @@
+@layer components {
+  .gallery-tile {
+    @apply block size-full cursor-zoom-in overflow-hidden;
+
+    img {
+      transition: scale 1.2s var(--ease-soft);
+    }
+
+    &:hover img {
+      scale: 1.02;
+    }
+  }
+
+  /* The picture alone on the colour of the page, and one line of controls. */
+  .lightbox {
+    @apply m-0 h-dvh max-h-none w-full max-w-none cursor-zoom-out touch-pan-y touch-pinch-zoom outline-none grid-rows-[minmax(0,1fr)_auto] place-items-center gap-4 overflow-hidden bg-page px-shell pt-8 pb-4 text-ink;
+
+    &[open] {
+      display: grid;
+    }
+
+    &::backdrop {
+      background: none;
+    }
+  }
+
+  .lightbox-picture {
+    @apply h-auto bg-cover bg-center select-none;
+    view-transition-name: gallery-picture;
+  }
+
+  .lightbox-bar {
+    @apply flex w-full cursor-auto items-center gap-2;
+  }
+
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+}
+
+/* The tile crops the picture: both ends of the movement fill the same box. */
+::view-transition-group(gallery-picture) {
+  overflow: clip;
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-soft);
+}
+
+::view-transition-old(gallery-picture),
+::view-transition-new(gallery-picture) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Same picture at both ends: only the whole one is shown, without a fade. */
+html[data-morph="open"]::view-transition-old(gallery-picture),
+html[data-morph="close"]::view-transition-new(gallery-picture) {
+  display: none;
+}
+
+html[data-morph="open"]::view-transition-new(gallery-picture),
+html[data-morph="close"]::view-transition-old(gallery-picture) {
+  animation: none;
+}

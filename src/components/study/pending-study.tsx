@@ -3,6 +3,7 @@ import { Project } from "@/components/home/project";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { Callout } from "@/components/ui/callout";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
+import { Visual } from "@/components/ui/visual";
 
 type PendingStudyProps = { path: string };
 
@@ -18,7 +19,7 @@ export function PendingStudy({ path }: PendingStudyProps) {
           heading="h1"
           title={home("design.project")}
           meta={home("design.meta")}
-          visualLabel={home("placeholder")}
+          visual={<Visual label={home("placeholder")} />}
         >
           <Callout>{t("pending")}</Callout>
           <p>{home("design.body")}</p>

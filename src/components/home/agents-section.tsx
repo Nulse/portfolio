@@ -5,6 +5,7 @@ import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
+import { Visual } from "@/components/ui/visual";
 
 export function AgentsSection() {
   const t = useTranslations("Home");
@@ -38,7 +39,7 @@ export function AgentsSection() {
       <Project
         title={t("ludotheque.project")}
         meta={t("ludotheque.meta")}
-        visualLabel={t("steps.placeholder")}
+        visual={<Visual label={t("steps.placeholder")} />}
       >
         <p>{t("ludotheque.body")}</p>
         <Callout>{t("ludotheque.result")}</Callout>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { StaticImageData } from "next/image";
 import { type Locale, useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import directionsEn from "@/assets/study/directions-en.webp";
@@ -13,6 +12,7 @@ import reliefPanelFr from "@/assets/study/relief-panel-fr.webp";
 import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import type { Media } from "@/components/media/types";
 import { type Round, Rounds } from "@/components/study/rounds";
 import { StudySection } from "@/components/study/study-section";
 import { Heading } from "@/components/ui/heading";
@@ -23,7 +23,7 @@ import { LinkGroup, TextLink } from "@/components/ui/text-link";
 type Row = { label: string; lead: string; detail: string };
 type Miss = { label: string; body: string };
 
-const IMAGES: Record<Locale, Record<string, StaticImageData>> = {
+const IMAGES: Record<Locale, Record<string, Media>> = {
   fr: {
     directions: directionsFr,
     variants: variantsFr,

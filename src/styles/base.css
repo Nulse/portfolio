@@ -33,7 +33,8 @@
     content: "";
     position: fixed;
     inset: -50%;
-    z-index: 50;
+    /* Over the page and the portrait, under the screenshots and the header. */
+    z-index: 30;
     pointer-events: none;
     opacity: 0.55;
     mix-blend-mode: overlay;

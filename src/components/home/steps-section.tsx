@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import archieHome from "@/assets/archie/home.webp";
+import { ArchieBento } from "@/components/home/archie-bento";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
@@ -8,13 +8,14 @@ import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
+import { Visual } from "@/components/ui/visual";
 import { ARCHIE_STATEMENT_URL } from "@/lib/site";
 
 const STEPS = ["understand", "design", "build", "verify"] as const;
 
 export function StepsSection() {
   const t = useTranslations("Home.steps");
-  const placeholder = t("placeholder");
+  const placeholder = <Visual label={t("placeholder")} />;
   const items = STEPS.map((id) => ({ id, label: t(`${id}.label`) }));
 
   return (
@@ -39,7 +40,7 @@ export function StepsSection() {
             <Project
               title={t("understand.project")}
               meta={t("understand.meta")}
-              visualLabel={placeholder}
+              visual={placeholder}
               notes={
                 <>
                   <Note label={t("alsoLabel")}>{t("understand.also")}</Note>
@@ -55,7 +56,7 @@ export function StepsSection() {
             <Project
               title={t("design.project")}
               meta={t("design.meta")}
-              visualLabel={placeholder}
+              visual={placeholder}
               notes={<Note label={t("alsoLabel")}>{t("design.also")}</Note>}
             >
               <p>{t("design.body")}</p>
@@ -74,7 +75,7 @@ export function StepsSection() {
             <Project
               title={t("build.project")}
               meta={t("build.meta")}
-              visualLabel={placeholder}
+              visual={placeholder}
               notes={<Note label={t("creditLabel")}>{t("build.credit")}</Note>}
             >
               <p>{t("build.body")}</p>
@@ -87,7 +88,7 @@ export function StepsSection() {
             <Project
               title={t("build.villa.project")}
               meta={t("build.villa.meta")}
-              visualLabel={placeholder}
+              visual={placeholder}
               notes={
                 <Note label={t("alsoLabel")}>{t("build.villa.also")}</Note>
               }
@@ -100,8 +101,7 @@ export function StepsSection() {
             <Project
               title={t("verify.project")}
               meta={t("verify.meta")}
-              visualLabel={t("verify.imageAlt")}
-              image={archieHome}
+              visual={<ArchieBento />}
               notes={
                 <>
                   <Note label={t("alsoLabel")}>{t("verify.also")}</Note>

@@ -70,7 +70,12 @@
         "also": "construire les animations GSAP et la couche visuelle de l’application.",
         "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
         "linkLabel": "Lire la déclaration d’accessibilité",
-        "imageAlt": "Accueil d’Archie : un titre, trois bandes orange, violette et jaune, et l’événement de Noël"
+        "images": {
+          "gardenParvis": "Page de l’événement Garden Parvis sur un ordinateur et un téléphone",
+          "stripes": "Les trois bandes d’Archie montent l’une après l’autre",
+          "league": "Page de l’événement League of Defense sur un téléphone",
+          "phones": "Quatre écrans mobiles d’Archie sur fond violet : accueil, carte d’un événement, page d’un événement, classement"
+        }
       },
       "caseStudyLabel": "Lire l’étude de cas",
       "placeholder": "Capture à venir",
@@ -387,16 +392,28 @@
             "body": "Chaque événement arrive avec sa propre affiche. J’ai bâti le système sur trois couleurs qui changent d’une page à l’autre : une principale, une secondaire, une foncée. Les blocs de contenu lisent ces trois variables au lieu de couleurs écrites en dur.",
             "figures": [
               {
+                "image": "garden-parvis",
+                "alt": "Page de Garden Parvis, en vert et marine, sur un ordinateur et un téléphone",
+                "caption": "Garden Parvis, 2024"
+              },
+              {
                 "image": "event",
                 "alt": "Page de l’événement de Noël : affiche bleu nuit, fond marine et bouton jaune",
-                "caption": "Noël à Paris La Défense, décembre 2026"
+                "caption": "Noël à Paris La Défense, 2026"
               }
             ]
           },
           {
             "label": "Mouvement",
             "title": "Animer seulement pour qui le veut",
-            "body": "Trois bandes montent à l’ouverture de l’accueil, la navigation descend, l’affiche se pose. Un mois avant le lancement, j’ai repris ces animations pour qu’elles n’existent que si le visiteur n’a pas demandé à les réduire. Sans elles, rien n’attend pour s’afficher. J’ai aussi avancé le départ des bandes et sorti la grille d’événements de l’animation, pour alléger le chargement."
+            "body": "Trois bandes montent à l’ouverture de l’accueil, la navigation descend, l’affiche se pose. Un mois avant le lancement, j’ai repris ces animations pour qu’elles n’existent que si le visiteur n’a pas demandé à les réduire. Sans elles, rien n’attend pour s’afficher. J’ai aussi avancé le départ des bandes et sorti la grille d’événements de l’animation, pour alléger le chargement.",
+            "figures": [
+              {
+                "image": "motion",
+                "alt": "Ouverture de l’accueil : les bandes montent, le titre se révèle, la carte de l’événement arrive",
+                "caption": "Accueil, décembre 2026"
+              }
+            ]
           },
           {
             "label": "Navigation",
@@ -450,7 +467,8 @@
       "quote": "Je trouve vraiment très bien la coordination Clint & unflux.",
       "quoteSource": "Paris La Défense, étude de cas d’Unflux, octobre 2024",
       "siteLabel": "Voir Archie en ligne",
-      "articleLabel": "Lire l’étude de cas d’Unflux"
+      "articleLabel": "Lire l’étude de cas d’Unflux",
+      "heroAlt": "Planche d’écrans d’Archie sur fond violet : accueil, pages d’événements, classement, connexion"
     }
   },
   "NotFound": {
@@ -490,7 +508,8 @@
       "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne."
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne.",
+      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
     },
     "motion": {
       "title": "Mouvement",
@@ -512,5 +531,13 @@
         }
       ]
     }
+  },
+  "Media": {
+    "open": "Agrandir : ",
+    "close": "Fermer",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "play": "Lire la vidéo",
+    "pause": "Mettre la vidéo en pause"
   }
 }

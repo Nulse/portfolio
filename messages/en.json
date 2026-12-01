@@ -70,7 +70,12 @@
         "also": "build the GSAP animations and the app’s visual layer.",
         "credit": "Clint Agency for the art direction, a colleague for the architecture and back end.",
         "linkLabel": "Read the accessibility statement (in French)",
-        "imageAlt": "Archie home page: a title, three orange, purple and yellow stripes, and the Christmas event"
+        "images": {
+          "gardenParvis": "Garden Parvis event page on a laptop and a phone",
+          "stripes": "Archie’s three stripes rise one after the other",
+          "league": "League of Defense event page on a phone",
+          "phones": "Four Archie mobile screens on a purple background: home page, event card, event page, ranking"
+        }
       },
       "caseStudyLabel": "Read the case study",
       "placeholder": "Screenshot to come",
@@ -387,16 +392,28 @@
             "body": "Each event comes with its own poster. I built the system on three colours that change from page to page: a main one, a second one and a dark one. The content blocks read those three variables instead of hard-coded colours.",
             "figures": [
               {
+                "image": "garden-parvis",
+                "alt": "Garden Parvis page, in green and navy, on a laptop and a phone",
+                "caption": "Garden Parvis, 2024 (site in French)"
+              },
+              {
                 "image": "event",
                 "alt": "Christmas event page: midnight blue poster, navy background and yellow button",
-                "caption": "Christmas at Paris La Défense, December 2026 (site in French)"
+                "caption": "Christmas at Paris La Défense, 2026"
               }
             ]
           },
           {
             "label": "Motion",
             "title": "Animate only for those who want it",
-            "body": "Three stripes rise when the home page opens, the navigation drops in, the poster settles. A month before launch, I reworked these animations so that they only exist if the visitor has not asked for less motion. Without them, nothing waits to appear. I also started the stripes earlier and took the events grid out of the animation, to make loading lighter."
+            "body": "Three stripes rise when the home page opens, the navigation drops in, the poster settles. A month before launch, I reworked these animations so that they only exist if the visitor has not asked for less motion. Without them, nothing waits to appear. I also started the stripes earlier and took the events grid out of the animation, to make loading lighter.",
+            "figures": [
+              {
+                "image": "motion",
+                "alt": "Home page opening: the stripes rise, the title is revealed, the event card comes in",
+                "caption": "Home page, December 2026"
+              }
+            ]
           },
           {
             "label": "Navigation",
@@ -450,7 +467,8 @@
       "quote": "I think the coordination between Clint and unflux is really very good.",
       "quoteSource": "Paris La Défense, Unflux case study, October 2024 (translated from French)",
       "siteLabel": "See Archie online (in French)",
-      "articleLabel": "Read the Unflux case study (in French)"
+      "articleLabel": "Read the Unflux case study (in French)",
+      "heroAlt": "Board of Archie screens on a purple background: home page, event pages, ranking, sign-in"
     }
   },
   "NotFound": {
@@ -490,7 +508,8 @@
       "textLink": "The address decides: another site opens in a new tab, announced to screen readers.",
       "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line."
+      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line.",
+      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused."
     },
     "motion": {
       "title": "Motion",
@@ -512,5 +531,13 @@
         }
       ]
     }
+  },
+  "Media": {
+    "open": "Enlarge: ",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "play": "Play the video",
+    "pause": "Pause the video"
   }
 }

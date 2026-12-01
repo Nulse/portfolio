@@ -8,6 +8,7 @@ import { SpacingScale } from "@/components/design-system/spacing-scale";
 import { Specimen } from "@/components/design-system/specimen";
 import { Swatches } from "@/components/design-system/swatches";
 import { TypeScale } from "@/components/design-system/type-scale";
+import { ArchieBento } from "@/components/home/archie-bento";
 import { SiteChrome } from "@/components/layout/site-chrome";
 import { StudySection } from "@/components/study/study-section";
 import { ActionLink } from "@/components/ui/action-link";
@@ -132,6 +133,15 @@ export default function DesignSystemPage() {
               <Quote source={sample("steps.design.quoteSource")}>
                 {sample("steps.design.quote")}
               </Quote>
+            </Specimen>
+            <Specimen
+              name="Gallery"
+              rule={t("components.gallery")}
+              code={`<Gallery items={[{ media, alt, caption }]} />\n<Gallery layout="bento" items={[{ media, alt, span: "narrow" }]} />`}
+            >
+              <div className="w-full">
+                <ArchieBento />
+              </div>
             </Specimen>
             <Specimen
               name="DetailList, TextList, TextRow"

@@ -1,0 +1,154 @@
+"use client";
+
+import { cva } from "class-variance-authority";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { Lightbox } from "@/components/media/lightbox";
+import { LoopVideo } from "@/components/media/loop-video";
+import type {
+  GalleryItem,
+  GalleryLayout,
+  MediaLabels,
+} from "@/components/media/types";
+import { withMorph } from "@/components/media/with-morph";
+import { Label } from "@/components/ui/label";
+
+const grid = cva("grid", {
+  variants: {
+    layout: {
+      single: "",
+      pair: "gap-x-gutter gap-y-9 lg:grid-cols-2",
+      panel: "grid-cols-2 gap-x-gutter gap-y-9 lg:grid-cols-3",
+      bento: "grid-cols-2 gap-3 lg:grid-cols-6 lg:gap-4",
+    },
+  },
+});
+
+const tile = cva("relative", {
+  variants: {
+    layout: {
+      single: "grid gap-4",
+      pair: "grid content-start gap-4",
+      panel: "grid content-start gap-4 max-lg:first:col-span-full",
+      bento: "overflow-hidden",
+    },
+    span: { wide: "", narrow: "" },
+  },
+  compoundVariants: [
+    {
+      layout: "bento",
+      span: "wide",
+      className: "col-span-2 aspect-2/1 lg:col-span-4",
+    },
+    {
+      layout: "bento",
+      span: "narrow",
+      className: "max-lg:aspect-square lg:col-span-2",
+    },
+  ],
+  defaultVariants: { span: "wide" },
+});
+
+const SIZES: Record<GalleryLayout, string> = {
+  single: "(min-width: 56rem) 70vw, 92vw",
+  pair: "(min-width: 56rem) 35vw, 92vw",
+  panel: "(min-width: 56rem) 24vw, 92vw",
+  bento: "(min-width: 56rem) 46vw, 92vw",
+};
+
+type GalleryViewProps = {
+  items: GalleryItem[];
+  layout: GalleryLayout;
+  labels: MediaLabels;
+};
+
+// Tiles, and the picture enlarged: it grows from its tile and goes back to it.
+export function GalleryView({ items, layout, labels }: GalleryViewProps) {
+  const [current, setCurrent] = useState<number | null>(null);
+  const tiles = useRef<(HTMLImageElement | null)[]>([]);
+  const pictures = items.flatMap(({ media }, index) =>
+    media.video ? [] : [index],
+  );
+
+  const open = (index: number) =>
+    withMorph({
+      from: tiles.current[index],
+      update: () => flushSync(() => setCurrent(index)),
+    });
+
+  const close = () => {
+    const target = current === null ? null : tiles.current[current];
+    target?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    withMorph({
+      to: target,
+      update: () => {
+        flushSync(() => setCurrent(null));
+        target?.closest("button")?.focus({ preventScroll: true });
+      },
+    });
+  };
+
+  const move = (step: number) => {
+    if (current === null) return;
+    const position = pictures.indexOf(current) + step;
+    const index = pictures.at(position % pictures.length);
+    if (index === undefined || index === current) return;
+    withMorph({ update: () => flushSync(() => setCurrent(index)) });
+  };
+
+  const fill = layout === "bento" ? "size-full object-cover" : "h-auto w-full";
+
+  return (
+    <div className={grid({ layout, className: "relative z-35" })}>
+      {items.map(({ media, alt, caption, span }, index) => (
+        <figure key={media.src} className={tile({ layout, span })}>
+          {media.video ? (
+            <div className="relative size-full">
+              <LoopVideo
+                media={media}
+                alt={alt}
+                labels={labels}
+                className={fill}
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="gallery-tile"
+              aria-label={`${labels.open}${alt}`}
+              onClick={() => open(index)}
+            >
+              <Image
+                ref={(element) => {
+                  tiles.current[index] = element;
+                }}
+                className={fill}
+                src={media}
+                alt=""
+                sizes={SIZES[layout]}
+              />
+            </button>
+          )}
+          {caption && (
+            <Label as="figcaption" tone="muted">
+              {caption}
+            </Label>
+          )}
+        </figure>
+      ))}
+      {current !== null && (
+        <Lightbox
+          item={items[current]}
+          // Already in the cache: shown while the large one loads.
+          preview={tiles.current[current]?.currentSrc}
+          position={pictures.indexOf(current) + 1}
+          count={pictures.length}
+          labels={labels}
+          onClose={close}
+          onMove={move}
+        />
+      )}
+    </div>
+  );
+}

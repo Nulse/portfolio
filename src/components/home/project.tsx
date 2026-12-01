@@ -1,17 +1,13 @@
-import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui/heading";
 import { Label } from "@/components/ui/label";
-import { Visual } from "@/components/ui/visual";
 
 type ProjectProps = {
   title: string;
   meta: string;
   children: ReactNode;
   notes?: ReactNode;
-  // Alternative text of the image, or what its empty place says.
-  visualLabel: string;
-  image?: StaticImageData;
+  visual: ReactNode;
   heading?: "h1" | "h3";
 };
 
@@ -23,13 +19,12 @@ export function Project({
   meta,
   children,
   notes,
-  visualLabel,
-  image,
+  visual,
   heading = "h3",
 }: ProjectProps) {
   return (
-    <article className="reveal grid gap-fluid-md">
-      <div className="page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
+    <article className="grid gap-fluid-md">
+      <div className="reveal page-grid grid-rows-[auto_1fr] gap-y-fluid-sm">
         <header className="col-span-full grid content-start gap-5 lg:-col-end-6 lg:pr-fluid-sm">
           <Heading as={heading} size="title">
             {title}
@@ -47,7 +42,7 @@ export function Project({
           </div>
         )}
       </div>
-      <Visual label={visualLabel} image={image} />
+      <div className="reveal relative z-35">{visual}</div>
     </article>
   );
 }

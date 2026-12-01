@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import type { StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import anchors from "@/assets/archie/anchors.webp";
 import event from "@/assets/archie/event.webp";
 import focus from "@/assets/archie/focus.webp";
-import home from "@/assets/archie/home.webp";
+import gardenParvis from "@/assets/archie/garden-parvis.webp";
+import motionVideo from "@/assets/archie/motion.mp4";
+import motion from "@/assets/archie/motion.webp";
+import screens from "@/assets/archie/screens.webp";
 import { SiteChrome } from "@/components/layout/site-chrome";
+import type { Media } from "@/components/media/types";
 import { type Round, Rounds } from "@/components/study/rounds";
 import { StudySection } from "@/components/study/study-section";
 import { Quote } from "@/components/ui/callout";
+import { Gallery } from "@/components/ui/gallery";
 import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { DetailList, TextRow } from "@/components/ui/rows";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
-import { Visual } from "@/components/ui/visual";
 import {
   ARCHIE_ARTICLE_URL,
   ARCHIE_STATEMENT_URL,
@@ -23,7 +26,13 @@ import {
 
 type Row = { label: string; lead: string; detail: string };
 
-const IMAGES: Record<string, StaticImageData> = { anchors, event, focus };
+const IMAGES: Record<string, Media> = {
+  anchors,
+  event,
+  focus,
+  "garden-parvis": gardenParvis,
+  motion: { ...motion, video: motionVideo },
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Study.archie");
@@ -50,7 +59,7 @@ export default function ArchiePage() {
             {t("title")}
           </Heading>
           <Lede>{t("lede")}</Lede>
-          <Visual label={steps("verify.imageAlt")} image={home} />
+          <Gallery items={[{ media: screens, alt: t("heroAlt") }]} />
         </header>
 
         <StudySection id="roles" title={t("roles.title")}>
