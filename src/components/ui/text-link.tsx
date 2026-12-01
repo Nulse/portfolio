@@ -33,7 +33,6 @@ export function TextLink({
         rel="noopener noreferrer"
       >
         {children}
-        {isForeign && <span aria-hidden="true"> ({href.language})</span>}
         <span className="sr-only"> {t("newTab")} </span>
         {isForeign && <Tooltip>{t("otherLanguage")}</Tooltip>}
       </a>
