@@ -34,8 +34,8 @@ export function TextLink({
         rel="noopener noreferrer"
       >
         {children}
-        {/* Sized by the text around it. */}
-        <span className="ml-[0.25em] inline-block size-[0.9em] align-[-0.12em] text-muted *:size-full">
+        {/* Sized by the text around it, its middle at half the cap height. */}
+        <span className="ml-[0.25em] inline-block size-[0.9em] align-[calc(0.5cap-0.45em)] text-muted *:size-full">
           <ExternalIcon />
         </span>
         <span className="sr-only"> {t("newTab")} </span>
