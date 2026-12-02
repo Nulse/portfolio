@@ -41,15 +41,23 @@ export function Heading({
   );
 }
 
-// Splits on plain spaces only: a non-breaking space keeps its words together.
+// Splits on plain spaces, and after a hyphen so that « Parlons-en » moves too.
+// A non-breaking space keeps its words together.
 function Words({ text }: { text: string }) {
+  let order = 0;
   return text.split(" ").map((word, index) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: the words of a fixed text, in order
     <Fragment key={index}>
       {index > 0 && " "}
-      <span className="word" style={{ "--word": index } as CSSProperties}>
-        {word}
-      </span>
+      {word.split(/(?<=-)/).map((part) => (
+        <span
+          key={order}
+          className="word"
+          style={{ "--word": order++ } as CSSProperties}
+        >
+          {part}
+        </span>
+      ))}
     </Fragment>
   ));
 }

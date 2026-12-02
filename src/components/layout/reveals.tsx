@@ -26,7 +26,7 @@ export function Reveals() {
         });
       },
       // A little before the bottom of the screen, so the movement is seen.
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -16% 0px" },
     );
     for (const element of document.querySelectorAll(SELECTOR)) {
       observer.observe(element);
