@@ -33,6 +33,6 @@
     --motif-x: 0.52;
     --motif-y: 0.32;
     --motif-solid: 70%;
-    @apply right-0 bottom-0 -z-1 h-2/5 w-full max-lg:opacity-50 lg:top-[4%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
+    @apply right-0 bottom-0 -z-1 h-2/5 w-full max-lg:opacity-50 lg:top-[4%] lg:right-[5%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
   }
 }
