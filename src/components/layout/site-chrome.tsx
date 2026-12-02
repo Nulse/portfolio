@@ -48,6 +48,7 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
       />
       <SiteHeader
         name={t("hero.name")}
+        role={`${t("hero.role")} · ${t("hero.roleFront")}`}
         items={items}
         label={t("nav.label")}
         base={back ? home : ""}
