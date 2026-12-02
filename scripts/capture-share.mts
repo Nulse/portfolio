@@ -22,7 +22,7 @@ const SHARE_CSS = `
     --motif-x: 0.6;
     --motif-y: 0.45;
     --motif-solid: 55%;
-    inset: -45% -20% auto auto;
+    inset: -45% -32% auto auto;
     width: 70%;
     height: 190%;
     color: var(--color-ink);
