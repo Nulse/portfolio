@@ -25,8 +25,8 @@ export function BlockGrid({ label }: { label: string }) {
         aria-label={label}
         className="block-grid block h-auto w-full text-muted/50"
       >
-        <rect x="1" y="1" width="318" height="178" rx="8" className="outline" />
-        <path d="M32 1v178M32 30h287" className="outline" />
+        <rect x="1" y="1" width="318" height="178" rx="8" className="wire" />
+        <path d="M32 1v178M32 30h287" className="wire" />
         {BLOCKS.map(({ x, y }, block) => {
           const isAccent = block === ACCENT;
           const scale = block % 2 ? 0.8 : 1;
@@ -38,7 +38,7 @@ export function BlockGrid({ label }: { label: string }) {
                 width={WIDTH}
                 height={HEIGHT}
                 rx="4"
-                className={isAccent ? "outline stroke-accent" : "outline"}
+                className={isAccent ? "wire stroke-accent" : "wire"}
               />
               {BARS.map((bar, index) => (
                 <rect
