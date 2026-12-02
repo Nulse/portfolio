@@ -216,7 +216,7 @@
           "lines": [
             "Next.js, React, TypeScript",
             "Tailwind, CVA",
-            "Playwright, axe, Biome"
+            "Playwright, axe, Biome, GitHub Actions"
           ]
         }
       ],
@@ -226,7 +226,7 @@
           {
             "label": "Moi",
             "lead": "Je décide",
-            "detail": "Le but, les faits sur mes projets, le choix à chaque tour, les refus, la formulation finale."
+            "detail": "Le but, les faits, les choix, les refus. Ici, je relis le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs, je relis aussi les changements sensibles et les résultats des tests."
           },
           {
             "label": "Claude Code",
@@ -247,7 +247,7 @@
       },
       "system": {
         "title": "Un système qui tient",
-        "body": "Un agent écrit vite et se trompe avec assurance. Chaque règle du site est donc tenue par le code, pas par la mémoire de celui qui écrit.",
+        "body": "Un agent écrit vite et se trompe avec assurance. Chaque règle du site est donc tenue par le code, pas par la mémoire de celui qui écrit. Pour les visiteurs : ni cookie ni bandeau, une mesure d’audience sans traçage, et une cible WCAG 2.2 AA.",
         "guardLabel": "Garde-fou",
         "items": [
           {
@@ -263,7 +263,7 @@
           {
             "title": "Rien ne part sans preuve",
             "body": "Un agent annonce « c’est fait » avant que ce soit vrai.",
-            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe pour l’accessibilité. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
+            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain au lecteur d’écran, pas encore fait. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
           },
           {
             "title": "Un bug vu une fois devient un test",
@@ -383,7 +383,7 @@
       },
       "team": {
         "title": "En équipe",
-        "body": "Cette méthode vient d’avant les agents. En agence, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit."
+        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit."
       }
     },
     "cockpit": {

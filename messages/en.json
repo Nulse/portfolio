@@ -193,7 +193,7 @@
     "agents": {
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
-      "description": "The rules that hold a site written by agents together, my method, and what the agents missed.",
+      "description": "How a site written by agents holds together: the rules, my method, and what the agents missed.",
       "lede": "I directed, Claude Code wrote the code. Here are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
@@ -216,7 +216,7 @@
           "lines": [
             "Next.js, React, TypeScript",
             "Tailwind, CVA",
-            "Playwright, axe, Biome"
+            "Playwright, axe, Biome, GitHub Actions"
           ]
         }
       ],
@@ -226,7 +226,7 @@
           {
             "label": "Me",
             "lead": "I decide",
-            "detail": "The goal, the facts about my projects, the choice at each round, the refusals, the final wording."
+            "detail": "The goal, the facts, the choices, the refusals. Here, I review what renders: the site affects no one but me. When a project reaches users, I also review the sensitive changes and the test results."
           },
           {
             "label": "Claude Code",
@@ -247,7 +247,7 @@
       },
       "system": {
         "title": "A system that holds",
-        "body": "An agent writes fast and is wrong with confidence. So every rule of the site is held by the code, not by the memory of whoever writes.",
+        "body": "An agent writes fast and is confidently wrong. So every rule of the site is held by the code, not by the memory of whoever writes it. For visitors: no cookies, no banner, analytics without tracking, and a WCAG 2.2 AA target.",
         "guardLabel": "Guardrail",
         "items": [
           {
@@ -256,18 +256,18 @@
             "guard": "Tailwind’s default colours and sizes removed. A check refuses hex codes and dead CSS; a component missing from the design system page stops the build."
           },
           {
-            "title": "The texts do not break",
-            "body": "Two languages, hundreds of texts: none may go missing or change name silently.",
+            "title": "No text breaks",
+            "body": "Two languages, hundreds of strings: none may go missing or be renamed silently.",
             "guard": "Translation keys are typed: a wrong key is a compile error. A check compares French and English."
           },
           {
             "title": "Nothing ships without proof",
             "body": "An agent says “done” before it is true.",
-            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe for accessibility. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
+            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test with a screen reader, not done yet. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
           },
           {
             "title": "A bug seen once becomes a test",
-            "body": "Tests do not see everything: the eye finds, the test stops it coming back.",
+            "body": "Tests don’t see everything: the eye finds the bug, the test keeps it from coming back.",
             "guard": "A grid that shrank the images, heading words that all started at once, an animation too fast for a slow machine: each now has its test."
           }
         ]
@@ -310,7 +310,7 @@
           },
           {
             "label": "Choose",
-            "title": "On the real thing, detail by detail",
+            "title": "In place, detail by detail",
             "body": "The quotation marks, the accents of the rules, the animation of a diagram: every detail that matters goes through a small panel of variants in the page. I choose, the panel goes, only the choice remains."
           }
         ]
@@ -383,7 +383,7 @@
       },
       "team": {
         "title": "In a team",
-        "body": "This method predates the agents. At the agency, shared rules, review by someone other than the author and choices made on the real thing already held projects together. With agents, these guardrails become essential: they write faster than anyone can review."
+        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made on the real thing already held projects together. With agents, these guardrails become essential: they write faster than anyone can review."
       }
     },
     "cockpit": {
