@@ -76,6 +76,7 @@ export function MotifField({ className, seed = 7 }: MotifFieldProps) {
         ctx.stroke(path);
       }
       ctx.globalAlpha = 1;
+      canvas.dataset.drawn = "";
     };
 
     // Damped towards the real pointer, at the same speed on every screen.

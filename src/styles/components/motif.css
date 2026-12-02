@@ -8,15 +8,24 @@
       black var(--motif-solid),
       transparent
     );
+    /* Comes in once drawn, instead of appearing all at once. */
+    transition: opacity var(--duration-sm) var(--ease-out);
+
+    &:not([data-drawn]) {
+      opacity: 0;
+    }
   }
 
+  /* Past the photo on every side: under the header above, towards the text
+     and below on the left. */
   .motif-portrait {
-    --motif-x: 0.24;
-    --motif-y: 0.42;
+    --motif-x: 0.2;
+    --motif-y: 0.52;
     --motif-solid: 70%;
-    inset: -18% -12% -6% -38%;
-    width: 150%;
-    height: 124%;
+    top: -25%;
+    left: -59%;
+    width: 179%;
+    height: 151%;
   }
 
   /* Beside a block of text: contact, page not found. */

@@ -1,23 +1,42 @@
-/* A large title coming in word by word, the first time it comes into view.
-   Marked by <Reveals>, like .reveal. */
+/* A large heading, word by word. Its first paint has the words in place: they
+   are only hidden where the movement will run. */
 @layer components {
-  .words .word {
-    @apply inline-block;
-    transition:
-      opacity var(--duration-lg) var(--ease-out),
-      translate var(--duration-lg) var(--ease-out);
-    transition-delay: calc(
-      var(--reveal-delay, 0s) +
-      var(--word) *
-      var(--stagger) /
-      2
-    );
+  .words,
+  .words-now {
+    --word-delay: calc(var(--word) * var(--stagger) / 2);
+
+    .word {
+      @apply inline-block;
+    }
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* Waits to be seen, marked by <Reveals> like .reveal. */
+    .words .word {
+      transition:
+        opacity var(--duration-lg) var(--ease-out),
+        translate var(--duration-lg) var(--ease-out);
+      transition-delay: calc(var(--reveal-delay, 0s) + var(--word-delay));
+    }
+
     .words:not([data-revealed]) .word {
       opacity: 0;
       translate: 0 0.3em;
     }
+  }
+
+  /* The title of a page: starts with the first paint, without script. */
+  @media (prefers-reduced-motion: no-preference) {
+    .words-now .word {
+      animation: word-in var(--duration-lg) var(--ease-out) both;
+      animation-delay: var(--word-delay);
+    }
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
   }
 }

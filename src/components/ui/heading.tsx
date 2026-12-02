@@ -20,8 +20,12 @@ type HeadingProps = VariantProps<typeof heading> & {
   children: ReactNode;
 };
 
-// The level of a title (`as`) and its size are chosen apart. The largest come
-// in word by word (.words).
+// The level of a title (`as`) and its size are chosen apart. The largest
+// headings come in word by word: split on the server, so the HTML, the search
+// engines and the first paint already have them, and moved by CSS only. The
+// title of a page starts at once (.words-now); the others wait to be seen
+// (.words). The heading keeps its whole text as its name, the words are hidden
+// from assistive technologies.
 export function Heading({
   as: Tag,
   size,
@@ -29,12 +33,17 @@ export function Heading({
   className,
   children,
 }: HeadingProps) {
-  const byWord = size === "section" && typeof children === "string";
+  const byWord =
+    size === "section" &&
+    typeof children === "string" &&
+    (Tag === "h1" || Tag === "h2" || Tag === "h3");
+  const motion = Tag === "h1" ? "words-now" : "words";
 
   return (
     <Tag
       id={id}
-      className={heading({ size, className: [byWord && "words", className] })}
+      aria-label={byWord ? children : undefined}
+      className={heading({ size, className: [byWord && motion, className] })}
     >
       {byWord ? <Words text={children} /> : children}
     </Tag>
@@ -52,6 +61,7 @@ function Words({ text }: { text: string }) {
       {word.split(/(?<=-)/).map((part) => (
         <span
           key={order}
+          aria-hidden="true"
           className="word"
           style={{ "--word": order++ } as CSSProperties}
         >
