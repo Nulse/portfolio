@@ -193,8 +193,8 @@
     "agents": {
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
-      "description": "What I decided, what I turned down, what the agents got wrong and how I saw it.",
-      "lede": "I directed, Claude Code wrote the code. Here is what I decided, what I turned down, and what the agents got wrong.",
+      "description": "The rules that hold a site written by agents together, my method, and what the agents missed.",
+      "lede": "I directed, Claude Code wrote the code. Here are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
       "facts": [
@@ -226,7 +226,7 @@
           {
             "label": "Me",
             "lead": "I decide",
-            "detail": "The goal, the facts about my projects, the choice at each round, what to turn down, the final wording."
+            "detail": "The goal, the facts about my projects, the choice at each round, the refusals, the final wording."
           },
           {
             "label": "Claude Code",
@@ -234,140 +234,123 @@
             "detail": "The code, the variants, the first drafts of the texts, the checks in the browser."
           },
           {
-            "label": "The checks",
+            "label": "Automated tests",
             "lead": "They measure",
-            "detail": "Types, lint, matching languages, dead code and styles, accessibility, links, overflow, keyboard. One command."
+            "detail": "Types, languages, dead styles and code, accessibility, links, overflow, keyboard. One command, run again by GitHub on every change."
           },
           {
-            "label": "The reviewers",
+            "label": "Reviewing agents",
             "lead": "They judge",
-            "detail": "Three agents that did not write the code and see only what their role requires."
+            "detail": "Agents that did not write the code and see only what their role asks for."
           }
         ]
       },
-      "technical": {
-        "title": "Technical choices",
+      "system": {
+        "title": "A system that holds",
+        "body": "An agent writes fast and is wrong with confidence. So every rule of the site is held by the code, not by the memory of whoever writes.",
+        "guardLabel": "Guardrail",
         "items": [
           {
-            "label": "Rendering",
-            "lead": "Pages built ahead of time",
-            "detail": "Next.js generates the HTML when the site is built. Astro would be enough; Next.js is the tool of the product teams I want to join."
+            "title": "The design system defends itself",
+            "body": "An agent readily invents a colour or a size. Here, a value outside the tokens does not exist.",
+            "guard": "Tailwind’s default colours and sizes removed. A check refuses hex codes and dead CSS; a component missing from the design system page stops the build."
           },
           {
-            "label": "System",
-            "lead": "A class outside the system does not exist",
-            "detail": "Tailwind’s default colours, sizes and breakpoints are removed: a colour goes through the tokens of the design system."
+            "title": "The texts do not break",
+            "body": "Two languages, hundreds of texts: none may go missing or change name silently.",
+            "guard": "Translation keys are typed: a wrong key is a compile error. A check compares French and English."
           },
           {
-            "label": "Components",
-            "lead": "Variants carry the look",
-            "detail": "className only places a component. It looks the same everywhere."
+            "title": "Nothing ships without proof",
+            "body": "An agent says “done” before it is true.",
+            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe for accessibility. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
           },
           {
-            "label": "Languages",
-            "lead": "One address per language",
-            "detail": "No cookie, no redirect. A missing translation stops the build."
-          },
-          {
-            "label": "Checks",
-            "lead": "Nothing ends on a failure",
-            "detail": "The agent is sent back to work once if the fast checks fail. GitHub reruns everything on each push. axe sees only part of the defects."
+            "title": "A bug seen once becomes a test",
+            "body": "Tests do not see everything: the eye finds, the test stops it coming back.",
+            "guard": "A grid that shrank the images, heading words that all started at once, an animation too fast for a slow machine: each now has its test."
           }
         ]
       },
-      "rounds": {
-        "title": "Six rounds",
+      "method": {
+        "title": "The method",
         "items": [
           {
-            "label": "28 November",
-            "title": "Three directions",
-            "body": "Three complete themes, on the real text, to choose from in the browser. I turned down the cut-out portrait, a motif that was too simple, and grain and animations so faint nobody could see them.",
-            "figures": [
-              {
-                "image": "directions",
-                "alt": "Second of the first three directions, on a dark background"
-              }
-            ]
-          },
-          {
-            "label": "28 November",
-            "title": "Separate settings",
-            "body": "My feedback was about parts of each direction. The choice became a panel of independent settings: typeface, palette, photo, layout. I could keep the typeface of one and the composition of another.",
+            "label": "Compare",
+            "title": "In the real page, not in a mockup",
+            "body": "Variants are built on the real text, with a panel to switch between them. My feedback was about pieces of each direction: the settings became independent, to keep the typeface of one and the layout of another.",
             "figures": [
               {
                 "image": "variants",
-                "alt": "Panel of choices open over the opening: five heading typefaces, two openings, five palettes, colour or duotone photo, three layouts for the steps"
+                "alt": "Choice panel open on the home page: five heading typefaces, two home pages, five palettes, photo in colour or duotone, three layouts for the steps"
               }
             ]
           },
           {
-            "label": "29 November",
-            "title": "The message before the name",
-            "body": "My name in giant letters told nobody anything: the sentence became the title. I turned down a chapter layout that moved all over the place. For the navigation marker I suggested FLIP; we kept its principle, measure then animate only transform.",
-            "figures": [
-              {
-                "image": "message",
-                "alt": "The opening with three lines of work as the title, on a clay pink background"
-              }
-            ]
-          },
-          {
-            "label": "30 November",
-            "title": "The right job first",
-            "body": "“Design engineer” moved to the front. I had wording that sounded like a contractor’s pitch removed, along with a title that promised more than the project showed and a sentence you had to read three times."
-          },
-          {
-            "label": "30 November",
-            "title": "Checking differently",
-            "body": "Mistakes were getting past the tests. I had a check command added, then separate reviewers."
-          },
-          {
-            "label": "30 November",
-            "title": "Tuning by eye",
-            "body": "I kept the background relief and asked for a panel to refine it myself: 25 settings, from line weight to the pointer effect, and a button that copies the values. I changed 18 of them. I almost removed the large shapes, moved the summit up and made one line in six stand out. The copied values became the code, then the panel went away.",
+            "label": "Tune",
+            "title": "By eye, then in the code",
+            "body": "For the background relief, I asked for a panel of 25 settings, from line weight to the pointer effect. I changed 18. The copied values became the code, then the panel was removed.",
             "figures": [
               {
                 "image": "relief-panel",
                 "caption": "The panel",
-                "alt": "Panel that adjusts the relief: line colour, opacity and weight, number of lines, speed, size of the shapes"
+                "alt": "Relief settings panel: colour, opacity and weight of the lines, number of lines, speed, size of the shapes"
               },
               {
                 "image": "relief-before",
                 "caption": "Starting values",
-                "alt": "Dense relief, with lines of nearly equal strength"
+                "alt": "Very dense relief, all lines of almost the same strength"
               },
               {
                 "image": "relief-after",
                 "caption": "My values",
-                "alt": "Airier relief, higher summit, one line in six stands out"
+                "alt": "More open relief, higher summit, one line in six stronger"
               }
             ]
+          },
+          {
+            "label": "Choose",
+            "title": "On the real thing, detail by detail",
+            "body": "The quotation marks, the accents of the rules, the animation of a diagram: every detail that matters goes through a small panel of variants in the page. I choose, the panel goes, only the choice remains."
           }
-        ],
-        "note": "Screenshots retaken from the git history. The panel labels were in French; they are translated here."
+        ]
       },
-      "misses": {
-        "title": "What the agents got wrong",
+      "reviewers": {
+        "title": "Reviewing differently",
+        "body": "An agent judges its own work poorly. Agents that had not written the site reviewed it, each with a single role: one with a checklist drawn from my refusals, another comparing each sentence with my project notes.",
         "items": [
           {
+            "label": "Art direction",
+            "lead": "12 issues found",
+            "detail": "Eight fixed at once, including a menu that covered the text on mobile. One refused: I liked the effect."
+          },
+          {
+            "label": "Facts",
+            "lead": "14 points to fix",
+            "detail": "Including two sentences that credited me with other developers’ work. No test could have seen them."
+          }
+        ],
+        "missesTitle": "What the agents missed, and who saw it",
+        "misses": [
+          {
             "label": "Seen by me",
-            "body": "Washed-out grain: the filter was computing in the wrong colour space."
+            "body": "A washed-out grain: the filter worked in the wrong colour space."
           },
           {
             "label": "Seen by me",
-            "body": "A title set over the photo, unreadable."
+            "body": "A grid that shrank the images of every study. Now a test."
           },
           {
             "label": "Seen by me",
-            "body": "A section title that promised more than the project showed."
+            "body": "Heading words meant to arrive one after another, all starting at once. Now a test."
           },
           {
             "label": "Seen by the tests",
-            "body": "A motif that caused horizontal scrolling, invisible in the screenshots."
+            "body": "A pattern that caused horizontal scrolling, invisible in screenshots."
           },
           {
-            "label": "False alarm",
-            "body": "A contrast defect that was not one: the tool cannot read a blend mode."
+            "label": "Seen by GitHub",
+            "body": "Tests that pressed a key before the page was ready, on a slower machine."
           },
           {
             "label": "Seen by a reviewer",
@@ -375,45 +358,32 @@
           },
           {
             "label": "Seen by the agent",
-            "body": "A sentence I had approved, contradicted by the git history before it was published."
-          }
-        ]
-      },
-      "reviewers": {
-        "title": "Reviewers that did not write the code",
-        "body": "An agent is a poor judge of its own work. A checklist drawn from what I had rejected went to an agent that was seeing the site for the first time. A second one played a recruiter who only knows the job ad. A third compared every sentence with my project notes.",
-        "items": [
-          {
-            "label": "Art direction",
-            "lead": "12 defects found",
-            "detail": "Eight fixed right away, including a menu that covered the text on mobile. One rejected: I liked the effect."
+            "body": "A sentence I had approved, contradicted by the git history before it went live."
           },
           {
-            "label": "Facts",
-            "lead": "14 points to fix",
-            "detail": "Two of them credited me with other developers’ work. No test could have seen them."
-          },
-          {
-            "label": "Simulated recruiter",
-            "lead": "Would not have called me",
-            "detail": "Too many pages announced and not written. This is one of them."
+            "label": "False alarm",
+            "body": "A contrast issue reported wrongly: the tool cannot read a blend mode."
           }
         ]
       },
       "limits": {
-        "title": "Where it helps, where it does not",
-        "helpsTitle": "It helps to",
+        "title": "Working with agents",
+        "helpsTitle": "They speed up",
+        "failsTitle": "They do not replace",
         "helps": [
-          "Compare variants in the real page, with the real text, instead of mockups.",
-          "Keep two languages in step, clean up dead code, write the tests.",
-          "Review with fresh eyes, as long as the reviewer did not write what it reviews."
+          "Variants, compared in the real page rather than in a mockup.",
+          "What is long and predictable: two languages, tests, cleaning up code.",
+          "Review, if the reviewer did not write what it reviews."
         ],
-        "failsTitle": "It does not help to",
         "fails": [
-          "Know what is true about me: that takes a written source, and someone to contradict it.",
-          "Judge its own work: most of the mistakes listed above passed the checks in place at the time.",
-          "Stop: without instructions, an agent adds an effect, an adjective, a section."
+          "The truth about facts: it takes a written source, and someone to contradict it.",
+          "Judgement on their own work: most of the mistakes above passed the checks of the moment.",
+          "Knowing when to stop: without a rule, an agent adds an effect, an adjective, a section."
         ]
+      },
+      "team": {
+        "title": "In a team",
+        "body": "This method predates the agents. At the agency, shared rules, review by someone other than the author and choices made on the real thing already held projects together. With agents, these guardrails become essential: they write faster than anyone can review."
       }
     },
     "cockpit": {

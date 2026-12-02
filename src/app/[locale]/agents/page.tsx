@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { type Locale, useLocale, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import directionsEn from "@/assets/study/directions-en.webp";
-import directionsFr from "@/assets/study/directions-fr.webp";
-import messageEn from "@/assets/study/message-en.webp";
-import messageFr from "@/assets/study/message-fr.webp";
 import reliefAfter from "@/assets/study/relief-after.webp";
 import reliefBefore from "@/assets/study/relief-before.webp";
 import reliefPanelEn from "@/assets/study/relief-panel-en.webp";
@@ -12,6 +8,7 @@ import reliefPanelFr from "@/assets/study/relief-panel-fr.webp";
 import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
 import type { Media } from "@/components/media/types";
+import { type Guardrail, Guardrails } from "@/components/study/guardrails";
 import { type Round, Rounds } from "@/components/study/rounds";
 import type { Fact } from "@/components/study/study-header";
 import { StudyPage } from "@/components/study/study-page";
@@ -30,17 +27,13 @@ type Miss = { label: string; body: string };
 
 const IMAGES: Record<Locale, Record<string, Media>> = {
   fr: {
-    directions: directionsFr,
     variants: variantsFr,
-    message: messageFr,
     "relief-panel": reliefPanelFr,
     "relief-before": reliefBefore,
     "relief-after": reliefAfter,
   },
   en: {
-    directions: directionsEn,
     variants: variantsEn,
-    message: messageEn,
     "relief-panel": reliefPanelEn,
     "relief-before": reliefBefore,
     "relief-after": reliefAfter,
@@ -58,8 +51,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function AgentsPage() {
   const t = useTranslations("Study");
   const images = IMAGES[useLocale()];
-  const rounds = t.raw("agents.rounds.items") as Round[];
-  const misses = t.raw("agents.misses.items") as Miss[];
+  const rounds = t.raw("agents.method.items") as Round[];
+  const misses = t.raw("agents.reviewers.misses") as Miss[];
 
   return (
     <StudyPage
@@ -80,27 +73,19 @@ export default function AgentsPage() {
         <DetailList rows={t.raw("agents.roles.items") as DetailRow[]} />
       </StudySection>
 
-      <StudySection id="technical" title={t("agents.technical.title")}>
-        <DetailList rows={t.raw("agents.technical.items") as DetailRow[]} />
+      <StudySection
+        id="system"
+        title={t("agents.system.title")}
+        intro={t("agents.system.body")}
+      >
+        <Guardrails
+          label={t("agents.system.guardLabel")}
+          rules={t.raw("agents.system.items") as Guardrail[]}
+        />
       </StudySection>
 
-      <StudySection id="rounds" title={t("agents.rounds.title")}>
+      <StudySection id="method" title={t("agents.method.title")}>
         <Rounds rounds={rounds} images={images} />
-        <div className="page-grid">
-          <p className="col-span-full text-sm text-muted lg:col-start-4">
-            {t("agents.rounds.note")}
-          </p>
-        </div>
-      </StudySection>
-
-      <StudySection id="misses" title={t("agents.misses.title")}>
-        <TextList>
-          {misses.map(({ label, body }) => (
-            <TextRow key={body} label={label}>
-              {body}
-            </TextRow>
-          ))}
-        </TextList>
       </StudySection>
 
       <StudySection
@@ -109,6 +94,16 @@ export default function AgentsPage() {
         intro={t("agents.reviewers.body")}
       >
         <DetailList rows={t.raw("agents.reviewers.items") as DetailRow[]} />
+        <Heading as="h3" size="item" className="mt-fluid-sm">
+          {t("agents.reviewers.missesTitle")}
+        </Heading>
+        <TextList>
+          {misses.map(({ label, body }) => (
+            <TextRow key={body} label={label}>
+              {body}
+            </TextRow>
+          ))}
+        </TextList>
       </StudySection>
 
       <StudySection id="limits" title={t("agents.limits.title")}>
@@ -123,6 +118,12 @@ export default function AgentsPage() {
           />
         </div>
       </StudySection>
+
+      <StudySection
+        id="team"
+        title={t("agents.team.title")}
+        intro={t("agents.team.body")}
+      />
     </StudyPage>
   );
 }
