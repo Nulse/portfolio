@@ -10,6 +10,7 @@ import palettes from "@/assets/cockpit/palettes.webp";
 import spacing from "@/assets/cockpit/spacing.webp";
 import views from "@/assets/cockpit/views.webp";
 import type { Media } from "@/components/media/types";
+import { BlockGrid } from "@/components/study/block-grid";
 import { type Round, Rounds } from "@/components/study/rounds";
 import type { Fact } from "@/components/study/study-header";
 import { StudyPage } from "@/components/study/study-page";
@@ -78,6 +79,7 @@ export default function CockpitMedicalPage() {
         id="powerbi"
         title={t("powerbi.title")}
         intro={t("powerbi.body")}
+        aside={<BlockGrid label={t("powerbi.diagram")} />}
       />
 
       <StudySection

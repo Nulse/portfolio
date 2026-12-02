@@ -452,7 +452,7 @@
       ],
       "start": {
         "title": "The starting point",
-        "body": "A designer at AstraZeneca had already proposed improvements. The team found them too timid and called in an agency.",
+        "body": "A designer at AstraZeneca had already proposed improvements.\nThe team found them too timid and called in an agency.",
         "figures": [
           {
             "image": "before",
@@ -531,7 +531,8 @@
       },
       "powerbi": {
         "title": "Staying within Power BI",
-        "body": "I had never worked with Power BI. I was given access to their online reports to study what existed, and every proposal was checked with the developers who would build it. Two constraints framed everything: each page is a grid of blocks, and the charts are those Power BI already offers. The design worked on the rest: colours, typography, spacing, labels, navigation."
+        "body": "I had never worked with Power BI. I was given access to their online reports to study what existed, and every proposal was checked with the developers who would build it. Two constraints framed everything: each page is a grid of blocks, and the charts are those Power BI already offers. The design worked on the rest: colours, typography, spacing, labels, navigation.",
+        "diagram": "Diagram of a Power BI page: a navigation bar, a header, then four blocks that each hold a chart"
       },
       "limits": {
         "title": "Planning for edge cases",
