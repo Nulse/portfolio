@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { PlayInView } from "@/components/media/play-in-view";
+import { MotionLoop } from "@/components/design-system/motion-loop";
 import { Label } from "@/components/ui/label";
 import type { Token } from "@/lib/tokens";
 
@@ -9,17 +9,17 @@ type MotionScaleProps = {
   labels: { curves: string; durations: string };
 };
 
-// Each curve moves a dot across its track, each duration fills its bar, in a
-// loop, while on screen.
+// Each curve moves a dot across its track and back; each duration draws its
+// ring once, then holds. On a shared tick, while on screen.
 export function MotionScale({ curves, durations, labels }: MotionScaleProps) {
   return (
-    <PlayInView>
+    <MotionLoop>
       <div className="page-grid gap-y-fluid-lg">
         <Group label={labels.curves} className="lg:col-span-6">
           {curves.map(({ name, value }) => (
             <Row key={name} name={`ease-${name}`} value={value}>
               <div
-                className="motion-demo motion-curve"
+                className="motion-curve"
                 style={
                   { "--demo-ease": `var(--ease-${name})` } as CSSProperties
                 }
@@ -31,21 +31,38 @@ export function MotionScale({ curves, durations, labels }: MotionScaleProps) {
           label={labels.durations}
           className="lg:col-start-8 lg:-col-end-1"
         >
-          {durations.map(({ name, value }) => (
-            <Row key={name} name={`duration-${name}`} value={value}>
-              <div
-                className="motion-demo motion-duration"
-                style={
-                  {
-                    "--demo-duration": `var(--duration-${name})`,
-                  } as CSSProperties
-                }
-              />
-            </Row>
-          ))}
+          <li className="grid grid-cols-2 gap-x-gutter gap-y-8 border-t border-rule pt-4 sm:grid-cols-4">
+            {durations.map(({ name, value }) => (
+              <div key={name} className="grid justify-items-start gap-3">
+                <svg
+                  viewBox="0 0 40 40"
+                  className="motion-ring size-12"
+                  aria-hidden="true"
+                  style={
+                    {
+                      "--demo-duration": `var(--duration-${name})`,
+                    } as CSSProperties
+                  }
+                >
+                  <circle cx="20" cy="20" r="18" className="track" />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="18"
+                    pathLength={1}
+                    className="progress"
+                  />
+                </svg>
+                <p className="grid text-xs text-muted">
+                  <span className="font-medium text-ink">{`duration-${name}`}</span>
+                  <code>{value}</code>
+                </p>
+              </div>
+            ))}
+          </li>
         </Group>
       </div>
-    </PlayInView>
+    </MotionLoop>
   );
 }
 
