@@ -336,6 +336,32 @@ test("the scores count up to their value when they come into view", async ({
   await expect.poll(read).toEqual(["100", "100", "96", "100"]);
 });
 
+test.describe("without JavaScript, as a search engine reads the HTML", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("a heading split into words reads as its whole text", async ({
+    page,
+  }) => {
+    let count = 0;
+    for (const { path } of PAGES) {
+      await page.goto(path);
+      const headings = await page
+        .locator(":is(.words, .words-now)")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => ({
+            text: (node.textContent ?? "").replace(/\s+/g, " ").trim(),
+            name: node.getAttribute("aria-label"),
+          })),
+        );
+      for (const { text, name } of headings) {
+        expect(text, path).toBe(name);
+      }
+      count += headings.length;
+    }
+    expect(count).toBeGreaterThan(10);
+  });
+});
+
 test.describe("with motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
