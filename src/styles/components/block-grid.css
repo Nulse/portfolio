@@ -1,0 +1,46 @@
+/* Outline of a Power BI page whose charts rise block after block, in a loop.
+   With reduced motion, the charts are simply there. */
+@layer components {
+  .block-grid {
+    --loop: 5s;
+
+    .outline {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.25;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: bar-rise var(--loop) var(--ease-out) infinite both paused;
+      animation-delay: calc(
+        var(--block) *
+        var(--stagger) *
+        2 +
+        var(--bar) *
+        var(--stagger) /
+        2
+      );
+    }
+  }
+
+  [data-playing="true"] .block-grid .bar {
+    animation-play-state: running;
+  }
+}
+
+@keyframes bar-rise {
+  0% {
+    scale: 1 0;
+  }
+  20%,
+  80% {
+    scale: 1 1;
+  }
+  95%,
+  100% {
+    scale: 1 0;
+  }
+}

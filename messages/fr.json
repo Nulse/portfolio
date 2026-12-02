@@ -532,7 +532,7 @@
       "powerbi": {
         "title": "Rester dans les clous de Power BI",
         "body": "Je ne connaissais pas Power BI. On m’a ouvert l’accès à leurs rapports en ligne pour étudier l’existant, et chaque proposition a été validée avec les intégrateurs. Deux contraintes ont tout cadré : chaque page est une grille de blocs, et les graphiques sont ceux que Power BI propose déjà. Le design jouait sur le reste : couleurs, typographie, espacements, libellés, navigation.",
-        "diagram": "Schéma d’une page Power BI : une barre de navigation, un en-tête, puis quatre blocs qui contiennent chacun un graphique"
+        "diagram": "Schéma d’une page Power BI : une barre de navigation, un en-tête, puis quatre blocs où des graphiques apparaissent tour à tour"
       },
       "limits": {
         "title": "Prévoir les cas limites",

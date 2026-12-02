@@ -1,72 +1,61 @@
-// A Power BI page reduced to its frame: navigation, header, and a grid of
-// blocks that each hold one of the charts Power BI offers. Drawn with the
-// colours of the site.
+import type { CSSProperties } from "react";
+import { PlayInView } from "@/components/media/play-in-view";
+
+// A Power BI page reduced to its outline: navigation, header, and a grid of
+// blocks. The charts rise in each block in turn, the last in the accent: the
+// page is a grid, the charts are given.
 
 const BLOCKS = [
-  { x: 40, y: 38, bars: [22, 34, 28, 40] },
-  { x: 180, y: 38, bars: [30, 18, 36, 24] },
-  { x: 40, y: 108, bars: [16, 28, 38, 32] },
-  { x: 180, y: 108, bars: [34, 40, 26, 20] },
+  { x: 44, y: 42 },
+  { x: 182, y: 42 },
+  { x: 182, y: 110 },
+  { x: 44, y: 110 },
 ];
+const WIDTH = 128;
+const HEIGHT = 58;
+const BARS = [22, 36, 28, 44];
+const ACCENT = 3;
 
 export function BlockGrid({ label }: { label: string }) {
   return (
-    <svg
-      viewBox="0 0 320 180"
-      role="img"
-      aria-label={label}
-      className="block h-auto w-full"
-    >
-      <rect
-        x="0.5"
-        y="0.5"
-        width="319"
-        height="179"
-        rx="8"
-        className="fill-surface stroke-rule"
-      />
-      <rect
-        x="10"
-        y="10"
-        width="20"
-        height="160"
-        rx="4"
-        className="fill-page"
-      />
-      <rect
-        x="40"
-        y="10"
-        width="270"
-        height="18"
-        rx="4"
-        className="fill-page"
-      />
-      {BLOCKS.map(({ x, y, bars }, block) => (
-        <g key={`${x}-${y}`}>
-          <rect
-            x={x}
-            y={y}
-            width="130"
-            height="62"
-            rx="5"
-            className="fill-page"
-          />
-          {bars.map((height, index) => (
-            <rect
-              // biome-ignore lint/suspicious/noArrayIndexKey: fixed bars, in order
-              key={index}
-              x={x + 16 + index * 26}
-              y={y + 52 - height}
-              width="14"
-              height={height}
-              rx="1.5"
-              className={
-                block === 0 && index === 3 ? "fill-accent" : "fill-muted/25"
-              }
-            />
-          ))}
-        </g>
-      ))}
-    </svg>
+    <PlayInView>
+      <svg
+        viewBox="0 0 320 180"
+        role="img"
+        aria-label={label}
+        className="block-grid block h-auto w-full text-muted/50"
+      >
+        <rect x="1" y="1" width="318" height="178" rx="8" className="outline" />
+        <path d="M32 1v178M32 30h287" className="outline" />
+        {BLOCKS.map(({ x, y }, block) => {
+          const isAccent = block === ACCENT;
+          const scale = block % 2 ? 0.8 : 1;
+          return (
+            <g key={`${x}-${y}`}>
+              <rect
+                x={x}
+                y={y}
+                width={WIDTH}
+                height={HEIGHT}
+                rx="4"
+                className={isAccent ? "outline stroke-accent" : "outline"}
+              />
+              {BARS.map((bar, index) => (
+                <rect
+                  key={bar}
+                  x={x + 22 + index * 24}
+                  y={y + HEIGHT - 7 - bar * scale}
+                  width="12"
+                  height={bar * scale}
+                  rx="1.5"
+                  className={`bar ${isAccent ? "fill-accent" : "fill-muted/25"}`}
+                  style={{ "--block": block, "--bar": index } as CSSProperties}
+                />
+              ))}
+            </g>
+          );
+        })}
+      </svg>
+    </PlayInView>
   );
 }

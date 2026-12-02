@@ -5,6 +5,7 @@
 @import "./utilities.css";
 
 @import "./components/action-link.css";
+@import "./components/block-grid.css";
 @import "./components/count.css";
 @import "./components/disclosure.css";
 @import "./components/drawn-rule.css";
