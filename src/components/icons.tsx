@@ -25,6 +25,16 @@ export function ArrowIcon({ size = 16 }: IconProps) {
   );
 }
 
+// Towards another site.
+export function ExternalIcon({ size = 16 }: IconProps) {
+  return (
+    <Icon size={size}>
+      {/* Drawn smaller than the others: a thicker line keeps the same weight. */}
+      <path d="M4 12L12 4M5.5 4H12v6.5" {...LINE} strokeWidth={1.4} />
+    </Icon>
+  );
+}
+
 export function ChevronIcon({ size = 20 }: IconProps) {
   return (
     <Icon size={size}>
