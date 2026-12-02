@@ -53,7 +53,7 @@ for (const { name, path } of PAGES) {
           .filter((node) => {
             // axe reads the colour of the name before the difference blend:
             // what is drawn on the page is the ink colour.
-            const isName = /body > header[^>]* > a[^>]*( > span[^>]*)?$/.test(
+            const isName = /body > header[^>]* > a[^>]*$/.test(
               String(node.ancestry),
             );
             return !(violation.id === "color-contrast" && isName);

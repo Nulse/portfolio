@@ -19,10 +19,6 @@
   /* Small screens: four items over two lines would cover the text, so the header
      stays at the top of the page. */
   @variant max-lg {
-    .site-role {
-      @apply hidden;
-    }
-
     .site-header {
       @apply absolute inset-x-0 top-0 z-55 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
     }
@@ -57,31 +53,6 @@
       left: var(--edge);
       color: var(--color-ink-negative);
       mix-blend-mode: difference;
-    }
-
-    /* Once the title of the page is gone, the roles slide in under the name,
-       which rises to keep the pair centred on the navigation. */
-    .site-name-text,
-    .site-role {
-      transition:
-        translate var(--duration-md) var(--ease-out),
-        opacity var(--duration-md) var(--ease-out);
-    }
-
-    .site-role {
-      @apply absolute top-1/2 left-0 whitespace-nowrap opacity-0;
-      translate: 0 0.9rem;
-    }
-
-    .site-name[data-past-title="true"] {
-      .site-name-text {
-        translate: 0 -0.55rem;
-      }
-
-      .site-role {
-        @apply opacity-100;
-        translate: 0 0.45rem;
-      }
     }
 
     /* The glass runs past the edge of the grid. */

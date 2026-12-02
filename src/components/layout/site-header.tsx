@@ -1,7 +1,7 @@
 "use client";
 
 import type { Locale } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
@@ -13,8 +13,6 @@ type Language = { href: string; locale: Locale; code: string; name: string };
 
 type SiteHeaderProps = {
   name: string;
-  // Under the name once the title of the page has scrolled away.
-  role: string;
   items: NavItem[];
   label: string;
   // Path of the home page, empty on the home page itself.
@@ -32,7 +30,6 @@ const UNLINKED_SECTIONS = ["top", "others"];
 // each needs its own blending with the page.
 export function SiteHeader({
   name,
-  role,
   items,
   label,
   base,
@@ -46,23 +43,11 @@ export function SiteHeader({
     ...UNLINKED_SECTIONS,
   ]);
   useSlidingMarker({ listRef, markerRef, current, axis: "x" });
-  const isPastTitle = usePastTitle();
 
   return (
     <header className="site-header">
-      <a
-        className="site-name"
-        href={`${base}#top`}
-        data-past-title={isPastTitle}
-      >
-        <span className="site-name-text display text-xl">{name}</span>
-        {/* Repeats the title of the home page: kept from assistive technologies. */}
-        <span
-          className="site-role font-label text-label uppercase"
-          aria-hidden="true"
-        >
-          {role}
-        </span>
+      <a className="site-name display text-xl" href={`${base}#top`}>
+        {name}
       </a>
       <div className="site-tools">
         <nav
@@ -107,21 +92,4 @@ export function SiteHeader({
       </div>
     </header>
   );
-}
-
-// True once the first heading of the page has left the screen.
-function usePastTitle() {
-  const [isPast, setIsPast] = useState(false);
-
-  useEffect(() => {
-    const title = document.querySelector("main h1");
-    if (!title) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsPast(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    );
-    observer.observe(title);
-    return () => observer.disconnect();
-  }, []);
-
-  return isPast;
 }
