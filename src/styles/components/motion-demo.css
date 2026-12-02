@@ -3,11 +3,11 @@
 @layer components {
   /* A dot crossing its track and back: the curve alone changes. */
   .motion-curve {
-    @apply relative h-3 border-b border-rule;
+    @apply relative h-2;
 
     &::before {
       content: "";
-      @apply absolute -bottom-1 left-0 size-2 rounded-full bg-accent;
+      @apply absolute top-0 left-0 size-2 rounded-full bg-accent;
       transition: left var(--duration-xl) var(--demo-ease);
     }
   }
@@ -16,8 +16,8 @@
     left: calc(100% - 0.5rem);
   }
 
-  /* A ring drawn once, then held: the duration alone changes. It empties at
-     once, so that only the drawing is seen. */
+  /* A ring drawn, held, then emptied, at the same pace: the duration alone
+     changes. */
   .motion-ring {
     rotate: -90deg;
 
@@ -34,12 +34,12 @@
       stroke: var(--color-accent);
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
+      transition: stroke-dashoffset var(--demo-duration) var(--ease-out);
     }
   }
 
   [data-on="true"] .motion-ring .progress {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset var(--demo-duration) var(--ease-out);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -9,8 +9,8 @@ type MotionScaleProps = {
   labels: { curves: string; durations: string };
 };
 
-// Each curve moves a dot across its track and back; each duration draws its
-// ring once, then holds. On a shared tick, while on screen.
+// Each curve moves a dot across and back; each duration draws its ring, then
+// empties it. On a shared tick, while on screen.
 export function MotionScale({ curves, durations, labels }: MotionScaleProps) {
   return (
     <MotionLoop>
@@ -31,7 +31,7 @@ export function MotionScale({ curves, durations, labels }: MotionScaleProps) {
           label={labels.durations}
           className="lg:col-start-8 lg:-col-end-1"
         >
-          <li className="grid grid-cols-2 gap-x-gutter gap-y-8 border-t border-rule pt-4 sm:grid-cols-4">
+          <li className="grid grid-cols-2 gap-x-gutter gap-y-8 border-t border-rule pt-4 lg:grid-cols-4">
             {durations.map(({ name, value }) => (
               <div key={name} className="grid justify-items-start gap-3">
                 <svg
