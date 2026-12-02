@@ -22,7 +22,7 @@ export function AgentsSection() {
           as="h2"
           size="section"
           id="agents-title"
-          className="reveal col-span-full lg:col-span-7"
+          className="col-span-full lg:col-span-7"
         >
           {t("agents.title")}
         </Heading>

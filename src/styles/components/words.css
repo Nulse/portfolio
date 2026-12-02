@@ -1,0 +1,23 @@
+/* A large title coming in word by word, the first time it comes into view.
+   Marked by <Reveals>, like .reveal. */
+@layer components {
+  .words .word {
+    @apply inline-block;
+    transition:
+      opacity var(--duration-lg) var(--ease-out),
+      translate var(--duration-lg) var(--ease-out);
+    transition-delay: calc(
+      var(--reveal-delay, 0s) +
+      var(--word) *
+      var(--stagger) /
+      2
+    );
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .words:not([data-revealed]) .word {
+      opacity: 0;
+      translate: 0 0.3em;
+    }
+  }
+}

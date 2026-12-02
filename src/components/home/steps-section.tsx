@@ -28,11 +28,11 @@ export function StepsSection() {
       tone={1}
       className="pt-section"
     >
-      <header className="reveal mb-fluid-lg grid gap-6">
+      <header className="mb-fluid-lg grid gap-6">
         <Heading as="h2" size="section" id="steps-title">
           {t("title")}
         </Heading>
-        <Lede>{t("intro")}</Lede>
+        <Lede className="reveal">{t("intro")}</Lede>
       </header>
 
       <div className="page-grid">

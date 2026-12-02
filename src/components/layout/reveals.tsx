@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = ".reveal, .drawn-rule";
+const SELECTOR = ".reveal, .drawn-rule, .words";
 // Most of what comes in together is a row of three or four.
 const MAX_ORDER = 5;
 
 // Marks each block of the page the first time it comes into view, for the
-// styles of .reveal and .drawn-rule. Blocks that come in together follow
+// styles of .reveal, .drawn-rule and .words. Blocks that come in together follow
 // each other.
 export function Reveals() {
   useEffect(() => {
