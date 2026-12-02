@@ -1,13 +1,10 @@
 /* A large heading, word by word. Its first paint has the words in place: they
    are only hidden where the movement will run. */
 @layer components {
-  .words,
-  .words-now {
+  /* On the word: --word, its place in the heading, is set there. */
+  :is(.words, .words-now) .word {
     --word-delay: calc(var(--word) * var(--stagger) / 2);
-
-    .word {
-      @apply inline-block;
-    }
+    @apply inline-block;
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

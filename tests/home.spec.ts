@@ -339,7 +339,7 @@ test("the scores count up to their value when they come into view", async ({
 test.describe("with motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  test("blocks slide in once, and the accents of a study draw in turn", async ({
+  test("blocks slide in once, titles word by word, and the accents of a study draw in turn", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
@@ -348,6 +348,13 @@ test.describe("with motion", () => {
     await block.scrollIntoViewIfNeeded();
     await expect(block).toHaveAttribute("data-revealed", "");
     await expect(block).toHaveCSS("opacity", "1");
+
+    const words = await page
+      .locator("#contact-title .word")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => getComputedStyle(node).transitionDelay),
+      );
+    expect(words).toEqual(["0s", "0.06s"]);
 
     await page.goto("/archie", { waitUntil: "networkidle" });
     const delays = await page
