@@ -16,6 +16,7 @@ const SHARE_CSS = `
   #top { display: block; min-height: 0; height: 100svh; padding: 0 }
   #top > div { position: absolute; inset: 5.5rem; display: flex; flex-direction: column; justify-content: space-between }
   #top h1 { margin: 0; font-size: 1.75rem; line-height: 1 }
+  .share-dot { margin-inline: 0.45em; font-size: 1.5em; font-weight: 700; line-height: 0; vertical-align: -0.08em }
   #top h1 + p > span { font-size: 7.375rem; line-height: 1.02; font-weight: 400 }
   #top figure { position: absolute; inset: 0 }
   .motif-portrait {
@@ -38,12 +39,16 @@ for (const [locale, path] of Object.entries(PATHS)) {
   });
   await page.goto(`${BASE_URL}${path}`, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: SHARE_CSS });
-  // The first role only, without the name kept for screen readers.
+  // The name, the coral dot, then the first role only.
   await page.locator("#top h1").evaluate((title) => {
+    const name = title.querySelector(".sr-only")?.textContent ?? "";
+    const dot = title.querySelector(".text-accent");
     const role = [...title.childNodes].find(
       (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
     );
-    title.textContent = role?.textContent ?? "";
+    if (!dot || !role) throw new Error("The hero title has changed.");
+    dot.className = "share-dot text-accent";
+    title.replaceChildren(name.replace(/,\s*$/, ""), dot, role);
   });
   await page.waitForTimeout(3000);
   await page.screenshot({
