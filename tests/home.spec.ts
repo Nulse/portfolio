@@ -339,7 +339,7 @@ test("the scores count up to their value when they come into view", async ({
 test.describe("with motion", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  test("blocks slide in once, and the rules of a study draw in turn", async ({
+  test("blocks slide in once, and the accents of a study draw in turn", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
