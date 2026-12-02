@@ -193,8 +193,8 @@
     "agents": {
       "title": "Portfolio",
       "metaTitle": "Portfolio fait avec des agents IA",
-      "description": "Ce que j’ai décidé, ce que j’ai refusé, ce que les agents ont raté et comment je l’ai vu.",
-      "lede": "J’ai dirigé, Claude Code a écrit le code. Voici ce que j’ai décidé, ce que j’ai refusé, et ce que les agents ont raté.",
+      "description": "Les règles qui font tenir un site écrit par des agents, ma méthode, et ce que les agents ont raté.",
+      "lede": "J’ai dirigé, Claude Code a écrit le code.\nVoici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
       "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
       "facts": [
@@ -216,7 +216,7 @@
           "lines": [
             "Next.js, React, TypeScript",
             "Tailwind, CVA",
-            "Playwright, axe, Biome"
+            "Playwright, axe, Biome, GitHub Actions"
           ]
         }
       ],
@@ -226,7 +226,7 @@
           {
             "label": "Moi",
             "lead": "Je décide",
-            "detail": "Le but, les faits sur mes projets, le choix à chaque tour, les refus, la formulation finale."
+            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis uniquement le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
           },
           {
             "label": "Claude Code",
@@ -234,65 +234,51 @@
             "detail": "Le code, les variantes, les premiers jets des textes, les vérifications dans le navigateur."
           },
           {
-            "label": "Les contrôles",
+            "label": "Les tests automatiques",
             "lead": "Ils mesurent",
-            "detail": "Types, lint, parité des langues, code et styles morts, accessibilité, liens, débordements, clavier. Une seule commande."
+            "detail": "Types, langues, styles et code morts, accessibilité, liens, débordements, clavier. Une seule commande, relancée par GitHub à chaque modification."
           },
           {
-            "label": "Les relecteurs",
+            "label": "Des agents relecteurs",
             "lead": "Ils jugent",
-            "detail": "Trois agents qui n’ont pas écrit le code et ne voient que ce que leur rôle demande."
+            "detail": "Ils n’ont pas écrit le code qu’ils relisent, car un agent juge mal son propre travail. Chacun ne voit que ce que son rôle demande."
           }
         ]
       },
-      "technical": {
-        "title": "Les choix techniques",
+      "system": {
+        "title": "Un système qui tient",
+        "body": "Un agent écrit vite et se trompe avec assurance. Chaque règle du site est donc tenue par le code, pas par la mémoire de celui qui écrit. Pour les visiteurs : ni cookie ni bandeau, une mesure d’audience sans traçage, et une cible WCAG 2.2 AA.",
+        "guardLabel": "Garde-fou",
         "items": [
           {
-            "label": "Rendu",
-            "lead": "Des pages prêtes d’avance",
-            "detail": "Next.js génère le HTML à la construction du site. Astro suffirait ; Next.js est l’outil des équipes produit que je vise."
+            "title": "Le design system se défend seul",
+            "body": "Un agent invente volontiers une couleur ou une taille. Ici, une valeur hors des tokens n’existe pas.",
+            "guard": "Couleurs et tailles par défaut de Tailwind retirées. Un contrôle refuse l’hexadécimal et le CSS mort ; un composant absent de la page design system bloque la construction."
           },
           {
-            "label": "Système",
-            "lead": "Une classe hors système n’existe pas",
-            "detail": "Les couleurs, tailles et points de rupture par défaut de Tailwind sont retirés : une couleur passe par les tokens du design system."
+            "title": "Les textes ne cassent pas",
+            "body": "Deux langues, des centaines de textes : aucun ne doit manquer ni changer de nom en silence.",
+            "guard": "Les clés de traduction sont typées : une clé fausse est une erreur de compilation. Un contrôle compare le français et l’anglais."
           },
           {
-            "label": "Composants",
-            "lead": "Les variantes portent l’apparence",
-            "detail": "className ne sert qu’à placer. Un composant garde le même aspect partout."
+            "title": "Rien ne part sans preuve",
+            "body": "Un agent annonce « c’est fait » avant que ce soit vrai.",
+            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain au lecteur d’écran (pas encore fait). L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
           },
           {
-            "label": "Langues",
-            "lead": "Une adresse par langue",
-            "detail": "Ni cookie ni redirection. Une traduction absente arrête la construction."
-          },
-          {
-            "label": "Contrôles",
-            "lead": "Rien ne finit en échec",
-            "detail": "L’agent est renvoyé une fois au travail si les contrôles rapides échouent. GitHub refait tout à chaque envoi. axe ne voit qu’une partie des défauts."
+            "title": "Un bug vu une fois devient un test",
+            "body": "Les tests ne voient pas tout : l’œil trouve, le test empêche le retour.",
+            "guard": "Une grille qui rétrécissait les images, des mots de titre qui partaient tous ensemble, une animation trop rapide pour une machine lente : chacun a maintenant son test."
           }
         ]
       },
-      "rounds": {
-        "title": "Six tours",
+      "method": {
+        "title": "La méthode",
         "items": [
           {
-            "label": "28 novembre",
-            "title": "Trois directions",
-            "body": "Trois thèmes complets, sur le vrai texte, à choisir dans le navigateur. J’ai refusé le portrait détouré, un motif trop simple, un grain et des animations si discrets qu’on ne les voyait pas.",
-            "figures": [
-              {
-                "image": "directions",
-                "alt": "Deuxième des trois premières directions, sur fond sombre"
-              }
-            ]
-          },
-          {
-            "label": "28 novembre",
-            "title": "Des réglages séparés",
-            "body": "Mes retours portaient sur des morceaux de chaque direction. Le choix est devenu un panneau de réglages indépendants : police, palette, photo, présentation. J’ai pu garder la police de l’une et la composition d’une autre.",
+            "label": "Comparer",
+            "title": "Dans la vraie page, pas dans une maquette",
+            "body": "Les variantes sont construites sur le vrai texte, avec un panneau pour passer de l’une à l’autre. Mes retours portaient sur des morceaux de chaque piste : les réglages sont devenus indépendants, pour garder la police de l’une et la composition d’une autre.",
             "figures": [
               {
                 "image": "variants",
@@ -301,30 +287,9 @@
             ]
           },
           {
-            "label": "29 novembre",
-            "title": "Le message avant le nom",
-            "body": "Mon nom en géant n’apprenait rien à personne : la phrase est devenue le titre. J’ai refusé une présentation en chapitres qui bougeait partout. Pour le trait de navigation, j’ai proposé FLIP ; on en a gardé le principe, mesurer puis n’animer que transform.",
-            "figures": [
-              {
-                "image": "message",
-                "alt": "L’accueil avec trois métiers en titre, sur fond rose argile"
-              }
-            ]
-          },
-          {
-            "label": "30 novembre",
-            "title": "Le bon métier en premier",
-            "body": "« Design engineer » est passé devant. J’ai fait retirer un vocabulaire de prestataire, un titre qui promettait plus que le projet ne montrait, et une phrase qu’il fallait lire trois fois."
-          },
-          {
-            "label": "30 novembre",
-            "title": "Vérifier autrement",
-            "body": "Les erreurs passaient entre les mailles des tests. J’ai fait ajouter une commande de contrôle, puis des relecteurs séparés."
-          },
-          {
-            "label": "30 novembre",
-            "title": "Régler à l’œil",
-            "body": "J’ai gardé le relief du fond et demandé un panneau pour l’affiner moi-même : 25 réglages, de l’épaisseur des lignes à l’effet de la souris, et un bouton qui copie les valeurs. J’en ai changé 18. J’ai presque effacé les grandes formes, remonté le sommet et fait ressortir une ligne sur six. Les valeurs copiées sont devenues le code, puis le panneau a disparu.",
+            "label": "Régler",
+            "title": "À l’œil, puis dans le code",
+            "body": "Pour le relief du fond, j’ai demandé un panneau de 25 réglages, de l’épaisseur des lignes à l’effet de la souris. J’en ai changé 18. Les valeurs copiées sont devenues le code, puis le panneau a disparu.",
             "figures": [
               {
                 "image": "relief-panel",
@@ -342,78 +307,83 @@
                 "alt": "Relief plus aéré, sommet plus haut, une ligne sur six plus marquée"
               }
             ]
+          },
+          {
+            "label": "Choisir",
+            "title": "Sur pièce, détail par détail",
+            "body": "Les guillemets des citations, les accents des filets, l’animation d’un schéma : chaque détail qui compte passe par un petit panneau de variantes dans la page. Je choisis, le panneau disparaît, il ne reste que le choix."
           }
-        ],
-        "note": "Captures refaites depuis l’historique git."
+        ]
       },
-      "misses": {
-        "title": "Ce que les agents ont raté",
+      "reviewers": {
+        "title": "Relire autrement",
+        "body": "Des agents qui n’avaient pas écrit le site l’ont relu, chacun avec un seul rôle : l’un avec une grille tirée de mes refus, l’autre en comparant chaque phrase à mes notes de projet.",
         "items": [
           {
+            "label": "Direction artistique",
+            "lead": "12 défauts relevés",
+            "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
+          },
+          {
+            "label": "Faits",
+            "lead": "14 points à corriger",
+            "detail": "Dont deux phrases qui m’attribuaient le travail d’autres développeurs. Aucun test n’aurait pu les voir."
+          }
+        ],
+        "missesTitle": "Ce que les agents ont raté, et qui l’a vu",
+        "misses": [
+          {
             "label": "Vu par moi",
-            "body": "Un grain délavé : le filtre calculait dans le mauvais espace de couleur."
+            "body": "Un grain délavé : le filtre calculait dans le mauvais espace de couleur."
           },
           {
             "label": "Vu par moi",
-            "body": "Un titre posé sur la photo, illisible."
+            "body": "Une grille qui rétrécissait les images de toutes les études. Devenu un test."
           },
           {
             "label": "Vu par moi",
-            "body": "Un titre de section qui promettait plus que le projet ne montrait."
+            "body": "Des mots de titre censés arriver l’un après l’autre, qui partaient tous ensemble. Devenu un test."
           },
           {
             "label": "Vu par les tests",
             "body": "Un motif qui créait un défilement horizontal, invisible sur les captures."
           },
           {
-            "label": "Fausse alerte",
-            "body": "Un défaut de contraste annoncé à tort : l’outil ne sait pas lire un mode de fusion."
+            "label": "Vu par GitHub",
+            "body": "Des tests qui appuyaient sur une touche avant que la page soit prête, sur une machine plus lente."
           },
           {
             "label": "Vu par un relecteur",
-            "body": "« Seul développeur front » sur un projet où d’autres ont écrit du code."
+            "body": "« Seul développeur front » sur un projet où d’autres ont écrit du code."
           },
           {
             "label": "Vu par l’agent",
             "body": "Une phrase que j’avais validée, contredite par l’historique git avant sa publication."
-          }
-        ]
-      },
-      "reviewers": {
-        "title": "Des relecteurs qui n’ont pas écrit le code",
-        "body": "Un agent juge mal son propre travail. Une grille tirée de mes refus est allée à un agent qui découvrait le site. Un deuxième a joué un recruteur qui ne connaît que l’annonce. Un troisième a comparé chaque phrase à mes notes de projet.",
-        "items": [
-          {
-            "label": "Direction artistique",
-            "lead": "12 défauts relevés",
-            "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
           },
           {
-            "label": "Faits",
-            "lead": "14 points à corriger",
-            "detail": "Dont deux phrases qui m’attribuaient le travail d’autres développeurs. Aucun test n’aurait pu les voir."
-          },
-          {
-            "label": "Recruteur simulé",
-            "lead": "Il ne m’appelait pas",
-            "detail": "Trop de pages annoncées et pas écrites. Celle-ci en fait partie."
+            "label": "Fausse alerte",
+            "body": "Un défaut de contraste annoncé à tort : l’outil ne sait pas lire un mode de fusion."
           }
         ]
       },
       "limits": {
-        "title": "Où ça aide, où ça n’aide pas",
-        "helpsTitle": "Ça aide à",
+        "title": "Travailler avec des agents",
+        "helpsTitle": "Ils accélèrent",
+        "failsTitle": "Ils ne remplacent pas",
         "helps": [
-          "Comparer des variantes dans la vraie page, avec le vrai texte, au lieu de maquettes.",
-          "Tenir deux langues, nettoyer le code mort, écrire les tests.",
-          "Relire avec un œil neuf, si le relecteur n’a pas écrit ce qu’il relit."
+          "Les variantes, comparées dans la vraie page plutôt qu’en maquette.",
+          "Ce qui est long et sans surprise : deux langues, les tests, le nettoyage du code.",
+          "La relecture, si le relecteur n’a pas écrit ce qu’il relit."
         ],
-        "failsTitle": "Ça n’aide pas à",
         "fails": [
-          "Savoir ce qui est vrai sur moi : il faut une source écrite, et quelqu’un pour la contredire.",
-          "Juger son propre travail : la plupart des erreurs listées plus haut passaient les vérifications du moment.",
-          "S’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
+          "La vérité sur les faits : il faut une source écrite, et quelqu’un pour la contredire.",
+          "Le jugement sur leur propre travail : la plupart des erreurs ci-dessus passaient les vérifications du moment.",
+          "Savoir s’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
         ]
+      },
+      "team": {
+        "title": "En équipe",
+        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit."
       }
     },
     "cockpit": {
@@ -772,54 +742,82 @@
   },
   "DesignSystem": {
     "title": "Design system",
-    "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
+    "lede": "Les tokens et les composants de ce site.\nLa page lit sa feuille de style à la construction : ce qu’elle montre est ce que le site utilise, rien de plus.",
     "colors": {
       "title": "Couleurs",
-      "body": "Le crème, le pervenche et le marine, un corail pour le décor, le même plus soutenu pour les repères. Les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
-      "ratio": "{value} : 1",
+      "body": "Sept couleurs en OKLCH, et trois mélanges qui en dérivent. Les couleurs par défaut de Tailwind sont retirées et un contrôle refuse tout code hexadécimal : une couleur hors de cette liste ne passe pas. Les contrastes sont calculés à partir des tokens, pas recopiés.",
+      "uses": {
+        "cream": "Fond des sections claires",
+        "mist": "Fond des sections pervenche",
+        "ink": "Texte, titres, liens",
+        "muted": "Texte secondaire, étiquettes, relief",
+        "accent": "Décor : filets, flèches, points",
+        "signal": "Repère seul : section en cours, guillemets",
+        "ink-negative": "Nom dans l’en-tête, en différence avec la page",
+        "underline": "Soulignement des liens au repos",
+        "rule": "Filets et bordures",
+        "surface": "Fond d’attente des images, blocs de code"
+      },
+      "contrastTitle": "Contrastes, calculés",
+      "pair": "{front} sur {back}",
+      "ratio": "{value} : 1",
       "text": "Texte, WCAG AA",
       "graphic": "Repères graphiques, WCAG AA",
       "decoration": "Décor seulement, jamais de texte"
     },
     "type": {
       "title": "Typographie",
-      "body": "Fraunces pour les titres, Instrument Sans pour les textes, IBM Plex Sans Condensed pour les étiquettes. Les grandes tailles suivent la largeur de l’écran.",
-      "specimen": "Concevoir"
+      "body": "Trois familles, un rôle chacune : Fraunces pour les titres, Instrument Sans pour le texte, IBM Plex Sans Condensed pour les étiquettes. Onze tailles, dont huit suivent la largeur de l’écran avec clamp(), sans point de rupture.",
+      "titles": "Titres",
+      "text": "Texte et étiquettes",
+      "specimenTitle": "Concevoir et construire",
+      "specimenText": "Un paragraphe de texte courant, sur deux lignes si la colonne le demande."
     },
     "spacing": {
       "title": "Espacements",
-      "body": "Les distances qui grandissent avec l’écran. Les distances fixes prennent l’échelle de Tailwind."
+      "body": "Les distances entre blocs, entre sections et sur les bords grandissent avec l’écran, d’une taille minimale à une taille maximale. Les distances fixes, à l’intérieur des composants, gardent l’échelle de Tailwind."
     },
     "components": {
       "title": "Composants",
-      "body": "Chaque composant est montré avec les textes du site. La propriété className sert à le placer ; son aspect ne change que par ses variantes.",
-      "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin.",
+      "body": "Des primitives typées. Chacune expose des variantes, pas des classes : className ne sert qu’à la placer, son aspect reste le même partout. Un contrôle fait échouer la construction si un composant manque sur cette page.",
+      "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin. Les plus grands arrivent mot par mot et gardent leur texte entier pour les moteurs et les lecteurs d’écran.",
       "label": "Dates, rôles, légendes. Jamais pour une phrase.",
       "lede": "Premier paragraphe d’une section.",
-      "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran, et donne sa langue si ce n’est pas celle de la page.",
+      "textLink": "L’adresse décide : un lien interne garde la langue de la page ; un autre site s’ouvre dans un nouvel onglet, marqué d’une flèche et annoncé aux lecteurs d’écran.",
       "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
-      "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
+      "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie, dans trois directions.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne.",
-      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause. Le temps du chargement, un fond à peine teinté traversé d’une lueur tient la place."
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande.",
+      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
+    },
+    "examples": {
+      "section": "Titre de section",
+      "title": "Titre",
+      "item": "Intertitre",
+      "label": "Étiquette",
+      "lede": "Un premier paragraphe, plus grand que le texte courant.",
+      "internal": "Lien interne",
+      "external": "Lien vers un autre site",
+      "tooltip": "Complément",
+      "action": "Action principale",
+      "callout": "Un résultat mis en avant.",
+      "quote": "Une citation courte.",
+      "quoteLong": "Une citation plus longue, sur deux ou trois lignes : la grande taille, avec son guillemet en décor.",
+      "source": "Prénom Nom, fonction",
+      "lead": "Texte principal",
+      "detail": "Un détail, sur une ou deux lignes.",
+      "row": "Une ligne de texte, avec son étiquette."
     },
     "motion": {
       "title": "Mouvement",
+      "curves": "Courbes",
+      "durations": "Durées",
+      "body": "Deux courbes : ce qui entre part vite et se pose, ce qui se déplace accélère puis freine. Quatre durées, selon la taille du mouvement, et un écart de 0,12 s entre ce qui arrive ensemble.",
       "items": [
-        {
-          "label": "Courbes",
-          "lead": "Deux courbes, quatre durées",
-          "detail": "Ce qui entre part vite et se pose ; ce qui se déplace accélère puis freine. La durée suit la taille du mouvement, de 0,3 à 1,5 s."
-        },
-        {
-          "label": "Traits glissants",
-          "lead": "Seul transform est animé",
-          "detail": "Le lien est mesuré une fois par changement ; le déplacement ne recalcule pas la mise en page."
-        },
         {
           "label": "Apparitions",
           "lead": "Une fois, à l’arrivée à l’écran",
-          "detail": "Un observateur marque chaque bloc quand il entre ; le CSS le fait glisser. Les blocs qui arrivent ensemble se suivent. Sans JavaScript, le texte est simplement là."
+          "detail": "Un observateur marque chaque bloc quand il entre ; le CSS le fait glisser. Sans JavaScript, le texte est simplement là."
         },
         {
           "label": "Mouvement réduit",

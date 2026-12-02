@@ -1,0 +1,50 @@
+/* Demonstrations of the motion tokens on the design system page, switched on
+   and off by <MotionLoop>. */
+@layer components {
+  /* A dot crossing its track and back: the curve alone changes. */
+  .motion-curve {
+    @apply relative h-2;
+
+    &::before {
+      content: "";
+      @apply absolute top-0 left-0 size-2 rounded-full bg-accent;
+      transition: left var(--duration-xl) var(--demo-ease);
+    }
+  }
+
+  [data-on="true"] .motion-curve::before {
+    left: calc(100% - 0.5rem);
+  }
+
+  /* A ring drawn, held, then emptied, at the same pace: the duration alone
+     changes. */
+  .motion-ring {
+    rotate: -90deg;
+
+    circle {
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .track {
+      stroke: var(--color-rule);
+    }
+
+    .progress {
+      stroke: var(--color-accent);
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset var(--demo-duration) var(--ease-out);
+    }
+  }
+
+  [data-on="true"] .motion-ring .progress {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-ring .progress {
+      stroke-dashoffset: 0;
+    }
+  }
+}
