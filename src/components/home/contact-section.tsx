@@ -51,7 +51,7 @@ export function ContactSection() {
         <li className="ml-auto">
           <TextLink
             href={LEGAL.path}
-            className="text-sm text-muted hover:text-ink hover:underline"
+            className="text-xs text-muted hover:text-ink hover:underline"
           >
             {t("links.legal")}
           </TextLink>
