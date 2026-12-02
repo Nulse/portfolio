@@ -10,7 +10,7 @@
       content: "\201C";
       @apply pointer-events-none absolute -top-[0.26em] -left-[0.1em] -z-1 font-display leading-none font-light;
       /* The mark is a small glyph: a large size gives it its height. */
-      font-size: 10em;
+      font-size: 9em;
       font-variation-settings:
         "SOFT" 100,
         "WONK" 0,
