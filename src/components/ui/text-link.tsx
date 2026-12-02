@@ -34,8 +34,8 @@ export function TextLink({
         rel="noopener noreferrer"
       >
         {children}
-        {/* Sized by the text around it, and pushed outwards on hover. */}
-        <span className="ml-[0.15em] inline-block size-[0.7em] align-[0.02em] text-muted transition-transform duration-500 ease-soft *:size-full [a:is(:hover,:focus-visible)_&]:translate-x-px [a:is(:hover,:focus-visible)_&]:-translate-y-px">
+        {/* Sized by the text around it. */}
+        <span className="ml-[0.25em] inline-block size-[0.9em] align-[-0.12em] text-muted *:size-full">
           <ExternalIcon />
         </span>
         <span className="sr-only"> {t("newTab")} </span>
