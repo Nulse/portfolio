@@ -398,13 +398,15 @@ test.describe("with motion", () => {
     expect(words).toEqual(["0s", "0.06s"]);
 
     await page.goto("/archie", { waitUntil: "networkidle" });
-    const delays = await page
-      .locator(".drawn-rule[data-revealed]")
-      .evaluateAll((nodes) =>
-        nodes.map((node) =>
-          getComputedStyle(node).getPropertyValue("--reveal-delay"),
-        ),
-      );
+    // Below the lede: they come in once scrolled to.
+    await page.locator(".drawn-rule").last().scrollIntoViewIfNeeded();
+    const accents = page.locator(".drawn-rule[data-revealed]");
+    await expect(accents).toHaveCount(4);
+    const delays = await accents.evaluateAll((nodes) =>
+      nodes.map((node) =>
+        getComputedStyle(node).getPropertyValue("--reveal-delay"),
+      ),
+    );
     expect(delays).toHaveLength(4);
     expect(new Set(delays).size).toBe(4);
   });

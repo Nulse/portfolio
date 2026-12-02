@@ -555,8 +555,8 @@
     "designSystem": "The design system of this site",
     "archie": {
       "title": "Archie",
-      "description": "Archie case study, Paris La Défense: colours per event, GSAP animations, accessibility up from 44.4% to 69.8% between two RGAA audits.",
-      "lede": "A heavily animated events app, put through an accessibility audit. I was in sole charge of the visual layer, performance and accessibility, so making all three work together was my job.",
+      "description": "Archie case study, Paris La Défense: a colour system per event, animations that pass the audit, accessibility from 44.4% to 69.8% against a 50% target.",
+      "lede": "An events app for a public body, put through an accessibility audit. I was alone on the visual layer, performance and accessibility: it was up to me to make the three hold together.",
       "summary": "Events app for Paris La Défense",
       "date": "Launched in May 2024, in less than three months",
       "links": {
@@ -604,7 +604,7 @@
           {
             "label": "Colours",
             "title": "Three colours per event",
-            "body": "Each event comes with its own poster. I built the system on three colours that change from page to page: a main one, a second one and a dark one. The content blocks read those three variables instead of hard-coded colours.",
+            "body": "Each event comes with its own poster. Rather than design every page, I built a system of three colours, main, secondary and dark, that each event redefines. Components read these colours: a new event takes on its identity without a line of code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -620,8 +620,8 @@
           },
           {
             "label": "Motion",
-            "title": "Animate only for those who want it",
-            "body": "Three stripes rise when the home page opens, the navigation drops in, the poster settles. A month before launch, I reworked these animations so that they only exist if the visitor has not asked for less motion. Without them, nothing waits to appear. I also started the stripes earlier and took the events grid out of the animation, to make loading lighter.",
+            "title": "Animations that pass the audit",
+            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. They cost nothing in accessibility or performance.",
             "figures": [
               {
                 "image": "motion",
@@ -633,7 +633,7 @@
           {
             "label": "Navigation",
             "title": "The same cue, seen or heard",
-            "body": "On an event page, a line slides from link to link as sections come into view. With reduced motion, it changes place without sliding. In my first version, only the styles knew which section was current. I fixed that with aria-current: a screen reader can announce the section the line points to.",
+            "body": "On an event page, a line follows the section in view. It is backed by aria-current: a screen reader announces the section the line points to.",
             "figures": [
               {
                 "image": "anchors",
@@ -651,7 +651,7 @@
       },
       "scores": {
         "title": "Measured in 2024",
-        "body": "Lighthouse scores of the home page, published by Unflux in the year of the launch. The 100 for accessibility comes from automated tests, which only see part of the criteria: the audit went further.",
+        "body": "Lighthouse scores of the home page in 2024. The 100 in accessibility comes from automated tests; the audit went further.",
         "items": [
           {
             "label": "Performance",
@@ -679,7 +679,7 @@
           {
             "label": "Overall rate",
             "lead": "From 44.4% to 69.8%",
-            "detail": "Share of applicable criteria that are met, between the two audits. Declared status: partially compliant."
+            "detail": "The client’s target was 50%. Share of the applicable criteria met. Declared status: partially compliant."
           },
           {
             "label": "Average per page",
@@ -694,22 +694,22 @@
         ]
       },
       "lasting": {
-        "title": "Making the fixes last",
+        "title": "Accessibility does not stop at the code",
         "items": [
           {
-            "label": "The problem",
-            "lead": "A site that changes with every event",
-            "detail": "The first report was mostly about content: images, iframes. Every event brings more of it."
+            "label": "Upstream",
+            "lead": "Rules written with the client",
+            "detail": "I took part in drawing up an accessibility matrix and an eco-design (RGESN) matrix with them."
           },
           {
-            "label": "The fix",
-            "lead": "The content already online",
-            "detail": "I corrected what the audit had pointed out."
+            "label": "The finding",
+            "lead": "Content, more than code",
+            "detail": "The first report was mostly about content, images and iframes, and every event brings new ones."
           },
           {
-            "label": "What follows",
-            "lead": "Recommendations for what comes next",
-            "detail": "Given to the Paris La Défense team as the project went on, so that a new page starts out right."
+            "label": "The response",
+            "lead": "Fix, then guide",
+            "detail": "I fixed the content the audit flagged, then guided the Paris La Défense team throughout the project, so that a new page starts on the right footing."
           }
         ]
       },

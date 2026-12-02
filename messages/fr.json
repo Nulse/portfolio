@@ -555,8 +555,8 @@
     "designSystem": "Le design system du site",
     "archie": {
       "title": "Archie",
-      "description": "Étude de cas Archie, Paris La Défense : couleurs par événement, animations GSAP, accessibilité passée de 44,4 % à 69,8 % entre deux audits RGAA.",
-      "lede": "Une application d’événements très animée, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "description": "Étude de cas Archie, Paris La Défense : un système de couleurs par événement, des animations qui passent l’audit, accessibilité de 44,4 % à 69,8 % pour un objectif de 50 %.",
+      "lede": "Une application d’événements pour un établissement public, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
       "summary": "Application d’événements pour Paris La Défense",
       "date": "Lancée en mai 2024, en moins de trois mois",
       "links": {
@@ -604,7 +604,7 @@
           {
             "label": "Couleurs",
             "title": "Trois couleurs par événement",
-            "body": "Chaque événement arrive avec sa propre affiche. J’ai bâti le système sur trois couleurs qui changent d’une page à l’autre : une principale, une secondaire, une foncée. Les blocs de contenu lisent ces trois variables au lieu de couleurs écrites en dur.",
+            "body": "Chaque événement arrive avec sa propre affiche. Plutôt que de dessiner chaque page, j’ai bâti un système de trois couleurs, principale, secondaire et foncée, que chaque événement redéfinit. Les composants lisent ces couleurs : un nouvel événement prend son identité sans une ligne de code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -620,8 +620,8 @@
           },
           {
             "label": "Mouvement",
-            "title": "Animer seulement pour qui le veut",
-            "body": "Trois bandes montent à l’ouverture de l’accueil, la navigation descend, l’affiche se pose. Un mois avant le lancement, j’ai repris ces animations pour qu’elles n’existent que si le visiteur n’a pas demandé à les réduire. Sans elles, rien n’attend pour s’afficher. J’ai aussi avancé le départ des bandes et sorti la grille d’événements de l’animation, pour alléger le chargement.",
+            "title": "Des animations qui passent l’audit",
+            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Elles ne coûtent rien à l’accessibilité ni à la performance.",
             "figures": [
               {
                 "image": "motion",
@@ -633,7 +633,7 @@
           {
             "label": "Navigation",
             "title": "Le même repère, vu ou entendu",
-            "body": "Sur une page d’événement, un trait glisse d’un lien à l’autre selon la section affichée. Avec les animations réduites, il change de place sans glisser. Dans ma première version, la section en cours n’était connue que du style. Je l’ai corrigé avec aria-current : un lecteur d’écran peut annoncer la section que le trait montre.",
+            "body": "Sur une page d’événement, un trait suit la section affichée. Il est doublé d’aria-current : un lecteur d’écran annonce la section que le trait montre.",
             "figures": [
               {
                 "image": "anchors",
@@ -651,7 +651,7 @@
       },
       "scores": {
         "title": "Les mesures de 2024",
-        "body": "Scores Lighthouse de l’accueil, publiés par Unflux l’année du lancement. Le 100 en accessibilité vient de tests automatiques, qui ne voient qu’une partie des critères : l’audit est allé plus loin.",
+        "body": "Scores Lighthouse de l’accueil en 2024. Le 100 en accessibilité vient de tests automatiques ; l’audit, lui, est allé plus loin.",
         "items": [
           {
             "label": "Performance",
@@ -679,7 +679,7 @@
           {
             "label": "Taux global",
             "lead": "De 44,4 % à 69,8 %",
-            "detail": "Part des critères respectés parmi ceux qui s’appliquent, entre les deux audits. Statut déclaré : partiellement conforme."
+            "detail": "L’objectif du client était 50 %. Part des critères respectés parmi ceux qui s’appliquent. Statut déclaré : partiellement conforme."
           },
           {
             "label": "Moyenne par page",
@@ -694,22 +694,22 @@
         ]
       },
       "lasting": {
-        "title": "Faire durer les corrections",
+        "title": "L’accessibilité ne s’arrête pas au code",
         "items": [
           {
-            "label": "Le problème",
-            "lead": "Un site qui change à chaque événement",
-            "detail": "Le premier rapport portait surtout sur les contenus : images, iframes. Chaque événement en apporte de nouveaux."
+            "label": "En amont",
+            "lead": "Des règles écrites avec le client",
+            "detail": "J’ai participé à formaliser avec lui une matrice d’accessibilité et une matrice d’écoconception (RGESN)."
           },
           {
-            "label": "La correction",
-            "lead": "Les contenus déjà en ligne",
-            "detail": "J’ai repris ceux que l’audit avait relevés."
+            "label": "Le constat",
+            "lead": "Les contenus, plus que le code",
+            "detail": "Le premier rapport portait surtout sur les contenus, images et iframes, et chaque événement en apporte de nouveaux."
           },
           {
-            "label": "La suite",
-            "lead": "Des recommandations pour les prochains",
-            "detail": "Données à l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
+            "label": "La réponse",
+            "lead": "Corriger, puis accompagner",
+            "detail": "J’ai corrigé les contenus relevés, puis accompagné l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
           }
         ]
       },
