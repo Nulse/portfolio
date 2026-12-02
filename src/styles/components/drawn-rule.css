@@ -1,0 +1,20 @@
+/* Top rule of a column: its accent is drawn from the left the first time the
+   column comes into view. Marked by <Reveals>, like .reveal. */
+@layer components {
+  .drawn-rule {
+    @apply relative border-t border-rule;
+
+    &::before {
+      content: "";
+      @apply absolute -top-[1.5px] left-0 h-0.5 w-[18px] origin-left bg-accent;
+      transition: scale var(--duration-lg) var(--ease-out)
+        var(--reveal-delay, 0s);
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .drawn-rule:not([data-revealed])::before {
+      scale: 0 1;
+    }
+  }
+}

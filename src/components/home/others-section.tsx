@@ -29,7 +29,7 @@ export function OthersSection() {
       tone={2}
       className="grid gap-fluid-md py-section"
     >
-      <Heading as="h2" size="section" id="others-title" className="reveal">
+      <Heading as="h2" size="section" id="others-title">
         {t("others.title")}
       </Heading>
       <OtherProjects projects={projects} placeholder={t("steps.placeholder")} />

@@ -24,7 +24,7 @@ export function Hero() {
           <span className="mx-[0.25em] font-bold text-accent">·</span>{" "}
           {t("roleFront")}
         </h1>
-        <p className="animate-rise [animation-delay:0.12s]">
+        <p className="animate-rise [animation-delay:var(--stagger)]">
           <span className="display block text-4xl text-balance">
             {t.rich("taglineLead", {
               line: () => <br className="max-lg:hidden" />,
@@ -34,7 +34,7 @@ export function Hero() {
             {t("taglineTail")}
           </span>
         </p>
-        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-14 gap-y-4 font-medium [animation-delay:0.24s]">
+        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-14 gap-y-4 font-medium [animation-delay:calc(var(--stagger)*2)]">
           <ActionLink href="#projects" direction="down">
             {t("ctaProjects")}
           </ActionLink>

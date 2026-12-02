@@ -23,7 +23,7 @@
   body {
     @apply bg-page font-sans text-base antialiased;
     text-rendering: optimizeLegibility;
-    transition: background-color 1.4s var(--ease-soft);
+    transition: background-color var(--duration-xl) var(--ease-out);
   }
 
   /* Paper grain, drawn by an SVG turbulence filter: no bitmap. Grayscale

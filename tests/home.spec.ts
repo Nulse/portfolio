@@ -115,6 +115,9 @@ test("each page tells its addresses and has a link preview", async ({
     expect(await read('link[hreflang="fr"]', "href")).toBe(french);
     expect(await read('link[hreflang="en"]', "href")).toBe(english);
     expect(await read('link[hreflang="x-default"]', "href")).toBe(english);
+    expect(await read('meta[name="author"]', "content")).toBe(
+      "Aurélien Ravier",
+    );
     expect(await read('meta[property="og:title"]', "content")).toContain(
       "Aurélien Ravier",
     );
@@ -132,17 +135,31 @@ test("search engines stay out before the launch, and of unlisted pages", async (
   await page.goto("/");
   const isOpen = process.env.SITE_INDEXED === "true";
   await expect(robots).toHaveAttribute("content", isOpen ? "index" : "noindex");
-  for (const path of ["/cockpit-medical", "/legal"]) {
-    await page.goto(path);
-    await expect(robots).toHaveAttribute("content", "noindex");
-  }
+  await page.goto("/legal");
+  await expect(robots).toHaveAttribute("content", "noindex");
 
   expect(await (await request.get("/robots.txt")).text()).toContain(
     "https://ravier.dev/sitemap.xml",
   );
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("<loc>https://ravier.dev/en/archie</loc>");
-  expect(sitemap).not.toMatch(/cockpit|legal/);
+  expect(sitemap).toContain("<loc>https://ravier.dev/cockpit-medical</loc>");
+  expect(sitemap).not.toContain("legal");
+});
+
+test("the sections of a study keep the full width", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/archie", "/cockpit-medical", "/agents"]) {
+    await page.goto(path);
+    const columns = await page
+      .locator("main section[aria-labelledby]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => getComputedStyle(node).gridTemplateColumns),
+      );
+    for (const value of columns) {
+      expect(value.split(" "), path).toHaveLength(1);
+    }
+  }
 });
 
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
@@ -294,8 +311,10 @@ test("a study leads to the next one", async ({ page }) => {
     .getByRole("navigation", { name: "Étude suivante" })
     .getByRole("link")
     .click();
-  await expect(page).toHaveURL(/\/agents$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
+  await expect(page).toHaveURL(/\/cockpit-medical$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Cockpit Medical",
+  );
 });
 
 test("the language of a link shows with the keyboard and Escape hides it", async ({
@@ -330,4 +349,63 @@ test("the scores count up to their value when they come into view", async ({
   expect(await read()).toEqual(["0", "0", "0", "0"]);
   await page.locator(".count-number").first().scrollIntoViewIfNeeded();
   await expect.poll(read).toEqual(["100", "100", "96", "100"]);
+});
+
+test.describe("without JavaScript, as a search engine reads the HTML", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("a heading split into words reads as its whole text", async ({
+    page,
+  }) => {
+    let count = 0;
+    for (const { path } of PAGES) {
+      await page.goto(path);
+      const headings = await page
+        .locator(":is(.words, .words-now)")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => ({
+            text: (node.textContent ?? "").replace(/\s+/g, " ").trim(),
+            name: node.getAttribute("aria-label"),
+          })),
+        );
+      for (const { text, name } of headings) {
+        expect(text, path).toBe(name);
+      }
+      count += headings.length;
+    }
+    expect(count).toBeGreaterThan(10);
+  });
+});
+
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("blocks slide in once, titles word by word, and the accents of a study draw in turn", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const block = page.locator("#contact .reveal").first();
+    await expect(block).not.toHaveAttribute("data-revealed");
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toHaveAttribute("data-revealed", "");
+    await expect(block).toHaveCSS("opacity", "1");
+
+    const words = await page
+      .locator("#contact-title .word")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => getComputedStyle(node).transitionDelay),
+      );
+    expect(words).toEqual(["0s", "0.06s"]);
+
+    await page.goto("/archie", { waitUntil: "networkidle" });
+    const delays = await page
+      .locator(".drawn-rule[data-revealed]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) =>
+          getComputedStyle(node).getPropertyValue("--reveal-delay"),
+        ),
+      );
+    expect(delays).toHaveLength(4);
+    expect(new Set(delays).size).toBe(4);
+  });
 });

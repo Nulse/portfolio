@@ -24,8 +24,8 @@
   @media (scripting: enabled) {
     .picture {
       transition:
-        opacity 0.7s var(--ease-soft),
-        scale 1.2s var(--ease-soft);
+        opacity var(--duration-md) var(--ease-out),
+        scale var(--duration-lg) var(--ease-out);
 
       &[data-loaded="false"] {
         opacity: 0;

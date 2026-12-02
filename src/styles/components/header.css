@@ -8,7 +8,7 @@
 
     svg {
       rotate: 180deg;
-      transition: translate 0.5s var(--ease-soft);
+      transition: translate var(--duration-md) var(--ease-out);
     }
 
     &:is(:hover, :focus-visible) svg {
@@ -69,8 +69,8 @@
     .site-language {
       @apply glass grid size-12 place-items-center rounded-full;
       transition:
-        background-color 1.4s var(--ease-soft),
-        box-shadow 0.5s var(--ease-soft);
+        background-color var(--duration-xl) var(--ease-out),
+        box-shadow var(--duration-md) var(--ease-out);
 
       &:is(:hover, :focus-visible) {
         --glass-opacity: 92%;

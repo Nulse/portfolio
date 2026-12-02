@@ -3,8 +3,8 @@
     opacity: 0;
     scale: 0.92;
     transition:
-      opacity 0.35s var(--ease-soft),
-      scale 0.5s var(--ease-soft);
+      opacity var(--duration-sm) var(--ease-out),
+      scale var(--duration-md) var(--ease-out);
 
     &[data-visible="true"] {
       opacity: 1;

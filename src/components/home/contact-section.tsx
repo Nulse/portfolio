@@ -19,7 +19,7 @@ export function ContactSection() {
       className="relative isolate grid gap-8 py-section"
     >
       <MotifField className="motif motif-side" seed={4} />
-      <Heading as="h2" size="section" id="contact-title" className="reveal">
+      <Heading as="h2" size="section" id="contact-title">
         {t("contact.title")}
       </Heading>
       <Lede className="reveal whitespace-pre-line lg:max-w-[29ch]">
@@ -51,7 +51,7 @@ export function ContactSection() {
         <li className="ml-auto">
           <TextLink
             href={LEGAL.path}
-            className="text-sm text-muted hover:text-ink hover:underline"
+            className="text-xs text-muted hover:text-ink hover:underline"
           >
             {t("links.legal")}
           </TextLink>

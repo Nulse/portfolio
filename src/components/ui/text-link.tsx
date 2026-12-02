@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { ExternalIcon } from "@/components/icons";
 import { Tooltip } from "@/components/ui/tooltip";
 import { Link } from "@/i18n/navigation";
 import type { ExternalLink } from "@/lib/site";
@@ -11,7 +12,7 @@ type TextLinkProps = {
 };
 
 // Underlined link. The address decides the rest: another site opens a new tab,
-// announced to screen readers, and says so when it is in another language; a path
+// marked by an arrow and announced to screen readers, and says so when it is in another language; a path
 // goes through the router and keeps the language; an anchor or an email is a
 // plain link.
 export function TextLink({
@@ -33,6 +34,10 @@ export function TextLink({
         rel="noopener noreferrer"
       >
         {children}
+        {/* Sized by the text around it, its middle at half the cap height. */}
+        <span className="ml-[0.25em] inline-block size-[0.9em] align-[calc(0.5cap-0.45em)] text-muted *:size-full">
+          <ExternalIcon />
+        </span>
         <span className="sr-only"> {t("newTab")} </span>
         {isForeign && <Tooltip>{t("otherLanguage")}</Tooltip>}
       </a>

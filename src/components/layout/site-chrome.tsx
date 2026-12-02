@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { LanguageBanner } from "@/components/layout/language-banner";
+import { Reveals } from "@/components/layout/reveals";
 import { SectionTones } from "@/components/layout/section-tones";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getPathname } from "@/i18n/navigation";
@@ -65,6 +66,7 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
       />
       <main id="content">
         <SectionTones />
+        <Reveals />
         {children}
       </main>
     </>

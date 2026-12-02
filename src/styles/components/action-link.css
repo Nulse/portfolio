@@ -24,7 +24,7 @@
       --arrow-leave: 3rem;
       @apply absolute inset-0 m-auto;
       transform: translateX(calc(var(--arrow-enter) + var(--arrow-leave)));
-      transition: --arrow-leave 0.6s var(--ease-soft);
+      transition: --arrow-leave var(--duration-md) var(--ease-out);
     }
 
     svg:first-child {
@@ -35,6 +35,6 @@
   .action-link:is(:hover, :focus-visible) .action-mark svg {
     --arrow-enter: 3rem;
     --arrow-leave: 0px;
-    transition: --arrow-enter 0.6s var(--ease-soft);
+    transition: --arrow-enter var(--duration-md) var(--ease-out);
   }
 }
