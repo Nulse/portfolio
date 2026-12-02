@@ -1,15 +1,22 @@
-/* A large quote: its marks in the ink of the text, and one large mark in the
-   accent in its corner, behind the first line, as decoration. The curly mark
-   in both languages: a guillemet sits on the x-height and reads too small. */
+/* A large quote: its marks in the ink of the text, and one large mark drawn
+   in outline in its corner, as decoration. The curly mark in both languages:
+   a guillemet sits on the x-height and reads too small at this size. Fraunces
+   without its wonky forms, softened: rounder at this size. */
 @layer components {
   .quote-lg {
     @apply relative isolate;
 
     &::before {
       content: "\201C";
-      @apply pointer-events-none absolute -top-[0.2em] -left-3 -z-1 font-display leading-none text-accent opacity-25;
+      @apply pointer-events-none absolute -top-[0.26em] -left-[0.1em] -z-1 font-display leading-none font-light;
       /* The mark is a small glyph: a large size gives it its height. */
       font-size: 10em;
+      font-variation-settings:
+        "SOFT" 100,
+        "WONK" 0,
+        "opsz" 144;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--color-accent);
     }
   }
 }
