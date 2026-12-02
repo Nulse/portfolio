@@ -35,47 +35,42 @@
     },
     "steps": {
       "title": "How I work",
-      "intro": "Understand, design, build, verify. For each step, recent projects from my years at Unflux, a web agency.",
-      "alsoLabel": "Also:",
+      "intro": "Understand, design, build, verify: the four stages of my work, each shown by one project.",
+      "context": "The projects below were done at an agency, Unflux, before I started working with AI agents.",
       "creditLabel": "With:",
       "understand": {
         "label": "Understand a domain",
+        "claim": "Learn the work of the people who will use the interface, before the first mockup.",
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
-        "body": "SPAF tracked sick leave, disability and payroll filings with its client companies through letters and spreadsheets. I learned how that work is done in workshops with its head of digital operations and a case manager. I then supervised the wireframes and mockups, which a freelance designer developed, and designed what each role is allowed to see.",
-        "also": "build part of the visual layer in Next.js (tables, badges, combobox), delivered in June 2026.",
-        "credit": "the CTO for the API, authentication and permissions."
+        "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings. In workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
+        "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions."
       },
       "design": {
         "label": "Design",
+        "claim": "Keep what matters, and remove the superfluous rather than add complexity.",
         "project": "Cockpit Medical",
         "alt": "Cockpit Medical screens tilted on a plum background",
         "meta": "AstraZeneca France · 2024",
-        "body": "The brief: “a coat of paint” on the Power BI dashboards of AstraZeneca’s Medical Data Intelligence team. I learned the domain with the experts, and how its users work with it on a tablet, in front of doctors. I proposed rethinking the navigation, the filters and the information hierarchy as well, within the limits of Power BI. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
-        "also": "understand a domain, through workshops with the experts.",
+        "body": "The brief: “a coat of paint” on AstraZeneca’s Power BI dashboards. I proposed rethinking the navigation, the filters and the information hierarchy as well, within the limits of Power BI. The redesign was delivered with a design system precise enough that the developers had nothing to guess.",
         "quote": "It’s beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
         "quoteSource": "The client, AstraZeneca France, December 2024 (translated from French)"
       },
       "build": {
         "label": "Build",
+        "claim": "An interface that lasts: it evolves without everything breaking.",
         "project": "Ligier configurator",
-        "meta": "Online sales · 2023, theme updated in 2026",
-        "body": "Configure a microcar, pick a dealer on a map, pay a deposit, follow the order. One codebase serves 18 countries and about 30 languages. On mockups by the Lonsdale agency, I wrote almost all the styles and nearly half of the components, then moved the theme to the new brand colours in 2026.",
+        "meta": "E-commerce · 2023",
+        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages. On Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. In 2026, the brand changed colours: the theme followed, without touching the components.",
         "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
-        "linkLabel": "See the live configurator",
-        "villa": {
-          "project": "Villa Beausoleil",
-          "meta": "Scroll-driven story site · 2026 · never released",
-          "body": "Art direction, narrative concept, GSAP animations and the front end of the home page. I also gave the copywriter directions so the text would follow the animations. The site was never released; the video is recorded from my local copy.",
-          "also": "design, from the concept to the art direction."
-        }
+        "linkLabel": "See the live configurator"
       },
       "verify": {
         "label": "Verify",
+        "claim": "Put the work in front of outside eyes, and hold the result.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "An events app for a public body, audited against the RGAA (the French WCAG-based standard) by an independent firm. In sole charge of the visual layer, performance and accessibility, on Clint Agency’s art direction, I designed animations that pass the audit. The first report was mostly about content: I fixed it and guided the client’s team. The client aimed for 50% compliance; the overall rate went from 44.4% to 69.8%, and the site is declared partially compliant.",
-        "also": "build the GSAP animations and a colour system that each event redefines.",
+        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm. In sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance: the site reaches 69.8%.",
         "credit": "Clint Agency for the art direction, the CTO and the Unflux team for the architecture, the back end and part of the components.",
         "linkLabel": "Read the accessibility statement",
         "images": {
@@ -103,6 +98,11 @@
     },
     "others": {
       "title": "Other projects",
+      "villa": {
+        "project": "Villa Beausoleil",
+        "meta": "Animated storytelling site · 2026 · stopped before launch",
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page. So that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together."
+      },
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",

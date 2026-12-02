@@ -33,36 +33,37 @@ export function StepsSection() {
           {t("title")}
         </Heading>
         <Lede className="reveal">{t("intro")}</Lede>
+        <p className="reveal max-w-[52ch] text-pretty">{t("context")}</p>
       </header>
 
       <div className="page-grid">
         <StepsRail items={items} label={t("navLabel")} className="col-span-3" />
         {/* Nine columns are left beside the rail. */}
         <div className="col-span-full lg:col-start-4 lg:[--columns:9]">
-          <Step id="understand" label={t("understand.label")}>
+          <Step
+            id="understand"
+            label={t("understand.label")}
+            claim={t("understand.claim")}
+          >
             <Project
               title={t("understand.project")}
               meta={t("understand.meta")}
               visual={placeholder}
               notes={
-                <>
-                  <Note label={t("alsoLabel")}>{t("understand.also")}</Note>
-                  <Note label={t("creditLabel")}>{t("understand.credit")}</Note>
-                </>
+                <Note label={t("creditLabel")}>{t("understand.credit")}</Note>
               }
             >
               <p>{t("understand.body")}</p>
             </Project>
           </Step>
 
-          <Step id="design" label={t("design.label")}>
+          <Step id="design" label={t("design.label")} claim={t("design.claim")}>
             <Project
               title={t("design.project")}
               meta={t("design.meta")}
               visual={
                 <Gallery items={[{ media: cockpit, alt: t("design.alt") }]} />
               }
-              notes={<Note label={t("alsoLabel")}>{t("design.also")}</Note>}
             >
               <p>{t("design.body")}</p>
               <Quote source={t("design.quoteSource")}>
@@ -76,7 +77,7 @@ export function StepsSection() {
             </Project>
           </Step>
 
-          <Step id="build" label={t("build.label")}>
+          <Step id="build" label={t("build.label")} claim={t("build.claim")}>
             <Project
               title={t("build.project")}
               meta={t("build.meta")}
@@ -88,29 +89,14 @@ export function StepsSection() {
                 <TextLink href={LINKS.ligier}>{t("build.linkLabel")}</TextLink>
               </LinkGroup>
             </Project>
-            <Project
-              title={t("build.villa.project")}
-              meta={t("build.villa.meta")}
-              visual={placeholder}
-              notes={
-                <Note label={t("alsoLabel")}>{t("build.villa.also")}</Note>
-              }
-            >
-              <p>{t("build.villa.body")}</p>
-            </Project>
           </Step>
 
-          <Step id="verify" label={t("verify.label")}>
+          <Step id="verify" label={t("verify.label")} claim={t("verify.claim")}>
             <Project
               title={t("verify.project")}
               meta={t("verify.meta")}
               visual={<ArchieBento />}
-              notes={
-                <>
-                  <Note label={t("alsoLabel")}>{t("verify.also")}</Note>
-                  <Note label={t("creditLabel")}>{t("verify.credit")}</Note>
-                </>
-              }
+              notes={<Note label={t("creditLabel")}>{t("verify.credit")}</Note>}
             >
               <p>{t("verify.body")}</p>
               <LinkGroup>

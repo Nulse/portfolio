@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 
 // Each project with the steps it covers.
 const PROJECTS = [
+  { key: "villa", steps: ["design", "build"] },
   { key: "lusset", steps: ["design", "build"] },
   { key: "centreSud", steps: ["build"] },
 ] as const;

@@ -35,47 +35,42 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier. Pour chaque étape, des projets récents menés en agence, chez Unflux.",
-      "alsoLabel": "Aussi :",
+      "intro": "Comprendre, concevoir, construire, vérifier : les quatre temps de mon métier, chacun montré par un projet.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux, avant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
+        "claim": "Apprendre le métier de ceux qui utiliseront l’interface, avant la première maquette.",
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
-        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l’invalidité et les déclarations sociales par courrier et par tableurs. J’ai appris ce métier en ateliers, avec son responsable des opérations numériques et un gestionnaire. J’ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
-        "also": "construire une partie de la couche visuelle en Next.js (tableaux, badges, combobox), livrée en juin 2026.",
-        "credit": "le CTO pour l’API, l’authentification et les droits."
+        "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales. En ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
+        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits."
       },
       "design": {
         "label": "Concevoir",
+        "claim": "Garder l’essentiel, et retirer le superflu plutôt qu’ajouter de la complexité.",
         "project": "Cockpit Medical",
         "alt": "Écrans de Cockpit Medical inclinés sur fond prune",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence d’AstraZeneca. J’ai appris le métier avec les experts, et comment ses utilisateurs s’en servent sur tablette, face aux médecins. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
-        "also": "comprendre un métier, au fil des ateliers avec les experts.",
+        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI d’AstraZeneca. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. La refonte a été livrée avec un design system assez précis pour que les développeurs n’aient rien à deviner.",
         "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
       },
       "build": {
         "label": "Construire",
+        "claim": "Une interface qui tient dans la durée : elle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
-        "meta": "Vente en ligne · 2023, thème mis à jour en 2026",
-        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l’agence Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants, puis passé le thème aux nouvelles couleurs de marque en 2026.",
+        "meta": "Vente en ligne · 2023",
+        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues. Sur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. En 2026, la marque a changé de couleurs : le thème a suivi, sans retoucher les composants.",
         "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
-        "linkLabel": "Voir le configurateur en ligne",
-        "villa": {
-          "project": "Villa Beausoleil",
-          "meta": "Site en récit animé · 2026 · jamais mis en ligne",
-          "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale.",
-          "also": "concevoir, du concept à la direction artistique."
-        }
+        "linkLabel": "Voir le configurateur en ligne"
       },
       "verify": {
         "label": "Vérifier",
+        "claim": "Soumettre son travail à un regard extérieur, et tenir le résultat.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application d’événements pour un établissement public, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu des animations qui passent l’audit. Le premier rapport portait surtout sur les contenus : je les ai corrigés et j’ai accompagné l’équipe du client. Le client visait 50 % de conformité ; le taux global est passé de 44,4 % à 69,8 %, et le site est déclaré partiellement conforme.",
-        "also": "construire les animations GSAP et un système de couleurs que chaque événement redéfinit.",
+        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité : le site atteint 69,8 %.",
         "credit": "Clint Agency pour la direction artistique, le CTO et l’équipe d’Unflux pour l’architecture, le back-end et une partie des composants.",
         "linkLabel": "Lire la déclaration d’accessibilité",
         "images": {
@@ -103,6 +98,11 @@
     },
     "others": {
       "title": "Autres projets",
+      "villa": {
+        "project": "Villa Beausoleil",
+        "meta": "Site en récit animé · 2026 · arrêté avant sa sortie",
+        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. Pour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
+      },
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
