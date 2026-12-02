@@ -226,7 +226,7 @@
           {
             "label": "Moi",
             "lead": "Je décide",
-            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
+            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis uniquement le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
           },
           {
             "label": "Claude Code",
@@ -241,7 +241,7 @@
           {
             "label": "Des agents relecteurs",
             "lead": "Ils jugent",
-            "detail": "Un agent juge mal son propre travail : ceux-là n’ont pas écrit le code, et ne voient que ce que leur rôle demande."
+            "detail": "Ils n’ont pas écrit le code qu’ils relisent, car un agent juge mal son propre travail. Chacun ne voit que ce que son rôle demande."
           }
         ]
       },
