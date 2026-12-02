@@ -41,6 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${t("name")}` },
     description: t("description"),
+    authors: [{ name: t("name"), url: SITE_URL }],
     // Until the launch. Set on Vercel, for the production only.
     robots: { index: process.env.SITE_INDEXED === "true" },
   };

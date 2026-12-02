@@ -115,6 +115,9 @@ test("each page tells its addresses and has a link preview", async ({
     expect(await read('link[hreflang="fr"]', "href")).toBe(french);
     expect(await read('link[hreflang="en"]', "href")).toBe(english);
     expect(await read('link[hreflang="x-default"]', "href")).toBe(english);
+    expect(await read('meta[name="author"]', "content")).toBe(
+      "Aurélien Ravier",
+    );
     expect(await read('meta[property="og:title"]', "content")).toContain(
       "Aurélien Ravier",
     );
