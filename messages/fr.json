@@ -832,6 +832,7 @@
       "action": "Action principale",
       "callout": "Un résultat mis en avant.",
       "quote": "Une citation courte.",
+      "quoteLong": "Une citation plus longue, sur deux ou trois lignes : la grande taille, avec son guillemet en décor.",
       "source": "Prénom Nom, fonction",
       "lead": "Texte principal",
       "detail": "Un détail, sur une ou deux lignes.",

@@ -832,6 +832,7 @@
       "action": "Main action",
       "callout": "A result, set apart.",
       "quote": "A short quotation.",
+      "quoteLong": "A longer quotation, over two or three lines: the large size, with its decorative mark.",
       "source": "First Last, role",
       "lead": "Main text",
       "detail": "A detail, on one or two lines.",

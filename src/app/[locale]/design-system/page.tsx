@@ -166,9 +166,12 @@ export default function DesignSystemPage() {
           >
             <Callout>{example("callout")}</Callout>
             <Quote source={example("source")}>{example("quote")}</Quote>
-            <Quote size="lg" source={example("source")}>
-              {example("quote")}
-            </Quote>
+            {/* Room above for its decorative mark, which runs past its top. */}
+            <div className="w-full pt-fluid-lg">
+              <Quote size="lg" source={example("source")}>
+                {example("quoteLong")}
+              </Quote>
+            </div>
           </Specimen>
           <Specimen
             name="Gallery"
