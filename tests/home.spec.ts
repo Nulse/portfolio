@@ -147,6 +147,21 @@ test("search engines stay out before the launch, and of unlisted pages", async (
   expect(sitemap).not.toContain("legal");
 });
 
+test("the sections of a study keep the full width", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/archie", "/cockpit-medical", "/agents"]) {
+    await page.goto(path);
+    const columns = await page
+      .locator("main section[aria-labelledby]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => getComputedStyle(node).gridTemplateColumns),
+      );
+    for (const value of columns) {
+      expect(value.split(" "), path).toHaveLength(1);
+    }
+  }
+});
+
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

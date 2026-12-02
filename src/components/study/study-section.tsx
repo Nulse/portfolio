@@ -19,8 +19,12 @@ export function StudySection({
   aside,
   children,
 }: StudySectionProps) {
+  // Its columns only beside an aside: in the section itself, a span would add
+  // implicit columns and squeeze what follows.
   const header = (
-    <header className="col-span-full grid gap-fluid-sm lg:col-span-7">
+    <header
+      className={`grid gap-fluid-sm ${aside ? "col-span-full lg:col-span-7" : ""}`}
+    >
       <Heading as="h2" size="title" id={id} className="max-w-[18ch]">
         {title}
       </Heading>
