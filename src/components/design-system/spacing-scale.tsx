@@ -21,7 +21,7 @@ export function SpacingScale({ spacings }: { spacings: Token[] }) {
       {fluid.map(({ name, value }) => (
         <li key={name} className="grid justify-items-start gap-3">
           <div
-            className="relative border border-rule bg-surface before:absolute before:-top-px before:-left-px before:h-0.5 before:w-3 before:bg-accent"
+            className="border border-rule bg-surface"
             style={{
               width: `var(--spacing-${name})`,
               height: `var(--spacing-${name})`,
