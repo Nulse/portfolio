@@ -9,7 +9,7 @@ export function Columns({ children }: { children: ReactNode }) {
 }
 
 const column = cva(
-  "relative grid content-start gap-3 border-t border-rule pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-6 before:bg-accent lg:col-span-3",
+  "relative grid content-start gap-3 border-t border-rule pt-4 before:absolute before:-top-[1.5px] before:left-0 before:h-0.5 before:w-[18px] before:bg-accent lg:col-span-3",
   {
     variants: {
       // On small screens: alone on its row, or two by two.
