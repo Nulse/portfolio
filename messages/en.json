@@ -51,8 +51,8 @@
         "project": "Cockpit Medical",
         "alt": "Cockpit Medical screens tilted on a plum background",
         "meta": "AstraZeneca France · 2024",
-        "body": "The brief: “a coat of paint” on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
-        "also": "understand a domain, through sessions with the experts.",
+        "body": "The brief: “a coat of paint” on the Power BI dashboards of AstraZeneca’s Medical Data Intelligence team. I learned the domain with the experts, and how its users work with it on a tablet, in front of doctors. I proposed rethinking the navigation, the filters and the information hierarchy as well, within the limits of Power BI. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
+        "also": "understand a domain, through workshops with the experts.",
         "quote": "It’s beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
         "quoteSource": "The client, AstraZeneca France, December 2024 (translated from French)"
       },
@@ -74,9 +74,9 @@
         "label": "Verify",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "A heavily animated events web app, audited against the RGAA (the French WCAG-based standard) by an independent firm. In sole charge of the visual layer, performance and accessibility, on Clint Agency’s art direction, I designed the animations with that audit in mind. The first report showed that most issues came from the content: I fixed that content and guided the contributors. Overall compliance went from 44.4% to 69.8% between the two audits; the site is declared partially compliant.",
-        "also": "build the GSAP animations and the app’s visual layer.",
-        "credit": "Clint Agency for the art direction, a colleague for the architecture and back end.",
+        "body": "An events app for a public body, audited against the RGAA (the French WCAG-based standard) by an independent firm. In sole charge of the visual layer, performance and accessibility, on Clint Agency’s art direction, I designed animations that pass the audit. The first report was mostly about content: I fixed it and guided the client’s team. The client aimed for 50% compliance; the overall rate went from 44.4% to 69.8%, and the site is declared partially compliant.",
+        "also": "build the GSAP animations and a colour system that each event redefines.",
+        "credit": "Clint Agency for the art direction, the CTO and the Unflux team for the architecture, the back end and part of the components.",
         "linkLabel": "Read the accessibility statement",
         "images": {
           "gardenParvis": "Garden Parvis event page on a laptop and a phone",

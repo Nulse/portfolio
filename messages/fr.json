@@ -51,8 +51,8 @@
         "project": "Cockpit Medical",
         "alt": "Écrans de Cockpit Medical inclinés sur fond prune",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
-        "also": "comprendre un métier, au fil des séances avec les experts.",
+        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence d’AstraZeneca. J’ai appris le métier avec les experts, et comment ses utilisateurs s’en servent sur tablette, face aux médecins. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
+        "also": "comprendre un métier, au fil des ateliers avec les experts.",
         "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
       },
@@ -74,9 +74,9 @@
         "label": "Vérifier",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
-        "also": "construire les animations GSAP et la couche visuelle de l’application.",
-        "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
+        "body": "Une application d’événements pour un établissement public, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu des animations qui passent l’audit. Le premier rapport portait surtout sur les contenus : je les ai corrigés et j’ai accompagné l’équipe du client. Le client visait 50 % de conformité ; le taux global est passé de 44,4 % à 69,8 %, et le site est déclaré partiellement conforme.",
+        "also": "construire les animations GSAP et un système de couleurs que chaque événement redéfinit.",
+        "credit": "Clint Agency pour la direction artistique, le CTO et l’équipe d’Unflux pour l’architecture, le back-end et une partie des composants.",
         "linkLabel": "Lire la déclaration d’accessibilité",
         "images": {
           "gardenParvis": "Page de l’événement Garden Parvis sur un ordinateur et un téléphone",
