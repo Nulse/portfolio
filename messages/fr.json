@@ -772,54 +772,81 @@
   },
   "DesignSystem": {
     "title": "Design system",
-    "lede": "Les tokens et les composants de ce site. La page lit la feuille de style du site : elle affiche ce qu’il utilise.",
+    "lede": "Les tokens et les composants de ce site.\nLa page lit sa feuille de style à la construction : ce qu’elle montre est ce que le site utilise, rien de plus.",
     "colors": {
       "title": "Couleurs",
-      "body": "Le crème, le pervenche et le marine, un corail pour le décor, le même plus soutenu pour les repères. Les autres en dérivent. Les couleurs par défaut de Tailwind sont retirées : une couleur absente de cette liste ne peut pas servir dans les classes.",
-      "ratio": "{value} : 1",
+      "body": "Sept couleurs en OKLCH, et trois mélanges qui en dérivent. Les couleurs par défaut de Tailwind sont retirées et un contrôle refuse tout code hexadécimal : une couleur hors de cette liste ne passe pas. Les contrastes sont calculés à partir des tokens, pas recopiés.",
+      "uses": {
+        "cream": "Fond des sections claires",
+        "mist": "Fond des sections pervenche",
+        "ink": "Texte, titres, liens",
+        "muted": "Texte secondaire, étiquettes, relief",
+        "accent": "Décor : filets, flèches, points",
+        "signal": "Repère seul : section en cours, guillemets",
+        "ink-negative": "Nom dans l’en-tête, en différence avec la page",
+        "underline": "Soulignement des liens au repos",
+        "rule": "Filets et bordures",
+        "surface": "Fond d’attente des images, blocs de code"
+      },
+      "contrastTitle": "Contrastes, calculés",
+      "pair": "{front} sur {back}",
+      "ratio": "{value} : 1",
       "text": "Texte, WCAG AA",
       "graphic": "Repères graphiques, WCAG AA",
       "decoration": "Décor seulement, jamais de texte"
     },
     "type": {
       "title": "Typographie",
-      "body": "Fraunces pour les titres, Instrument Sans pour les textes, IBM Plex Sans Condensed pour les étiquettes. Les grandes tailles suivent la largeur de l’écran.",
-      "specimen": "Concevoir"
+      "body": "Trois familles, un rôle chacune : Fraunces pour les titres, Instrument Sans pour le texte, IBM Plex Sans Condensed pour les étiquettes. Onze tailles, dont huit suivent la largeur de l’écran avec clamp(), sans point de rupture.",
+      "titles": "Titres",
+      "text": "Texte et étiquettes",
+      "specimenTitle": "Concevoir et construire",
+      "specimenText": "Un paragraphe de texte courant, sur deux lignes si la colonne le demande."
     },
     "spacing": {
       "title": "Espacements",
-      "body": "Les distances qui grandissent avec l’écran. Les distances fixes prennent l’échelle de Tailwind."
+      "body": "Les distances entre blocs, entre sections et sur les bords grandissent avec l’écran, d’une taille minimale à une taille maximale. Les distances fixes, à l’intérieur des composants, gardent l’échelle de Tailwind."
     },
     "components": {
       "title": "Composants",
-      "body": "Chaque composant est montré avec les textes du site. La propriété className sert à le placer ; son aspect ne change que par ses variantes.",
-      "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin.",
+      "body": "Des primitives typées. Chacune expose des variantes, pas des classes : className ne sert qu’à la placer, son aspect reste le même partout. Un contrôle fait échouer la construction si un composant manque sur cette page.",
+      "heading": "Le niveau du titre et sa taille se choisissent séparément : le plan de la page ne dépend pas du dessin. Les plus grands arrivent mot par mot et gardent leur texte entier pour les moteurs et les lecteurs d’écran.",
       "label": "Dates, rôles, légendes. Jamais pour une phrase.",
       "lede": "Premier paragraphe d’une section.",
-      "textLink": "L’adresse décide : un autre site s’ouvre dans un nouvel onglet, annoncé aux lecteurs d’écran, et donne sa langue si ce n’est pas celle de la page.",
+      "textLink": "L’adresse décide : un lien interne garde la langue de la page ; un autre site s’ouvre dans un nouvel onglet, marqué d’une flèche et annoncé aux lecteurs d’écran.",
       "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
-      "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie.",
+      "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie, dans trois directions.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande. Le détail peut s’ouvrir sur un nom, une information par ligne.",
-      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause. Le temps du chargement, un fond à peine teinté traversé d’une lueur tient la place."
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande.",
+      "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
+    },
+    "examples": {
+      "section": "Titre de section",
+      "title": "Titre",
+      "item": "Intertitre",
+      "label": "Étiquette",
+      "lede": "Un premier paragraphe, plus grand que le texte courant.",
+      "internal": "Lien interne",
+      "external": "Lien vers un autre site",
+      "tooltip": "Complément",
+      "action": "Action principale",
+      "callout": "Un résultat mis en avant.",
+      "quote": "Une citation courte.",
+      "source": "Prénom Nom, fonction",
+      "lead": "Texte principal",
+      "detail": "Un détail, sur une ou deux lignes.",
+      "row": "Une ligne de texte, avec son étiquette."
     },
     "motion": {
       "title": "Mouvement",
+      "curves": "Courbes",
+      "durations": "Durées",
+      "body": "Deux courbes : ce qui entre part vite et se pose, ce qui se déplace accélère puis freine. Quatre durées, selon la taille du mouvement, et un écart de 0,12 s entre ce qui arrive ensemble.",
       "items": [
-        {
-          "label": "Courbes",
-          "lead": "Deux courbes, quatre durées",
-          "detail": "Ce qui entre part vite et se pose ; ce qui se déplace accélère puis freine. La durée suit la taille du mouvement, de 0,3 à 1,5 s."
-        },
-        {
-          "label": "Traits glissants",
-          "lead": "Seul transform est animé",
-          "detail": "Le lien est mesuré une fois par changement ; le déplacement ne recalcule pas la mise en page."
-        },
         {
           "label": "Apparitions",
           "lead": "Une fois, à l’arrivée à l’écran",
-          "detail": "Un observateur marque chaque bloc quand il entre ; le CSS le fait glisser. Les blocs qui arrivent ensemble se suivent. Sans JavaScript, le texte est simplement là."
+          "detail": "Un observateur marque chaque bloc quand il entre ; le CSS le fait glisser. Sans JavaScript, le texte est simplement là."
         },
         {
           "label": "Mouvement réduit",

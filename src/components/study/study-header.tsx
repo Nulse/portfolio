@@ -41,7 +41,7 @@ export function StudyHeader({
   return (
     <header className="grid gap-fluid-md">
       <StudyTitle as="h1" title={title} summary={summary} date={date} />
-      <Lede>{lede}</Lede>
+      <Lede className="whitespace-pre-line">{lede}</Lede>
       {(facts.length > 0 || links) && (
         <Columns>
           {facts.map(({ label, lines }) => (

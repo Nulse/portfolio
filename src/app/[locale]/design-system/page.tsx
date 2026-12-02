@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { useTranslations } from "next-intl";
+import { useMessages, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Contrasts } from "@/components/design-system/contrasts";
+import { MotionScale } from "@/components/design-system/motion-scale";
 import { SpacingScale } from "@/components/design-system/spacing-scale";
 import { Specimen } from "@/components/design-system/specimen";
 import { Swatches } from "@/components/design-system/swatches";
@@ -34,6 +35,8 @@ const theme = readFileSync(join(process.cwd(), "src/styles/theme.css"), "utf8");
 const colors = readTokens(theme, "color").filter(({ name }) => name !== "page");
 const sizes = readTokens(theme, "text");
 const spacings = readTokens(theme, "spacing");
+const curves = readTokens(theme, "ease");
+const durations = readTokens(theme, "duration");
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("DesignSystem");
@@ -45,8 +48,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function DesignSystemPage() {
   const t = useTranslations("DesignSystem");
-  const sample = useTranslations("Home");
-  const study = useTranslations("Study");
+  const example = useTranslations("DesignSystem.examples");
+  const { uses } = useMessages().DesignSystem.colors;
 
   return (
     <StudyPage
@@ -58,12 +61,19 @@ export default function DesignSystemPage() {
         title={t("colors.title")}
         intro={t("colors.body")}
       >
-        <Swatches colors={colors} />
+        <Swatches colors={colors} uses={uses} />
         <Contrasts colors={colors} />
       </StudySection>
 
       <StudySection id="type" title={t("type.title")} intro={t("type.body")}>
-        <TypeScale sizes={sizes} specimen={t("type.specimen")} />
+        <TypeScale
+          sizes={sizes}
+          labels={{ titles: t("type.titles"), text: t("type.text") }}
+          specimens={{
+            title: t("type.specimenTitle"),
+            text: t("type.specimenText"),
+          }}
+        />
       </StudySection>
 
       <StudySection
@@ -87,13 +97,13 @@ export default function DesignSystemPage() {
           >
             <div className="grid gap-4">
               <Heading as="p" size="section">
-                section
+                {example("section")}
               </Heading>
               <Heading as="p" size="title">
-                title
+                {example("title")}
               </Heading>
               <Heading as="p" size="item">
-                item
+                {example("item")}
               </Heading>
             </div>
           </Specimen>
@@ -103,8 +113,8 @@ export default function DesignSystemPage() {
             code={`<Label>…</Label>\n<Label tone="muted">…</Label>`}
           >
             <p className="flex flex-wrap gap-6">
-              <Label>{sample("steps.verify.meta")}</Label>
-              <Label tone="muted">{sample("steps.verify.meta")}</Label>
+              <Label>{example("label")}</Label>
+              <Label tone="muted">{example("label")}</Label>
             </p>
           </Specimen>
           <Specimen
@@ -112,7 +122,7 @@ export default function DesignSystemPage() {
             rule={t("components.lede")}
             code={`<Lede>…</Lede>\n<Lede size="md">…</Lede>`}
           >
-            <Lede>{sample("steps.intro")}</Lede>
+            <Lede>{example("lede")}</Lede>
           </Specimen>
           <Specimen
             name="TextLink, LinkGroup"
@@ -120,41 +130,44 @@ export default function DesignSystemPage() {
             code={`<TextLink href="/agents">…</TextLink>\n<TextLink href={LINKS.archie}>…</TextLink>`}
           >
             <LinkGroup>
-              <TextLink href="/agents">{sample("agents.linkLabel")}</TextLink>
+              <TextLink href={PAGES.agents.path}>
+                {example("internal")}
+              </TextLink>
               <TextLink href={LINKS.archieStatement}>
-                {sample("steps.verify.linkLabel")}
+                {example("external")}
               </TextLink>
             </LinkGroup>
           </Specimen>
           <Specimen
             name="Tooltip"
             rule={t("components.tooltip")}
-            code={`<a href="…">\n  FR <Tooltip>…</Tooltip>\n</a>`}
+            code={`<a href="…">\n  … <Tooltip>…</Tooltip>\n</a>`}
           >
             <a className="link" href="#components">
-              Tooltip <Tooltip>{t("components.title")}</Tooltip>
+              {example("internal")} <Tooltip>{example("tooltip")}</Tooltip>
             </a>
           </Specimen>
           <Specimen
             name="ActionLink, ActionMark"
             rule={t("components.actionLink")}
-            code={`<ActionLink href="#projects" direction="down">…</ActionLink>`}
+            code={`<ActionLink href="…" direction="down">…</ActionLink>\n<ActionLink href="…" direction="left">…</ActionLink>`}
           >
-            <ActionLink href="#components" direction="down">
-              {sample("hero.ctaProjects")}
-            </ActionLink>
+            <p className="flex flex-wrap gap-x-14 gap-y-4">
+              <ActionLink href="#components">{example("action")}</ActionLink>
+              <ActionLink href="#components" direction="down">
+                {example("action")}
+              </ActionLink>
+            </p>
           </Specimen>
           <Specimen
             name="Callout, Quote"
             rule={t("components.callout")}
             code={`<Callout>…</Callout>\n<Quote source="…">…</Quote>\n<Quote size="lg" source="…">…</Quote>`}
           >
-            <Callout>{sample("ludotheque.result")}</Callout>
-            <Quote source={sample("steps.design.quoteSource")}>
-              {sample("steps.design.quote")}
-            </Quote>
-            <Quote size="lg" source={study("archie.quoteSource")}>
-              {study("archie.quote")}
+            <Callout>{example("callout")}</Callout>
+            <Quote source={example("source")}>{example("quote")}</Quote>
+            <Quote size="lg" source={example("source")}>
+              {example("quote")}
             </Quote>
           </Specimen>
           <Specimen
@@ -175,23 +188,35 @@ export default function DesignSystemPage() {
               <DetailList
                 rows={[
                   {
-                    label: sample("skills.quality.label"),
-                    lead: sample("skills.quality.lead"),
-                    detail: sample("skills.quality.detail"),
+                    label: example("label"),
+                    lead: example("lead"),
+                    detail: example("detail"),
                   },
                 ]}
               />
             </div>
             <div className="w-full">
               <TextList>
-                <TextRow label="2015">{sample("contact.lead")}</TextRow>
+                <TextRow label={example("label")}>{example("row")}</TextRow>
               </TextList>
             </div>
           </Specimen>
         </ul>
       </StudySection>
 
-      <StudySection id="motion" title={t("motion.title")}>
+      <StudySection
+        id="motion"
+        title={t("motion.title")}
+        intro={t("motion.body")}
+      >
+        <MotionScale
+          curves={curves}
+          durations={durations}
+          labels={{
+            curves: t("motion.curves"),
+            durations: t("motion.durations"),
+          }}
+        />
         <DetailList rows={t.raw("motion.items") as DetailRow[]} />
       </StudySection>
     </StudyPage>

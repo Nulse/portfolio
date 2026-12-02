@@ -772,10 +772,24 @@
   },
   "DesignSystem": {
     "title": "Design system",
-    "lede": "The tokens and components of this site. The page reads the site’s own stylesheet: it shows what the site uses.",
+    "lede": "The tokens and components of this site.\nThe page reads its stylesheet when the site is built: what it shows is what the site uses, nothing more.",
     "colors": {
       "title": "Colours",
-      "body": "Cream, periwinkle and navy, a coral for decoration, the same one darker for the marks. The others derive from them. Tailwind’s default colours are removed: a colour that is not in this list cannot be used in a class.",
+      "body": "Seven colours in OKLCH, and three mixes derived from them. Tailwind’s default colours are removed and a check refuses any hex code: a colour outside this list does not get through. The contrasts are computed from the tokens, not copied.",
+      "uses": {
+        "cream": "Background of the light sections",
+        "mist": "Background of the periwinkle sections",
+        "ink": "Text, headings, links",
+        "muted": "Secondary text, labels, relief",
+        "accent": "Decoration: rules, arrows, dots",
+        "signal": "Marks on their own: current section, quotation marks",
+        "ink-negative": "Name in the header, in difference with the page",
+        "underline": "Underline of links at rest",
+        "rule": "Rules and borders",
+        "surface": "Image placeholders, code blocks"
+      },
+      "contrastTitle": "Contrasts, computed",
+      "pair": "{front} on {back}",
       "ratio": "{value}:1",
       "text": "Text, WCAG AA",
       "graphic": "Graphic marks, WCAG AA",
@@ -783,43 +797,56 @@
     },
     "type": {
       "title": "Typography",
-      "body": "Fraunces for titles, Instrument Sans for text, IBM Plex Sans Condensed for labels. The large sizes follow the width of the screen.",
-      "specimen": "Design"
+      "body": "Three families, one role each: Fraunces for headings, Instrument Sans for text, IBM Plex Sans Condensed for labels. Eleven sizes, eight of which follow the width of the screen with clamp(), without breakpoints.",
+      "titles": "Headings",
+      "text": "Text and labels",
+      "specimenTitle": "Design and build",
+      "specimenText": "A paragraph of running text, on two lines if the column asks for it."
     },
     "spacing": {
       "title": "Spacing",
-      "body": "The distances that grow with the screen. Fixed distances use the Tailwind scale."
+      "body": "The distances between blocks, between sections and at the edges grow with the screen, from a smallest to a largest size. Fixed distances, inside components, keep Tailwind’s scale."
     },
     "components": {
       "title": "Components",
-      "body": "Each component is shown with the texts of the site. The className prop places it; its look only changes through its variants.",
-      "heading": "The level of a title and its size are chosen apart: the outline of the page does not depend on the design.",
-      "label": "Dates, roles, captions. Never a sentence.",
+      "body": "Typed primitives. Each one exposes variants, not classes: className only places it, its look stays the same everywhere. A check fails the build if a component is missing from this page.",
+      "heading": "The level of a heading and its size are chosen apart: the outline of the page does not depend on the design. The largest come in word by word and keep their whole text for search engines and screen readers.",
+      "label": "Dates, roles, captions. Never for a sentence.",
       "lede": "First paragraph of a section.",
-      "textLink": "The address decides: another site opens in a new tab, announced to screen readers, and gives its language when it is not the one of the page.",
-      "tooltip": "Completes the name of a short link. It opens on hover and with the keyboard, closes with Escape, and is read by screen readers.",
-      "actionLink": "The main action of a section. The arrow moves forwards on the way in and on the way out.",
+      "textLink": "The address decides: an internal link keeps the language of the page; another site opens in a new tab, marked by an arrow and announced to screen readers.",
+      "tooltip": "Completes the name of a short link. It opens on hover and with the keyboard, closes with Escape, and is still read by screen readers.",
+      "actionLink": "The main action of a section. The arrow moves on the way in and on the way out, in three directions.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Rows on the columns of the rail. Three text sizes aligned on the top of the capitals, with an optical correction on the largest. The detail can open on a name, with one piece of information per line.",
-      "gallery": "Screenshots and silent loops. A picture grows from its place; Escape, arrows and swiping all work. A loop loads only when on screen and can be paused. While it loads, a faintly tinted ground crossed by a slow light holds its place."
+      "detailList": "Rows on the columns of the rail. Three text sizes lined up on the top of the capitals, with an optical correction on the largest.",
+      "gallery": "Screenshots and silent loops. A picture enlarges from its place; Escape, arrows and swipes respond. A loop loads only on screen and can be paused."
+    },
+    "examples": {
+      "section": "Section heading",
+      "title": "Heading",
+      "item": "Subheading",
+      "label": "Label",
+      "lede": "An opening paragraph, larger than running text.",
+      "internal": "Internal link",
+      "external": "Link to another site",
+      "tooltip": "Extra",
+      "action": "Main action",
+      "callout": "A result, set apart.",
+      "quote": "A short quotation.",
+      "source": "First Last, role",
+      "lead": "Main text",
+      "detail": "A detail, on one or two lines.",
+      "row": "A line of text, with its label."
     },
     "motion": {
       "title": "Motion",
+      "curves": "Curves",
+      "durations": "Durations",
+      "body": "Two curves: what comes in starts fast and settles, what moves speeds up, then brakes. Four durations, by the size of the movement, and a 0.12 s gap between things that arrive together.",
       "items": [
-        {
-          "label": "Curves",
-          "lead": "Two curves, four durations",
-          "detail": "What comes in starts fast and settles; what moves speeds up, then brakes. The duration follows the size of the movement, from 0.3 to 1.5 s."
-        },
-        {
-          "label": "Sliding lines",
-          "lead": "Only transform is animated",
-          "detail": "The link is measured once per change; the movement does not recompute the layout."
-        },
         {
           "label": "Reveals",
           "lead": "Once, when they come into view",
-          "detail": "An observer marks each block as it enters; CSS slides it in. Blocks that arrive together follow one another. Without JavaScript, the text is simply there."
+          "detail": "An observer marks each block as it enters; CSS slides it in. Without JavaScript, the text is simply there."
         },
         {
           "label": "Reduced motion",

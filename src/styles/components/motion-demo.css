@@ -1,0 +1,52 @@
+/* Demonstrations of the motion tokens on the design system page. */
+@layer components {
+  .motion-demo {
+    @apply relative h-3;
+
+    &::before {
+      content: "";
+      @apply absolute;
+    }
+  }
+
+  /* A dot crossing its track: the curve alone changes. */
+  .motion-curve {
+    @apply border-b border-rule;
+
+    &::before {
+      @apply -bottom-1 left-0 size-2 rounded-full bg-accent;
+      animation: demo-cross 2.4s var(--demo-ease) infinite alternate paused;
+    }
+  }
+
+  /* A bar filling: the duration alone changes. */
+  .motion-duration {
+    @apply h-1 bg-surface;
+
+    &::before {
+      @apply inset-0 origin-left bg-accent;
+      animation: demo-fill var(--demo-duration) var(--ease-out) infinite
+        alternate paused;
+      animation-delay: var(--duration-sm);
+    }
+  }
+
+  [data-playing="true"] .motion-demo::before {
+    animation-play-state: running;
+  }
+}
+
+@keyframes demo-cross {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 0.5rem);
+  }
+}
+
+@keyframes demo-fill {
+  from {
+    scale: 0 1;
+  }
+}
