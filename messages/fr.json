@@ -194,7 +194,7 @@
       "title": "Portfolio",
       "metaTitle": "Portfolio fait avec des agents IA",
       "description": "Les règles qui font tenir un site écrit par des agents, ma méthode, et ce que les agents ont raté.",
-      "lede": "J’ai dirigé, Claude Code a écrit le code. Voici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
+      "lede": "J’ai dirigé, Claude Code a écrit le code.\nVoici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
       "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
       "facts": [
@@ -226,7 +226,7 @@
           {
             "label": "Moi",
             "lead": "Je décide",
-            "detail": "Le but, les faits, les choix, les refus. Ici, je relis le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs, je relis aussi les changements sensibles et les résultats des tests."
+            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
           },
           {
             "label": "Claude Code",
@@ -241,7 +241,7 @@
           {
             "label": "Des agents relecteurs",
             "lead": "Ils jugent",
-            "detail": "Des agents qui n’ont pas écrit le code et ne voient que ce que leur rôle demande."
+            "detail": "Un agent juge mal son propre travail : ceux-là n’ont pas écrit le code, et ne voient que ce que leur rôle demande."
           }
         ]
       },
@@ -263,7 +263,7 @@
           {
             "title": "Rien ne part sans preuve",
             "body": "Un agent annonce « c’est fait » avant que ce soit vrai.",
-            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain au lecteur d’écran, pas encore fait. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
+            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain au lecteur d’écran (pas encore fait). L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
           },
           {
             "title": "Un bug vu une fois devient un test",
@@ -317,7 +317,7 @@
       },
       "reviewers": {
         "title": "Relire autrement",
-        "body": "Un agent juge mal son propre travail. Des agents qui n’avaient pas écrit le site l’ont relu, chacun avec un seul rôle : l’un avec une grille tirée de mes refus, l’autre en comparant chaque phrase à mes notes de projet.",
+        "body": "Des agents qui n’avaient pas écrit le site l’ont relu, chacun avec un seul rôle : l’un avec une grille tirée de mes refus, l’autre en comparant chaque phrase à mes notes de projet.",
         "items": [
           {
             "label": "Direction artistique",

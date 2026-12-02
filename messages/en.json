@@ -194,7 +194,7 @@
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
       "description": "How a site written by agents holds together: the rules, my method, and what the agents missed.",
-      "lede": "I directed, Claude Code wrote the code. Here are the rules that hold the site together, my method, and what the agents missed.",
+      "lede": "I directed, Claude Code wrote the code.\nHere are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
       "facts": [
@@ -226,7 +226,7 @@
           {
             "label": "Me",
             "lead": "I decide",
-            "detail": "The goal, the facts, the choices, the refusals. Here, I review what renders: the site affects no one but me. When a project reaches users, I also review the sensitive changes and the test results."
+            "detail": "The goal, the facts, the choices, the refusals. On this portfolio, I review what renders: it affects no one but me. When a project reaches users or other developers, I also review the sensitive changes and the test results."
           },
           {
             "label": "Claude Code",
@@ -241,7 +241,7 @@
           {
             "label": "Reviewing agents",
             "lead": "They judge",
-            "detail": "Agents that did not write the code and see only what their role asks for."
+            "detail": "An agent judges its own work poorly: these did not write the code, and see only what their role asks for."
           }
         ]
       },
@@ -263,7 +263,7 @@
           {
             "title": "Nothing ships without proof",
             "body": "An agent says “done” before it is true.",
-            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test with a screen reader, not done yet. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
+            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test with a screen reader (not done yet). The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
           },
           {
             "title": "A bug seen once becomes a test",
@@ -317,7 +317,7 @@
       },
       "reviewers": {
         "title": "Reviewing differently",
-        "body": "An agent judges its own work poorly. Agents that had not written the site reviewed it, each with a single role: one with a checklist drawn from my refusals, another comparing each sentence with my project notes.",
+        "body": "Agents that had not written the site reviewed it, each with a single role: one with a checklist drawn from my refusals, another comparing each sentence with my project notes.",
         "items": [
           {
             "label": "Art direction",
