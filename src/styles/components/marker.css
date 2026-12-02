@@ -4,8 +4,8 @@
   .marker {
     @apply absolute bg-signal opacity-0;
     transition:
-      transform 0.55s var(--ease-slide),
-      opacity 0.3s var(--ease-soft);
+      transform var(--duration-md) var(--ease-in-out),
+      opacity var(--duration-sm) var(--ease-out);
     will-change: transform;
 
     &[data-visible="true"] {

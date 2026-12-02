@@ -38,7 +38,7 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
               <h3>
                 <button
                   type="button"
-                  className="page-grid w-full cursor-pointer items-baseline gap-y-2 py-5 text-start transition-opacity duration-500 ease-soft lg:py-8"
+                  className="page-grid w-full cursor-pointer items-baseline gap-y-2 py-5 text-start transition-opacity duration-(--duration-md) ease-out lg:py-8"
                   aria-expanded={isOpen}
                   aria-controls={`other-${project.id}`}
                   onClick={() => setOpened(isOpen ? null : project.id)}

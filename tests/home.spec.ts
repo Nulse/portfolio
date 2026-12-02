@@ -335,3 +335,29 @@ test("the scores count up to their value when they come into view", async ({
   await page.locator(".count-number").first().scrollIntoViewIfNeeded();
   await expect.poll(read).toEqual(["100", "100", "96", "100"]);
 });
+
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("blocks slide in once, and the rules of a study draw in turn", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const block = page.locator("#contact .reveal").first();
+    await expect(block).not.toHaveAttribute("data-revealed");
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toHaveAttribute("data-revealed", "");
+    await expect(block).toHaveCSS("opacity", "1");
+
+    await page.goto("/archie", { waitUntil: "networkidle" });
+    const delays = await page
+      .locator(".drawn-rule[data-revealed]")
+      .evaluateAll((nodes) =>
+        nodes.map((node) =>
+          getComputedStyle(node).getPropertyValue("--reveal-delay"),
+        ),
+      );
+    expect(delays).toHaveLength(4);
+    expect(new Set(delays).size).toBe(4);
+  });
+});

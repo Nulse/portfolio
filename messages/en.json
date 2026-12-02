@@ -759,14 +759,19 @@
       "title": "Motion",
       "items": [
         {
+          "label": "Curves",
+          "lead": "Two curves, four durations",
+          "detail": "What comes in starts fast and settles; what moves speeds up, then brakes. The duration follows the size of the movement, from 0.3 to 1.5 s."
+        },
+        {
           "label": "Sliding lines",
           "lead": "Only transform is animated",
           "detail": "The link is measured once per change; the movement does not recompute the layout."
         },
         {
           "label": "Reveals",
-          "lead": "In CSS, on scroll",
-          "detail": "No JavaScript. In a browser that does not support them, the text is simply there."
+          "lead": "Once, when they come into view",
+          "detail": "An observer marks each block as it enters; CSS slides it in. Blocks that arrive together follow one another. Without JavaScript, the text is simply there."
         },
         {
           "label": "Reduced motion",

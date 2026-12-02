@@ -1,7 +1,7 @@
 /* Table of projects: one row open at a time, the others fade on hover. */
 @layer components {
   .disclosure-name {
-    transition: translate 0.7s var(--ease-soft);
+    transition: translate var(--duration-md) var(--ease-out);
 
     /* The bar of the rail: short when closed, long when open. */
     &::after {
@@ -13,7 +13,7 @@
       vertical-align: 0.28em;
       background: var(--color-accent);
       transform-origin: left;
-      transition: transform 0.6s var(--ease-soft);
+      transition: transform var(--duration-md) var(--ease-out);
     }
 
     [aria-expanded="true"] > &::after {
@@ -34,7 +34,7 @@
   .disclosure-panel {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.6s var(--ease-soft);
+    transition: grid-template-rows var(--duration-md) var(--ease-out);
 
     [data-open="true"] > & {
       grid-template-rows: 1fr;

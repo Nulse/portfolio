@@ -29,7 +29,7 @@ export function StepsRail({ items, label, className = "" }: StepsRailProps) {
         {items.map((item) => (
           <li key={item.id}>
             <a
-              className="display block text-lg text-muted transition-colors duration-400 ease-soft hover:text-ink aria-[current=step]:text-ink"
+              className="display block text-lg text-muted transition-colors duration-(--duration-sm) ease-out hover:text-ink aria-[current=step]:text-ink"
               href={`#${item.id}`}
               aria-current={current === item.id ? "step" : undefined}
               onClick={() => select(item.id)}

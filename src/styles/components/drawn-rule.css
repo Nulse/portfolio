@@ -1,0 +1,32 @@
+/* Top rule of a column, drawn from the left the first time it comes into view,
+   its accent first. Marked by <Reveals>, like .reveal. */
+@layer components {
+  .drawn-rule {
+    @apply relative;
+
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute left-0 origin-left;
+      transition: scale var(--duration-xl) var(--ease-out)
+        var(--reveal-delay, 0s);
+    }
+
+    &::after {
+      @apply top-0 right-0 h-px bg-rule;
+    }
+
+    &::before {
+      @apply z-1 -top-[0.5px] h-0.5 w-[18px] bg-accent;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .drawn-rule:not([data-revealed]) {
+      &::before,
+      &::after {
+        scale: 0 1;
+      }
+    }
+  }
+}

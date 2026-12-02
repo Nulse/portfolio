@@ -8,23 +8,23 @@
 @layer components {
   /* This box does not move: it tells when the number is in view. */
   .count {
-    --delay: calc(var(--order) * 0.14s);
+    --delay: calc(var(--order) * var(--stagger));
     @apply block;
   }
 
   .count-body {
     @apply block;
     transition:
-      opacity 0.7s var(--ease-soft) var(--delay),
-      translate 0.9s var(--ease-soft) var(--delay);
+      opacity var(--duration-lg) var(--ease-out) var(--delay),
+      translate var(--duration-lg) var(--ease-out) var(--delay);
   }
 
   .count-note {
     @apply mt-3 block text-sm text-pretty text-muted;
     transition:
-      opacity 0.7s var(--ease-soft),
-      translate 0.9s var(--ease-soft);
-    transition-delay: calc(var(--delay) + 0.65s);
+      opacity var(--duration-lg) var(--ease-out),
+      translate var(--duration-lg) var(--ease-out);
+    transition-delay: calc(var(--delay) + var(--duration-md));
   }
 
   /* The real value keeps the place and is what is read and copied; the number
@@ -37,7 +37,7 @@
       content: counter(count) / "";
       counter-reset: count var(--count);
       @apply absolute top-0 right-0;
-      transition: --count 1.6s var(--ease-soft) var(--delay);
+      transition: --count var(--duration-xl) var(--ease-out) var(--delay);
     }
 
     & > span {

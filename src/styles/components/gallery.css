@@ -37,8 +37,8 @@
 /* The tile crops the picture: both ends of the movement fill the same box. */
 ::view-transition-group(gallery-picture) {
   overflow: clip;
-  animation-duration: 0.5s;
-  animation-timing-function: var(--ease-soft);
+  animation-duration: var(--duration-md);
+  animation-timing-function: var(--ease-out);
 }
 
 ::view-transition-old(gallery-picture),

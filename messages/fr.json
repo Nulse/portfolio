@@ -759,14 +759,19 @@
       "title": "Mouvement",
       "items": [
         {
+          "label": "Courbes",
+          "lead": "Deux courbes, quatre durées",
+          "detail": "Ce qui entre part vite et se pose ; ce qui se déplace accélère puis freine. La durée suit la taille du mouvement, de 0,3 à 1,5 s."
+        },
+        {
           "label": "Traits glissants",
           "lead": "Seul transform est animé",
           "detail": "Le lien est mesuré une fois par changement ; le déplacement ne recalcule pas la mise en page."
         },
         {
           "label": "Apparitions",
-          "lead": "En CSS, au défilement",
-          "detail": "Sans JavaScript. Dans un navigateur qui ne les gère pas, le texte est simplement là."
+          "lead": "Une fois, à l’arrivée à l’écran",
+          "detail": "Un observateur marque chaque bloc quand il entre ; le CSS le fait glisser. Les blocs qui arrivent ensemble se suivent. Sans JavaScript, le texte est simplement là."
         },
         {
           "label": "Mouvement réduit",
