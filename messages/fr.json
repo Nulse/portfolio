@@ -432,22 +432,22 @@
           "label": "Avec",
           "lines": [
             {
-              "name": "Le chef de projet d’Unflux :",
+              "name": "Chef de projet d’Unflux :",
               "text": "cadrage, ateliers"
             },
             {
-              "name": "Les experts Medical Data Intelligence :",
-              "text": "le métier"
+              "name": "Experts métier :",
+              "text": "me former au domaine"
             },
             {
-              "name": "Les développeurs Power BI d’AstraZeneca :",
+              "name": "Développeurs Power BI :",
               "text": "l’intégration"
             }
           ]
         },
         {
           "label": "Outils",
-          "lines": ["Figma, FigJam"]
+          "lines": ["Figma, FigJam", "Power BI, pour vérifier ce qui s’intègre"]
         }
       ],
       "start": {
@@ -466,9 +466,30 @@
           }
         ]
       },
-      "workshops": {
-        "title": "Comprendre avant de dessiner",
-        "body": "J’ai participé aux deux ateliers animés par le chef de projet. Le premier a fixé l’identité : corporate, sérieuse, claire, épurée. Le second a fixé le périmètre : qui voit quelle page, et quels écrans comptent le plus. Un inventaire a classé les graphiques en dix types, pour traiter d’abord les plus fréquents."
+      "trade": {
+        "title": "Apprendre le métier",
+        "items": [
+          {
+            "label": "Vocabulaire",
+            "lead": "Parler en sigles",
+            "detail": "HCP, MSL, TA, FTE, ToT : appris avec les experts, pour savoir ce que mesure chaque chiffre."
+          },
+          {
+            "label": "Usage",
+            "lead": "Une tablette, avant et pendant le rendez-vous",
+            "detail": "Un MSL prépare sa visite chez un médecin, puis lui montre les chiffres utiles sur la même tablette. Ce qu’il cherche change selon ce qu’il veut présenter : chaque information devait se trouver en peu de gestes."
+          },
+          {
+            "label": "Ateliers",
+            "lead": "Deux ateliers",
+            "detail": "Animés par le chef de projet d’Unflux. Le premier a fixé l’identité : corporate, sérieuse, claire, épurée. Le second a fixé le périmètre : qui voit quelle page, et quels écrans comptent le plus."
+          },
+          {
+            "label": "Inventaire",
+            "lead": "Dix types de graphiques",
+            "detail": "Classés pour traiter d’abord les plus fréquents."
+          }
+        ]
       },
       "choices": {
         "title": "Trois choix",
@@ -487,7 +508,7 @@
           {
             "label": "Rôles",
             "title": "Une vue par rôle",
-            "body": "Directeur, responsable des MSL, MSL : chaque page existe en trois vues, à un clic l’une de l’autre. Les filtres actifs restent affichés en haut.",
+            "body": "Directeur, responsable des MSL, MSL (scientifiques au contact des médecins) : chaque page existe en trois vues, à un clic l’une de l’autre.",
             "figures": [
               {
                 "image": "views",
@@ -497,8 +518,8 @@
           },
           {
             "label": "Filtres",
-            "title": "Les filtres rangés",
-            "body": "Dans l’ancien rapport, les filtres occupaient le bandeau de chaque page. Ils passent dans un panneau, ouvert à la demande.",
+            "title": "Des filtres démêlés",
+            "body": "Avant, chaque page empilait des listes déroulantes qui se croisaient, parfois en double : pour retrouver un même résultat, il fallait refaire plusieurs sélections. Les catégories passent à gauche, les filtres dans un panneau ouvert à la demande, et ceux qui sont actifs restent affichés en haut.",
             "figures": [
               {
                 "image": "filters",
@@ -508,18 +529,27 @@
           }
         ]
       },
+      "powerbi": {
+        "title": "Rester dans les clous de Power BI",
+        "body": "Je ne connaissais pas Power BI. On m’a ouvert l’accès à leurs rapports en ligne pour étudier l’existant, et chaque proposition a été validée avec les intégrateurs. Deux contraintes ont tout cadré : chaque page est une grille de blocs, et les graphiques sont ceux que Power BI propose déjà. Le design jouait sur le reste : couleurs, typographie, espacements, libellés, navigation."
+      },
+      "limits": {
+        "title": "Prévoir les cas limites",
+        "body": "En naviguant dans l’application Power BI existante, j’ai relevé ce qui pouvait casser : un libellé trop long, plus de données que prévu, un en-tête rempli de filtres actifs. Chaque cas a sa règle de taille, d’espacement et de coupe. J’ai aussi signalé le mélange d’anglais et de français dans les libellés, hérité de l’intégration d’origine : le corriger demandait trop de changements risqués dans les données.",
+        "alt": "En-tête de la page HCP : neuf filtres actifs répartis sur deux lignes, à côté d’un tableau qui défile"
+      },
       "system": {
         "title": "Le design system",
         "items": [
           {
+            "label": "Couleurs",
+            "lead": "Une palette par bloc",
+            "detail": "Partie de l’aubergine du logo d’AstraZeneca et de son doré, rendu plus lumineux pour que textes et icônes restent lisibles dessus. Pour des experts de la donnée, une jolie palette ne suffit pas : nuances distinctes, contrastes et légendes lisibles, pour qu’aucun graphique ne soit mal lu."
+          },
+          {
             "label": "Typographie",
             "lead": "Segoe UI, neuf tailles",
             "detail": "La police de Power BI : rien à installer pour l’intégration."
-          },
-          {
-            "label": "Couleurs",
-            "lead": "Une palette par bloc",
-            "detail": "Une couleur principale, et ses nuances pour les séries des graphiques."
           },
           {
             "label": "Espacements",
@@ -527,9 +557,26 @@
             "detail": "De 0 à 144 pixels, la même sur chaque écran."
           },
           {
+            "label": "Composants",
+            "lead": "Nommés pour l’intégration",
+            "detail": "Chaque composant est présenté et nommé dans les calques, pour que les intégrateurs le retrouvent."
+          },
+          {
             "label": "Livraison",
             "lead": "Rien à deviner",
-            "detail": "Maquettes, composants et design system remis aux développeurs Power BI d’AstraZeneca, qui ont intégré les écrans."
+            "detail": "Sept écrans et leurs composants couvrent tous les cas définis en atelier ; les autres pages s’assemblent à partir d’eux."
+          }
+        ],
+        "figures": [
+          {
+            "image": "palettes",
+            "alt": "Palettes du design system : textes, fonds et bordures, puis une couleur principale et ses gammes pour chacun des quatre blocs",
+            "caption": "Les palettes"
+          },
+          {
+            "image": "spacing",
+            "alt": "Échelle d’espacements de 0 à 144 pixels, appliquée sur la page Ressources, noms floutés",
+            "caption": "Les espacements"
           }
         ]
       }

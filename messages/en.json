@@ -436,18 +436,18 @@
               "text": "scoping, workshops"
             },
             {
-              "name": "The Medical Data Intelligence experts:",
-              "text": "the domain"
+              "name": "Domain experts:",
+              "text": "teaching me the domain"
             },
             {
-              "name": "AstraZeneca’s Power BI developers:",
+              "name": "Power BI developers:",
               "text": "the build"
             }
           ]
         },
         {
           "label": "Tools",
-          "lines": ["Figma, FigJam"]
+          "lines": ["Figma, FigJam", "Power BI, to check what can be built"]
         }
       ],
       "start": {
@@ -466,9 +466,30 @@
           }
         ]
       },
-      "workshops": {
-        "title": "Understand before drawing",
-        "body": "I took part in both workshops, run by the project manager. The first set the identity: corporate, serious, clear, uncluttered. The second set the scope: who sees which page, and which screens matter most. An inventory sorted the charts into ten types, to handle the most frequent first."
+      "trade": {
+        "title": "Learning the trade",
+        "items": [
+          {
+            "label": "Vocabulary",
+            "lead": "Speaking in acronyms",
+            "detail": "HCP, MSL, TA, FTE, ToT: learned with the experts, to know what each figure measures."
+          },
+          {
+            "label": "Use",
+            "lead": "A tablet, before and during the meeting",
+            "detail": "An MSL prepares a visit to a doctor, then shows the relevant figures on the same tablet. What they look for depends on what they want to present: every piece of information had to be a few gestures away."
+          },
+          {
+            "label": "Workshops",
+            "lead": "Two workshops",
+            "detail": "Run by Unflux’s project manager. The first set the identity: corporate, serious, clear, uncluttered. The second set the scope: who sees which page, and which screens matter most."
+          },
+          {
+            "label": "Inventory",
+            "lead": "Ten types of chart",
+            "detail": "Sorted to handle the most frequent first."
+          }
+        ]
       },
       "choices": {
         "title": "Three choices",
@@ -487,7 +508,7 @@
           {
             "label": "Roles",
             "title": "One view per role",
-            "body": "Director, MSL lead, MSL: each page comes in three views, one click apart. The active filters stay listed at the top.",
+            "body": "Director, MSL lead, MSL (scientists who meet doctors): each page comes in three views, one click apart.",
             "figures": [
               {
                 "image": "views",
@@ -497,8 +518,8 @@
           },
           {
             "label": "Filters",
-            "title": "Filters put away",
-            "body": "In the old report, the filters filled the banner of every page. They move to a panel, opened on demand.",
+            "title": "Untangled filters",
+            "body": "Each page used to stack drop-down lists that overlapped, some of them twice: getting back to the same result meant redoing several selections. Categories move to the left, filters into a panel opened on demand, and the active ones stay listed at the top.",
             "figures": [
               {
                 "image": "filters",
@@ -508,18 +529,27 @@
           }
         ]
       },
+      "powerbi": {
+        "title": "Staying within Power BI",
+        "body": "I had never worked with Power BI. I was given access to their online reports to study what existed, and every proposal was checked with the developers who would build it. Two constraints framed everything: each page is a grid of blocks, and the charts are those Power BI already offers. The design worked on the rest: colours, typography, spacing, labels, navigation."
+      },
+      "limits": {
+        "title": "Planning for edge cases",
+        "body": "Going through the existing Power BI app, I listed what could break: a label too long, more data than expected, a header full of active filters. Each case has its rule of size, spacing and truncation. I also reported the mix of English and French in the labels, left by the original build: fixing it meant too many risky changes in the data.",
+        "alt": "Header of the HCP page: nine active filters over two lines, beside a scrolling table"
+      },
       "system": {
         "title": "The design system",
         "items": [
           {
+            "label": "Colours",
+            "lead": "One palette per block",
+            "detail": "Built from the aubergine of the AstraZeneca logo and its gold, made brighter so that text and icons stay readable on it. For data experts, a pretty palette is not enough: distinct shades, contrast and readable legends, so that no chart is misread."
+          },
+          {
             "label": "Typography",
             "lead": "Segoe UI, nine sizes",
             "detail": "Power BI’s own font: nothing to install for the build."
-          },
-          {
-            "label": "Colours",
-            "lead": "One palette per block",
-            "detail": "A main colour, and its shades for the series of the charts."
           },
           {
             "label": "Spacing",
@@ -527,9 +557,26 @@
             "detail": "From 0 to 144 pixels, the same on every screen."
           },
           {
+            "label": "Components",
+            "lead": "Named for the build",
+            "detail": "Each component is shown and named in the layers, so the developers can find it."
+          },
+          {
             "label": "Handover",
             "lead": "Nothing to guess",
-            "detail": "Mockups, components and design system handed to AstraZeneca’s Power BI developers, who built the screens."
+            "detail": "Seven screens and their components cover every case defined in the workshops; the other pages are put together from them."
+          }
+        ],
+        "figures": [
+          {
+            "image": "palettes",
+            "alt": "Design system palettes: text, background and border colours, then a main colour and its ranges for each of the four blocks",
+            "caption": "The palettes"
+          },
+          {
+            "image": "spacing",
+            "alt": "Spacing scale from 0 to 144 pixels, applied to the Resources page, names blurred",
+            "caption": "The spacing"
           }
         ]
       }
