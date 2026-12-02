@@ -584,8 +584,8 @@
   },
   "NotFound": {
     "label": "Error 404",
-    "title": "Nothing here",
-    "body": "This address leads to no page. The link may be old, or mistyped.",
+    "title": "Nothing here…",
+    "body": "This address leads to no page.\nThe link may be old, or mistyped.",
     "home": "Back to the home page",
     "agents": "See how this site was made"
   },

@@ -584,8 +584,8 @@
   },
   "NotFound": {
     "label": "Erreur 404",
-    "title": "Rien par ici",
-    "body": "Cette adresse ne mène à aucune page. Le lien est peut-être ancien, ou mal recopié.",
+    "title": "Rien par ici…",
+    "body": "Cette adresse ne mène à aucune page.\nLe lien est peut-être ancien, ou mal recopié.",
     "home": "Revenir à l’accueil",
     "agents": "Voir comment ce site est fait"
   },

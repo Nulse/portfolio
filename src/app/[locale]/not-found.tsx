@@ -24,9 +24,14 @@ export default function NotFound() {
         <Heading as="h1" size="section">
           {t("title")}
         </Heading>
-        <Lede className="max-w-[32ch] text-balance">{t("body")}</Lede>
+        <Lede className="max-w-[32ch] text-balance whitespace-pre-line">
+          {t("body")}
+        </Lede>
         <p className="mt-fluid-xs flex flex-wrap items-center gap-x-14 gap-y-4 font-medium">
-          <ActionLink href={getPathname({ href: "/", locale })}>
+          <ActionLink
+            href={getPathname({ href: "/", locale })}
+            direction="left"
+          >
             {t("home")}
           </ActionLink>
           <TextLink href={PAGES.agents.path}>{t("agents")}</TextLink>

@@ -3,7 +3,7 @@ import { ArrowIcon } from "@/components/icons";
 type ActionLinkProps = {
   href: string;
   children: string;
-  direction?: "down" | "right";
+  direction?: "down" | "right" | "left";
   className?: string;
 };
 
@@ -30,7 +30,9 @@ type ActionMarkProps = Pick<ActionLinkProps, "direction">;
 // Arrow of a link of class `action-link`. It is drawn twice, so that one can
 // leave the circle while the other comes in (styles/components/action-link.css).
 export function ActionMark({ direction = "right" }: ActionMarkProps) {
-  const rotation = direction === "down" ? "rotate-90" : "";
+  const rotation = { down: "rotate-90", right: "", left: "rotate-180" }[
+    direction
+  ];
 
   return (
     <span className={`action-mark ${rotation}`} aria-hidden="true">
