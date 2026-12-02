@@ -173,7 +173,7 @@
       "cvSubject": "CV request"
     },
     "contact": {
-      "title": "Contact",
+      "title": "Let’s talk",
       "lead": "I’m available to join a team,\nas a design engineer or\nsenior front-end developer.",
       "body": "I live in the Annecy and Geneva area.\nA role, a question about my work?\nWrite to me, I’d be glad to talk about it."
     },
@@ -242,6 +242,36 @@
             "label": "The reviewers",
             "lead": "They judge",
             "detail": "Three agents that did not write the code and see only what their role requires."
+          }
+        ]
+      },
+      "technical": {
+        "title": "Technical choices",
+        "items": [
+          {
+            "label": "Rendering",
+            "lead": "Pages built ahead of time",
+            "detail": "Next.js generates the HTML when the site is built. Astro would be enough; Next.js is the tool of the product teams I want to join."
+          },
+          {
+            "label": "System",
+            "lead": "A class outside the system does not exist",
+            "detail": "Tailwind’s default colours, sizes and breakpoints are removed: a colour goes through the tokens of the design system."
+          },
+          {
+            "label": "Components",
+            "lead": "Variants carry the look",
+            "detail": "className only places a component. It looks the same everywhere."
+          },
+          {
+            "label": "Languages",
+            "lead": "One address per language",
+            "detail": "No cookie, no redirect. A missing translation stops the build."
+          },
+          {
+            "label": "Checks",
+            "lead": "Nothing ends on a failure",
+            "detail": "The agent is sent back to work once if the fast checks fail. GitHub reruns everything on each push. axe sees only part of the defects."
           }
         ]
       },
@@ -553,10 +583,11 @@
     }
   },
   "NotFound": {
-    "title": "Page not found",
-    "body": "This address does not lead to any page of this site.",
-    "home": "Go to the home page",
-    "agents": "Read the case study of this site"
+    "label": "Error 404",
+    "title": "Nothing here…",
+    "body": "This address leads to no page.\nThe link may be old, or mistyped.",
+    "home": "Back to the home page",
+    "agents": "See how this site was made"
   },
   "Legal": {
     "title": "Legal notice",
