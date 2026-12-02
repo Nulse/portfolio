@@ -185,12 +185,12 @@ test("an unknown address answers 404 in its language", async ({ page }) => {
   const french = await page.goto("/nulle-part");
   expect(french?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Hors de la carte",
+    "Rien par ici",
   );
   const english = await page.goto("/en/nowhere/at/all");
   expect(english?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Off the map",
+    "Nothing here",
   );
   await expect(
     page.getByRole("link", { name: "Back to the home page" }),

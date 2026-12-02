@@ -584,7 +584,7 @@
   },
   "NotFound": {
     "label": "Erreur 404",
-    "title": "Hors de la carte",
+    "title": "Rien par ici",
     "body": "Cette adresse ne mène à aucune page. Le lien est peut-être ancien, ou mal recopié.",
     "home": "Revenir à l’accueil",
     "agents": "Voir comment ce site est fait"
