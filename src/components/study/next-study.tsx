@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { type Locale, useLocale, useTranslations } from "next-intl";
 import archie from "@/assets/archie/screens.webp";
+import cockpit from "@/assets/cockpit/hero.webp";
 import homeEn from "@/assets/study/home-en.jpg";
 import homeFr from "@/assets/study/home-fr.jpg";
 import { NextLink } from "@/components/study/next-link";
@@ -11,6 +12,7 @@ import { PAGES, type StudyId } from "@/lib/pages";
 
 const IMAGES: Record<StudyId, Record<Locale, StaticImageData>> = {
   archie: { fr: archie, en: archie },
+  cockpit: { fr: cockpit, en: cockpit },
   agents: { fr: homeFr, en: homeEn },
 };
 

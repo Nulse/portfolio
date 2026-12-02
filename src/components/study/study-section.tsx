@@ -6,7 +6,8 @@ type StudySectionProps = {
   title: string;
   // Under the title, on its column: what follows has its own.
   intro?: string;
-  children: ReactNode;
+  // Without it, the section is its title and its introduction.
+  children?: ReactNode;
 };
 
 export function StudySection({

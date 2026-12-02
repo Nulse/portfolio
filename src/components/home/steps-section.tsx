@@ -1,14 +1,17 @@
 import { useTranslations } from "next-intl";
+import cockpit from "@/assets/cockpit/hero.webp";
 import { ArchieBento } from "@/components/home/archie-bento";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
 import { Quote } from "@/components/ui/callout";
+import { Gallery } from "@/components/ui/gallery";
 import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import { Visual } from "@/components/ui/visual";
+import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 
 const STEPS = ["understand", "design", "build", "verify"] as const;
@@ -56,7 +59,9 @@ export function StepsSection() {
             <Project
               title={t("design.project")}
               meta={t("design.meta")}
-              visual={placeholder}
+              visual={
+                <Gallery items={[{ media: cockpit, alt: t("design.alt") }]} />
+              }
               notes={<Note label={t("alsoLabel")}>{t("design.also")}</Note>}
             >
               <p>{t("design.body")}</p>
@@ -64,7 +69,7 @@ export function StepsSection() {
                 {t("design.quote")}
               </Quote>
               <LinkGroup>
-                <TextLink href="/cockpit-medical">
+                <TextLink href={PAGES.cockpit.path}>
                   {t("caseStudyLabel")}
                 </TextLink>
               </LinkGroup>

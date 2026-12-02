@@ -132,17 +132,16 @@ test("search engines stay out before the launch, and of unlisted pages", async (
   await page.goto("/");
   const isOpen = process.env.SITE_INDEXED === "true";
   await expect(robots).toHaveAttribute("content", isOpen ? "index" : "noindex");
-  for (const path of ["/cockpit-medical", "/legal"]) {
-    await page.goto(path);
-    await expect(robots).toHaveAttribute("content", "noindex");
-  }
+  await page.goto("/legal");
+  await expect(robots).toHaveAttribute("content", "noindex");
 
   expect(await (await request.get("/robots.txt")).text()).toContain(
     "https://ravier.dev/sitemap.xml",
   );
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("<loc>https://ravier.dev/en/archie</loc>");
-  expect(sitemap).not.toMatch(/cockpit|legal/);
+  expect(sitemap).toContain("<loc>https://ravier.dev/cockpit-medical</loc>");
+  expect(sitemap).not.toContain("legal");
 });
 
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
@@ -294,8 +293,10 @@ test("a study leads to the next one", async ({ page }) => {
     .getByRole("navigation", { name: "Étude suivante" })
     .getByRole("link")
     .click();
-  await expect(page).toHaveURL(/\/agents$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Portfolio");
+  await expect(page).toHaveURL(/\/cockpit-medical$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Cockpit Medical",
+  );
 });
 
 test("the language of a link shows with the keyboard and Escape hides it", async ({

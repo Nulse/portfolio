@@ -49,6 +49,7 @@
       "design": {
         "label": "Design",
         "project": "Cockpit Medical",
+        "alt": "Cockpit Medical screens tilted on a plum background",
         "meta": "AstraZeneca France · 2024",
         "body": "The brief: “a coat of paint” on the Power BI dashboards of the Medical Data Intelligence team. Trained in the domain by the experts who use them every day, I proposed rethinking the navigation, the labels and the information hierarchy as well. The team approved the redesign, delivered with a design system precise enough that the Power BI developers had nothing to guess.",
         "also": "understand a domain, through sessions with the experts.",
@@ -189,7 +190,6 @@
   "Study": {
     "next": "Next study",
     "links": "See also",
-    "pending": "This case study is being written.",
     "agents": {
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
@@ -413,6 +413,124 @@
           "Know what is true about me: that takes a written source, and someone to contradict it.",
           "Judge its own work: most of the mistakes listed above passed the checks in place at the time.",
           "Stop: without instructions, an agent adds an effect, an adjective, a section."
+        ]
+      }
+    },
+    "cockpit": {
+      "title": "Cockpit Medical",
+      "description": "Cockpit Medical case study, AstraZeneca France: Power BI dashboards redesigned, one colour per block, one view per role, a design system for the Power BI developers.",
+      "lede": "The brief: “a coat of paint” on the Power BI dashboards of AstraZeneca’s Medical Data Intelligence team. I proposed rethinking the navigation, the labels and the information hierarchy as well.",
+      "summary": "Power BI dashboards redesigned",
+      "date": "2024",
+      "heroAlt": "Cockpit Medical screens tilted on a plum background: interactions, healthcare professionals, resources, filters",
+      "facts": [
+        {
+          "label": "My role",
+          "lines": ["Art direction", "UX design", "Design system"]
+        },
+        {
+          "label": "With",
+          "lines": [
+            {
+              "name": "Unflux’s project manager:",
+              "text": "scoping, workshops"
+            },
+            {
+              "name": "The Medical Data Intelligence experts:",
+              "text": "the domain"
+            },
+            {
+              "name": "AstraZeneca’s Power BI developers:",
+              "text": "the build"
+            }
+          ]
+        },
+        {
+          "label": "Tools",
+          "lines": ["Figma, FigJam"]
+        }
+      ],
+      "start": {
+        "title": "The starting point",
+        "body": "A designer at AstraZeneca had already proposed improvements. The team found them too timid and called in an agency.",
+        "figures": [
+          {
+            "image": "before",
+            "alt": "Old Resources page: a navy banner full of filters, a table and charts in yellow and plum, names blurred",
+            "caption": "Before: Power BI, August 2024"
+          },
+          {
+            "image": "after",
+            "alt": "The same page redesigned: navigation by block on the left, three views at the top, key figures, charts in shades of plum, names blurred",
+            "caption": "After: the same page"
+          }
+        ]
+      },
+      "workshops": {
+        "title": "Understand before drawing",
+        "body": "I took part in both workshops, run by the project manager. The first set the identity: corporate, serious, clear, uncluttered. The second set the scope: who sees which page, and which screens matter most. An inventory sorted the charts into ten types, to handle the most frequent first."
+      },
+      "choices": {
+        "title": "Three choices",
+        "items": [
+          {
+            "label": "Navigation",
+            "title": "One colour per block",
+            "body": "Resources, Execution, Impact, Landmarks: each block has its colour, carried into its charts. You know where you are without reading the title.",
+            "figures": [
+              {
+                "image": "nav",
+                "alt": "Navigation bar: Resources in plum, the Execution icons below, a “Healthcare professionals” tooltip"
+              }
+            ]
+          },
+          {
+            "label": "Roles",
+            "title": "One view per role",
+            "body": "Director, MSL lead, MSL: each page comes in three views, one click apart. The active filters stay listed at the top.",
+            "figures": [
+              {
+                "image": "views",
+                "alt": "Header of the Interactions page: Global & TA view selected in teal, active filters on the right, chart of ambition against interactions"
+              }
+            ]
+          },
+          {
+            "label": "Filters",
+            "title": "Filters put away",
+            "body": "In the old report, the filters filled the banner of every page. They move to a panel, opened on demand.",
+            "figures": [
+              {
+                "image": "filters",
+                "alt": "Filter panel open on the left: therapeutic area, date, MSL, type of day"
+              }
+            ]
+          }
+        ]
+      },
+      "system": {
+        "title": "The design system",
+        "items": [
+          {
+            "label": "Typography",
+            "lead": "Segoe UI, nine sizes",
+            "detail": "Power BI’s own font: nothing to install for the build."
+          },
+          {
+            "label": "Colours",
+            "lead": "One palette per block",
+            "detail": "A main colour, and its shades for the series of the charts."
+          },
+          {
+            "label": "Spacing",
+            "lead": "A single scale",
+            "detail": "From 0 to 144 pixels, the same on every screen."
+          },
+          {
+            "label": "Handover",
+            "lead": "Nothing to guess",
+            "detail": "Mockups, components and design system handed to AstraZeneca’s Power BI developers, who built the screens."
+          }
         ]
       }
     },

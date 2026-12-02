@@ -49,6 +49,7 @@
       "design": {
         "label": "Concevoir",
         "project": "Cockpit Medical",
+        "alt": "Écrans de Cockpit Medical inclinés sur fond prune",
         "meta": "AstraZeneca France · 2024",
         "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
         "also": "comprendre un métier, au fil des séances avec les experts.",
@@ -189,7 +190,6 @@
   "Study": {
     "next": "Étude suivante",
     "links": "À voir",
-    "pending": "Étude de cas en cours d’écriture.",
     "agents": {
       "title": "Portfolio",
       "metaTitle": "Portfolio fait avec des agents IA",
@@ -413,6 +413,124 @@
           "Savoir ce qui est vrai sur moi : il faut une source écrite, et quelqu’un pour la contredire.",
           "Juger son propre travail : la plupart des erreurs listées plus haut passaient les vérifications du moment.",
           "S’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
+        ]
+      }
+    },
+    "cockpit": {
+      "title": "Cockpit Medical",
+      "description": "Étude de cas Cockpit Medical, AstraZeneca France : tableaux de bord Power BI refondus, une couleur par bloc, une vue par rôle, un design system pour les développeurs Power BI.",
+      "lede": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence d’AstraZeneca. J’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information.",
+      "summary": "Refonte de tableaux de bord Power BI",
+      "date": "2024",
+      "heroAlt": "Écrans de Cockpit Medical inclinés sur fond prune : interactions, professionnels de santé, ressources, filtres",
+      "facts": [
+        {
+          "label": "Mon rôle",
+          "lines": ["Direction artistique", "Conception UX", "Design system"]
+        },
+        {
+          "label": "Avec",
+          "lines": [
+            {
+              "name": "Le chef de projet d’Unflux :",
+              "text": "cadrage, ateliers"
+            },
+            {
+              "name": "Les experts Medical Data Intelligence :",
+              "text": "le métier"
+            },
+            {
+              "name": "Les développeurs Power BI d’AstraZeneca :",
+              "text": "l’intégration"
+            }
+          ]
+        },
+        {
+          "label": "Outils",
+          "lines": ["Figma, FigJam"]
+        }
+      ],
+      "start": {
+        "title": "Le point de départ",
+        "body": "Un graphiste d’AstraZeneca avait déjà proposé des améliorations. L’équipe les a jugées trop timides et a fait appel à une agence.",
+        "figures": [
+          {
+            "image": "before",
+            "alt": "Ancienne page Ressources : bandeau bleu marine plein de filtres, tableau et graphiques en jaune et prune, noms floutés",
+            "caption": "Avant : Power BI, août 2024"
+          },
+          {
+            "image": "after",
+            "alt": "Même page refondue : navigation par bloc à gauche, trois vues en haut, chiffres clés, graphiques en nuances de prune, noms floutés",
+            "caption": "Après : la même page"
+          }
+        ]
+      },
+      "workshops": {
+        "title": "Comprendre avant de dessiner",
+        "body": "J’ai participé aux deux ateliers animés par le chef de projet. Le premier a fixé l’identité : corporate, sérieuse, claire, épurée. Le second a fixé le périmètre : qui voit quelle page, et quels écrans comptent le plus. Un inventaire a classé les graphiques en dix types, pour traiter d’abord les plus fréquents."
+      },
+      "choices": {
+        "title": "Trois choix",
+        "items": [
+          {
+            "label": "Navigation",
+            "title": "Une couleur par bloc",
+            "body": "Ressources, Exécution, Impact, Landmarks : chaque bloc a sa couleur, reprise dans ses graphiques. On sait où l’on est sans lire le titre.",
+            "figures": [
+              {
+                "image": "nav",
+                "alt": "Barre de navigation : Ressources en prune, les icônes d’Exécution en dessous, une infobulle « Healthcare professionals »"
+              }
+            ]
+          },
+          {
+            "label": "Rôles",
+            "title": "Une vue par rôle",
+            "body": "Directeur, responsable des MSL, MSL : chaque page existe en trois vues, à un clic l’une de l’autre. Les filtres actifs restent affichés en haut.",
+            "figures": [
+              {
+                "image": "views",
+                "alt": "En-tête de la page Interactions : vue Global & TA sélectionnée en turquoise, filtres actifs à droite, graphique de l’ambition contre les interactions"
+              }
+            ]
+          },
+          {
+            "label": "Filtres",
+            "title": "Les filtres rangés",
+            "body": "Dans l’ancien rapport, les filtres occupaient le bandeau de chaque page. Ils passent dans un panneau, ouvert à la demande.",
+            "figures": [
+              {
+                "image": "filters",
+                "alt": "Panneau de filtres ouvert sur la gauche : aire thérapeutique, date, MSL, type de jour"
+              }
+            ]
+          }
+        ]
+      },
+      "system": {
+        "title": "Le design system",
+        "items": [
+          {
+            "label": "Typographie",
+            "lead": "Segoe UI, neuf tailles",
+            "detail": "La police de Power BI : rien à installer pour l’intégration."
+          },
+          {
+            "label": "Couleurs",
+            "lead": "Une palette par bloc",
+            "detail": "Une couleur principale, et ses nuances pour les séries des graphiques."
+          },
+          {
+            "label": "Espacements",
+            "lead": "Une seule échelle",
+            "detail": "De 0 à 144 pixels, la même sur chaque écran."
+          },
+          {
+            "label": "Livraison",
+            "lead": "Rien à deviner",
+            "detail": "Maquettes, composants et design system remis aux développeurs Power BI d’AstraZeneca, qui ont intégré les écrans."
+          }
         ]
       }
     },

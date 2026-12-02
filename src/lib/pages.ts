@@ -1,7 +1,7 @@
 // Place of the home page a page goes back to.
 export type Back = { to: "projects" | "home"; hash?: string };
 
-export type StudyId = "archie" | "agents";
+export type StudyId = "archie" | "cockpit" | "agents";
 
 export type Page = {
   path: string;
@@ -17,7 +17,7 @@ export const PAGES = {
   archie: {
     path: "/archie",
     back: { to: "projects", hash: "verify" },
-    next: "agents",
+    next: "cockpit",
   },
   agents: {
     path: "/agents",
@@ -27,9 +27,7 @@ export const PAGES = {
   cockpit: {
     path: "/cockpit-medical",
     back: { to: "projects", hash: "design" },
-    next: "archie",
-    // Not written yet.
-    unlisted: true,
+    next: "agents",
   },
   designSystem: {
     path: "/design-system",
