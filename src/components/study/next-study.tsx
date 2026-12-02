@@ -29,7 +29,7 @@ export function NextStudy({ id }: { id: StudyId }) {
     >
       <NextLink href={PAGES[id].path} image={IMAGES[id][locale]}>
         <Label tone="muted">{t("next")}</Label>
-        <span className="flex flex-wrap items-end justify-between gap-x-gutter gap-y-fluid-sm">
+        <span className="flex flex-wrap items-center justify-between gap-x-gutter gap-y-fluid-sm">
           <StudyTitle
             as="span"
             title={t(`${id}.title`)}
