@@ -563,7 +563,7 @@
     "archie": {
       "title": "Archie",
       "description": "Étude de cas Archie, Paris La Défense : un système de couleurs par événement, des animations qui passent l’audit, accessibilité de 44,4 % à 69,8 % pour un objectif de 50 %.",
-      "lede": "Une application d’événements pour le quartier d’affaires de Paris La Défense, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "lede": "Une application d’événements pour un quartier d’affaires, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
       "summary": "Application d’événements pour Paris La Défense",
       "date": "Lancée en mai 2024, en moins de trois mois",
       "links": {

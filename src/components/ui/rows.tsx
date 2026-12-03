@@ -20,7 +20,7 @@ export function DetailList({ rows }: { rows: DetailRow[] }) {
       {rows.map(({ label, lead, name, detail }) => (
         <div key={lead} className={ROW}>
           {/* Lowered a little: beside the raised lead, small caps read as too high. */}
-          <Label as="dt" tone="muted" className={`${LABEL} lg:mt-1`}>
+          <Label as="dt" tone="muted" className={`${LABEL} lg:mt-1.5`}>
             {label}
           </Label>
           {/* Raised a little: at this size, caps that line up exactly look lower. */}

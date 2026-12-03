@@ -563,7 +563,7 @@
     "archie": {
       "title": "Archie",
       "description": "Archie case study, Paris La Défense: a colour system per event, animations that pass the audit, accessibility from 44.4% to 69.8% against a 50% target.",
-      "lede": "An events app for the Paris La Défense business district, put through an accessibility audit. I was alone on the visual layer, performance and accessibility: it was up to me to make the three hold together.",
+      "lede": "An events app for a business district, put through an accessibility audit. I was alone on the visual layer, performance and accessibility: it was up to me to make the three hold together.",
       "summary": "Events app for Paris La Défense",
       "date": "Launched in May 2024, in less than three months",
       "links": {
