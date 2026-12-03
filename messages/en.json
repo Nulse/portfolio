@@ -102,13 +102,13 @@
       "claim": "The same method, on a tool in use.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work and designed the bare minimum: loans, returns, tracking.\n\nClaude Code wrote the code, I reviewed every change. The interface uses shadcn as is: all the effort went into how it is used.",
+      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code, I reviewed every change. As a volunteer with no budget, I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
       "result": "In use since March 2026 by 21 staff across 3 teams.",
       "images": {
         "catalogue": "The games library catalogue open on a laptop, next to a pile of games: 159 games, with their type, age range, condition and availability.",
         "lend": "The lending dialog: pick an existing borrower or add a new one, then the date of the loan.",
-        "loans": "Current loans on a screen: each game lent, its borrower and their team. The names are invented.",
-        "borrowers": "The list of borrowers, with their team and their loans, and the form to add one. The names are invented."
+        "loans": "Current loans on a screen: the team, the date and the length of each loan, which turns from green to red, and the button to record the return.",
+        "borrowers": "The borrowers page: the form to add one, then the list with their team and their loans. The names are invented."
       }
     },
     "others": {

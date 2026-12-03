@@ -102,13 +102,13 @@
       "claim": "La même méthode, sur un outil en service.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, puis conçu l’outil autour de ce qu’elles font chaque jour : prêter un jeu, le récupérer, savoir qui l’a et depuis quand.\n\nClaude Code a écrit le code, j’ai relu chaque changement. Bénévole et sans budget, j’ai pris les composants shadcn sans les redessiner : accessibles et éprouvés, ils m’ont laissé le temps pour le parcours de prêt.",
       "result": "En service depuis mars 2026 : 21 professionnels de 3 services.",
       "images": {
         "catalogue": "Le catalogue de la ludothèque ouvert sur un portable, à côté d’une pile de jeux : 159 jeux, avec leur type, leur âge, leur état et leur disponibilité.",
         "lend": "La fenêtre de prêt : choisir un emprunteur existant ou en créer un, puis la date du prêt.",
-        "loans": "Les emprunts en cours sur un écran : chaque jeu prêté, son emprunteur et son service. Les noms sont fictifs.",
-        "borrowers": "La liste des emprunteurs, avec leur service et leurs emprunts, et le formulaire pour en ajouter un. Les noms sont fictifs."
+        "loans": "Les emprunts en cours sur un écran : le service, la date et la durée de chaque prêt, qui passe du vert au rouge, et le bouton pour enregistrer le retour.",
+        "borrowers": "La page des emprunteurs : le formulaire pour en ajouter un, puis la liste avec leur service et leurs emprunts. Les noms sont fictifs."
       }
     },
     "others": {
