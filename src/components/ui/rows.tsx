@@ -28,7 +28,7 @@ export function DetailList({ rows }: { rows: DetailRow[] }) {
             {lead}
           </dd>
           <dd className="trim-caps col-span-full text-sm text-muted whitespace-pre-line lg:col-start-9 lg:-col-end-1">
-            {name && <span className="block text-ink">{name}</span>}
+            {name && <span className="block font-medium text-ink">{name}</span>}
             {detail}
           </dd>
         </div>
