@@ -103,7 +103,13 @@
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
       "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work and designed the bare minimum: loans, returns, tracking.\n\nClaude Code wrote the code, I reviewed every change. The interface uses shadcn as is: all the effort went into how it is used.",
-      "result": "In use since March 2026 by 21 staff across 3 teams."
+      "result": "In use since March 2026 by 21 staff across 3 teams.",
+      "images": {
+        "catalogue": "The games library catalogue open on a laptop: 159 games, with their type, age range, condition and availability.",
+        "lend": "The lending dialog: pick an existing borrower or add a new one, then the date of the loan.",
+        "durations": "Current loans: the length of each loan turns from green to red as it grows.",
+        "add": "The form to add a game, over the catalogue: name, type, age range, condition and storage place."
+      }
     },
     "others": {
       "title": "Other projects",

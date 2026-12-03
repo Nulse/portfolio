@@ -1,12 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Claim } from "@/components/home/claim";
+import { LudothequeBento } from "@/components/home/ludotheque-bento";
 import { Project } from "@/components/home/project";
 import { Callout } from "@/components/ui/callout";
 import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
-import { Visual } from "@/components/ui/visual";
 
 export function AgentsSection() {
   const t = useTranslations("Home");
@@ -45,7 +45,7 @@ export function AgentsSection() {
         <Project
           title={t("ludotheque.project")}
           meta={t("ludotheque.meta")}
-          visual={<Visual label={t("steps.placeholder")} />}
+          visual={<LudothequeBento />}
         >
           <div className="grid gap-4">
             {t("ludotheque.body")
