@@ -27,7 +27,9 @@ export function AgentsSection() {
           {t("agents.title")}
         </Heading>
         <div className="reveal col-span-full grid gap-6 self-end lg:-col-start-6">
-          <Lede size="md">{t("agents.body")}</Lede>
+          <Lede size="md" className="whitespace-pre-line">
+            {t("agents.body")}
+          </Lede>
           <LinkGroup>
             <TextLink href="/agents">{t("agents.linkLabel")}</TextLink>
             <TextLink href="/design-system">

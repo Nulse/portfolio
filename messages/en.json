@@ -86,7 +86,7 @@
     },
     "agents": {
       "title": "Designing and building with AI agents",
-      "body": "What I delegate to them, what I decide, how I check their work. This site is the example: the case study tells how it was made, failed attempts included.",
+      "body": "What I delegate to them, what I decide, how I check their work.\nThis site is the example: the case study tells how it was made, failed attempts included.",
       "linkLabel": "Read the case study of this site",
       "designSystemLabel": "See the design system"
     },

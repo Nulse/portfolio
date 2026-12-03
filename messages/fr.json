@@ -86,7 +86,7 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site",
       "designSystemLabel": "Voir le design system"
     },
