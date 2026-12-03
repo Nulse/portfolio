@@ -50,7 +50,8 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                   }}
                   onPointerLeave={() => setHovered(null)}
                 >
-                  <Label tone="muted" className="col-span-full lg:col-span-3">
+                  {/* On small screens, the steps wait in the open row. */}
+                  <Label tone="muted" className="lg:col-span-3 max-lg:hidden">
                     {project.label}
                   </Label>
                   <span className="disclosure-name display col-span-full text-3xl lg:col-span-5 lg:whitespace-nowrap">
@@ -71,6 +72,9 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
               >
                 <div className="page-grid gap-y-fluid-sm overflow-hidden *:mb-fluid-sm">
                   <div className="col-span-full grid content-start gap-3 text-sm lg:col-start-4 lg:col-end-8">
+                    <Label tone="muted" className="lg:hidden">
+                      {project.label}
+                    </Label>
                     {project.body.split("\n\n").map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}

@@ -17,9 +17,8 @@ type ContentsProps = {
   onGo: () => void;
 };
 
-const number = (index: number) => String(index + 1).padStart(2, "0");
-
-// The sections, numbered, with the steps of the projects under theirs.
+// The sections, with the steps of the projects under theirs. No numbers: on the
+// home page, numbers name the steps.
 export function Contents({
   sections,
   steps,
@@ -34,7 +33,6 @@ export function Contents({
     go(id);
     onGo();
   };
-  const numbered = sections.length > 1;
 
   return (
     <div className="grid gap-8">
@@ -53,11 +51,7 @@ export function Contents({
               aria-current={section === entry.id ? "true" : undefined}
               onClick={follow(entry.id)}
             >
-              {numbered && (
-                <span className="mnav-number" aria-hidden="true">
-                  {number(index)}
-                </span>
-              )}
+              <span className="mnav-dot" aria-hidden="true" />
               {entry.label}
             </a>
             {entry.id === "projects" && steps.length > 0 && (

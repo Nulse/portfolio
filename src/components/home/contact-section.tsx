@@ -32,7 +32,7 @@ export function ContactSection() {
         {/* At this size, the usual distance to the line looks too large. */}
         <TextLink
           href={`mailto:${EMAIL}`}
-          className="link display pb-0 text-2xl lg:text-3xl"
+          className="link display pb-0 text-3xl"
         >
           {EMAIL}
         </TextLink>

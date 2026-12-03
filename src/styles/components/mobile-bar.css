@@ -16,16 +16,23 @@
   /* --- Bar --------------------------------------------------------------- */
 
   .mnav-bar {
-    @apply fixed inset-x-3 top-2 z-55 flex h-14 items-center gap-1 rounded-full pr-1.5 pl-5;
+    @apply fixed inset-x-3 top-2 z-55 flex h-14 items-center gap-1 rounded-full pr-1.5 pl-4;
     --glass-opacity: 80%;
+
+    /* The name keeps its line; the section gives way. */
+    > :first-child {
+      @apply flex-none whitespace-nowrap;
+    }
   }
 
   /* The names stack in one cell; the frame hides what slides past it. */
   .mnav-where {
-    @apply mr-1 ml-auto grid min-w-0 justify-items-end overflow-hidden text-muted;
+    @apply ml-auto grid min-w-0 grid-cols-[minmax(0,auto)] overflow-hidden pl-2 text-muted;
 
     > * {
-      @apply col-start-1 row-start-1 truncate;
+      @apply col-start-1 row-start-1 max-w-full justify-self-end truncate;
+      /* Tighter than the other labels: the longest name fits on a phone. */
+      letter-spacing: 0.08em;
       animation: where-in var(--duration-md) var(--ease-out) both;
     }
 
@@ -43,7 +50,7 @@
   }
 
   .mnav-language {
-    @apply grid size-11 flex-none place-items-center;
+    @apply grid h-11 w-9 flex-none place-items-center;
   }
 
   /* An ink disc in a ring: the ring fills with the reading of the page. */
@@ -209,28 +216,25 @@
   }
 
   .mnav-contents-section {
-    @apply display flex items-baseline gap-4 py-3 text-3xl;
-
-    /* The section in view: its number darkens and a dot of the accent
-       follows it. The accent alone is too light for text. */
-    &[aria-current] .mnav-number {
-      @apply relative text-ink;
-
-      &::after {
-        @apply absolute top-1/2 -right-1 size-1.5 -translate-y-1/2 rounded-full bg-signal;
-        content: "";
-      }
-    }
+    @apply display flex items-center gap-4 py-3 text-3xl;
   }
 
-  .mnav-number {
-    @apply w-[2.5ch] flex-none font-label text-label text-muted;
-    translate: 0 -0.2em;
+  /* A dot of the accent before the section in view, in a place of its own so
+     the names stay aligned. */
+  .mnav-dot {
+    @apply size-2 flex-none rounded-full bg-signal;
+    scale: 0;
+    transition: scale var(--duration-md) var(--ease-out);
+
+    [aria-current] > & {
+      scale: 1;
+    }
   }
 
   .mnav-contents-steps {
     @apply -mt-1 mb-3 grid;
-    padding-left: calc(2.5ch + 1rem);
+    /* Lined up with the names, past the place of the dot. */
+    padding-left: calc(0.5rem + 1rem);
 
     a {
       @apply relative block py-2.5 text-muted;

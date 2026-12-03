@@ -12,7 +12,7 @@ export function Hero() {
       id="top"
       titleId="hero-title"
       tone={1}
-      className="page-grid relative items-end gap-y-10 pt-24 pb-fluid-lg lg:min-h-svh"
+      className="page-grid relative items-end gap-y-10 pt-26 pb-fluid-lg lg:min-h-svh lg:pt-24"
     >
       <div className="relative z-2 col-span-full grid justify-items-start lg:col-span-7">
         <h1
