@@ -61,9 +61,14 @@
         "claim": "Une interface qui tient dans la durée : elle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne · 2023",
-        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. En 2026, la marque a changé de couleurs : le thème a suivi, sans retoucher les composants.",
+        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. En 2026, la marque a changé de couleurs : six lignes dans un seul fichier, aucun composant retouché.",
         "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
-        "linkLabel": "Voir le configurateur en ligne"
+        "linkLabel": "Voir le configurateur en ligne",
+        "images": {
+          "showcase": "Le store sur ordinateur et sur téléphone : l’accueil avec la JS50, et le configurateur de la JS60 avec le défilement de ses images",
+          "configurator": "Le configurateur en ligne de la JS60 : la voiture à gauche, les finitions à droite, le prix et la commande dans le bandeau du bas",
+          "dealers": "Le choix du distributeur : la carte et la liste des magasins proches, celui retenu mis en évidence"
+        }
       },
       "verify": {
         "label": "Vérifier",

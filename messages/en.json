@@ -61,9 +61,14 @@
         "claim": "An interface that lasts: it evolves without everything breaking.",
         "project": "Ligier configurator",
         "meta": "E-commerce · 2023",
-        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. In 2026, the brand changed colours: the theme followed, without touching the components.",
+        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. In 2026, the brand changed colours: six lines in a single file, no component touched.",
         "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
-        "linkLabel": "See the live configurator"
+        "linkLabel": "See the live configurator",
+        "images": {
+          "showcase": "The store on a laptop and a phone: the home page with the JS50, and the JS60 configurator with its image slider",
+          "configurator": "The JS60 online configurator: the car on the left, trims on the right, price and order in the bottom bar",
+          "dealers": "Choosing a dealer: the map and the list of nearby shops, the chosen one highlighted"
+        }
       },
       "verify": {
         "label": "Verify",

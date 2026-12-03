@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import cockpit from "@/assets/cockpit/hero.webp";
 import { ArchieBento } from "@/components/home/archie-bento";
+import { LigierBento } from "@/components/home/ligier-bento";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
@@ -83,7 +84,7 @@ export function StepsSection() {
             <Project
               title={t("build.project")}
               meta={t("build.meta")}
-              visual={placeholder}
+              visual={<LigierBento />}
               notes={<Note label={t("creditLabel")}>{t("build.credit")}</Note>}
             >
               <Paragraphs text={t("build.body")} />
