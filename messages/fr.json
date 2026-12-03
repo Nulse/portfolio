@@ -563,7 +563,7 @@
     "archie": {
       "title": "Archie",
       "description": "Étude de cas Archie, Paris La Défense : un système de couleurs par événement, des animations qui passent l’audit, accessibilité de 44,4 % à 69,8 % pour un objectif de 50 %.",
-      "lede": "Une application d’événements pour un établissement public, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "lede": "Une application d’événements pour le quartier d’affaires de Paris La Défense, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
       "summary": "Application d’événements pour Paris La Défense",
       "date": "Lancée en mai 2024, en moins de trois mois",
       "links": {
@@ -794,7 +794,7 @@
       "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie, dans trois directions.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales.",
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande et sur les étiquettes.",
       "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
     },
     "examples": {

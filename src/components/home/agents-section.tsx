@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Claim } from "@/components/home/claim";
 import { Project } from "@/components/home/project";
 import { Callout } from "@/components/ui/callout";
 import { Heading } from "@/components/ui/heading";
@@ -40,9 +41,7 @@ export function AgentsSection() {
       </div>
       {/* Ties the project to the section: made the way the title says. */}
       <div className="grid gap-fluid-md">
-        <Lede size="md" className="step-claim reveal max-w-[30ch] text-balance">
-          {t("ludotheque.claim")}
-        </Lede>
+        <Claim>{t("ludotheque.claim")}</Claim>
         <Project
           title={t("ludotheque.project")}
           meta={t("ludotheque.meta")}

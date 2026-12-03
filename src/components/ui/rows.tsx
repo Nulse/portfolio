@@ -19,10 +19,12 @@ export function DetailList({ rows }: { rows: DetailRow[] }) {
     <dl className="grid gap-fluid-sm">
       {rows.map(({ label, lead, name, detail }) => (
         <div key={lead} className={ROW}>
-          <Label as="dt" tone="muted" className={LABEL}>
+          {/* Lowered a little: beside the raised lead, small caps read as too high. */}
+          <Label as="dt" tone="muted" className={`${LABEL} lg:mt-1`}>
             {label}
           </Label>
-          <dd className="display trim-caps col-span-full text-2xl text-balance lg:col-start-4 lg:col-end-9">
+          {/* Raised a little: at this size, caps that line up exactly look lower. */}
+          <dd className="display trim-caps col-span-full text-2xl text-balance lg:col-start-4 lg:col-end-9 lg:-mt-[0.09em]">
             {lead}
           </dd>
           <dd className="trim-caps col-span-full text-sm text-muted whitespace-pre-line lg:col-start-9 lg:-col-end-1">

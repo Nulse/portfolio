@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Lede } from "@/components/ui/lede";
+import { Claim } from "@/components/home/claim";
 
 type StepProps = {
   id: string;
@@ -23,9 +23,7 @@ export function Step({ id, label, claim, children }: StepProps) {
       <h2 id={headingId} className="display text-2xl text-muted lg:sr-only">
         {label}
       </h2>
-      <Lede size="md" className="step-claim reveal max-w-[30ch] text-balance">
-        {claim}
-      </Lede>
+      <Claim>{claim}</Claim>
       <div className="grid gap-fluid-xl">{children}</div>
     </section>
   );
