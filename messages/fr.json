@@ -102,8 +102,8 @@
       "inandfi": {
         "project": "IN&FI Crédits",
         "meta": "Courtier en crédit · 2022 – 2026",
-        "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, des demandes de prêt en plusieurs étapes selon le projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
-        "link": "Voir les simulateurs"
+        "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, un questionnaire en plusieurs étapes pour décrire son projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
+        "link": "Voir le questionnaire « Votre projet »"
       },
       "villa": {
         "project": "Villa Beausoleil",
@@ -113,7 +113,7 @@
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
-        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface et sa couche visuelle en code. Le CTO a écrit l’essentiel des composants et la couche données."
+        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
@@ -706,7 +706,7 @@
           {
             "label": "En amont",
             "lead": "Des règles écrites avec le client",
-            "detail": "J’ai participé à formaliser avec lui une matrice d’accessibilité et une matrice d’écoconception (RGESN)."
+            "detail": "J’ai participé à formaliser avec lui une matrice d’accessibilité et une matrice d’écoconception (RGESN). Le site respecte 70 % des critères RGESN."
           },
           {
             "label": "Le constat",

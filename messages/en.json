@@ -102,8 +102,8 @@
       "inandfi": {
         "project": "IN&FI Crédits",
         "meta": "Credit broker · 2022 – 2026",
-        "body": "The website of a network of credit brokers: simulators, multi-step loan requests by type of project, a page for each agency. I evolved it in stages, from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
-        "link": "See the simulators"
+        "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I evolved it in stages, from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
+        "link": "See the “Your project” questionnaire"
       },
       "villa": {
         "project": "Villa Beausoleil",
@@ -113,7 +113,7 @@
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
-        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface and its visual layer in code. The CTO wrote most of the components and the data layer."
+        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
@@ -706,7 +706,7 @@
           {
             "label": "Upstream",
             "lead": "Rules written with the client",
-            "detail": "I took part in drawing up an accessibility matrix and an eco-design (RGESN) matrix with them."
+            "detail": "I took part in drawing up an accessibility matrix and an eco-design (RGESN) matrix with them. The site meets 70% of the RGESN criteria."
           },
           {
             "label": "The finding",

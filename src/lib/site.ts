@@ -14,7 +14,7 @@ export const LINKS = {
   behance: { url: "https://www.behance.net/Nulse" },
   ligier: { url: "https://store.ligier.fr/" },
   inandfi: {
-    url: "https://www.inandfi-credits.fr/simulateurs",
+    url: "https://www.inandfi-credits.fr/services/pret-immobilier",
     language: "fr",
   },
   archie: { url: ARCHIE_URL, language: "fr" },
