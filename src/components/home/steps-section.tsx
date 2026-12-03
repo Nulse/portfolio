@@ -33,7 +33,9 @@ export function StepsSection() {
           {t("title")}
         </Heading>
         <Lede className="reveal whitespace-pre-line">{t("intro")}</Lede>
-        <p className="reveal max-w-[52ch] text-pretty">{t("context")}</p>
+        <p className="reveal max-w-[52ch] text-pretty whitespace-pre-line">
+          {t("context")}
+        </p>
       </header>
 
       <div className="page-grid">
@@ -53,7 +55,7 @@ export function StepsSection() {
                 <Note label={t("creditLabel")}>{t("understand.credit")}</Note>
               }
             >
-              <p>{t("understand.body")}</p>
+              <Paragraphs text={t("understand.body")} />
             </Project>
           </Step>
 
@@ -65,7 +67,7 @@ export function StepsSection() {
                 <Gallery items={[{ media: cockpit, alt: t("design.alt") }]} />
               }
             >
-              <p>{t("design.body")}</p>
+              <Paragraphs text={t("design.body")} />
               <Quote source={t("design.quoteSource")}>
                 {t("design.quote")}
               </Quote>
@@ -84,7 +86,7 @@ export function StepsSection() {
               visual={placeholder}
               notes={<Note label={t("creditLabel")}>{t("build.credit")}</Note>}
             >
-              <p>{t("build.body")}</p>
+              <Paragraphs text={t("build.body")} />
               <LinkGroup>
                 <TextLink href={LINKS.ligier}>{t("build.linkLabel")}</TextLink>
               </LinkGroup>
@@ -98,7 +100,7 @@ export function StepsSection() {
               visual={<ArchieBento />}
               notes={<Note label={t("creditLabel")}>{t("verify.credit")}</Note>}
             >
-              <p>{t("verify.body")}</p>
+              <Paragraphs text={t("verify.body")} />
               <LinkGroup>
                 <TextLink href="/archie">{t("caseStudyLabel")}</TextLink>
                 <TextLink href={LINKS.archieStatement}>
@@ -110,5 +112,16 @@ export function StepsSection() {
         </div>
       </div>
     </Section>
+  );
+}
+
+// A text whose paragraphs are separated by an empty line.
+function Paragraphs({ text }: { text: string }) {
+  return (
+    <div className="grid gap-4">
+      {text.split("\n\n").map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
   );
 }

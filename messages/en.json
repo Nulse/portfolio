@@ -36,14 +36,14 @@
     "steps": {
       "title": "How I work",
       "intro": "Understand, design, build, verify:\nthe four stages of my work, each shown by one project.",
-      "context": "The projects below were done at an agency, Unflux, before I started working with AI agents.",
+      "context": "The projects below were done at an agency, Unflux,\nbefore I started working with AI agents.",
       "creditLabel": "With:",
       "understand": {
         "label": "Understand a domain",
         "claim": "Learn the work of the people who will use the interface, before the first mockup.",
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
-        "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings. In workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
+        "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings.\n\nIn workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
         "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions."
       },
       "design": {
@@ -61,7 +61,7 @@
         "claim": "An interface that lasts: it evolves without everything breaking.",
         "project": "Ligier configurator",
         "meta": "E-commerce · 2023",
-        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages. On Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. In 2026, the brand changed colours: the theme followed, without touching the components.",
+        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. In 2026, the brand changed colours: the theme followed, without touching the components.",
         "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
         "linkLabel": "See the live configurator"
       },
@@ -70,7 +70,7 @@
         "claim": "Put the work in front of outside eyes, and hold the result.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm. In sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance: the site reaches 69.8%.",
+        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance: the site reaches 69.8%.",
         "credit": "Clint Agency for the art direction, the CTO and the Unflux team for the architecture, the back end and part of the components.",
         "linkLabel": "Read the accessibility statement",
         "images": {

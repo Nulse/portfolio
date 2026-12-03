@@ -36,14 +36,14 @@
     "steps": {
       "title": "Comment je travaille",
       "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier, chacun montré par un projet.",
-      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux, avant que je travaille avec des agents IA.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,\navant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
         "claim": "Apprendre le métier de ceux qui utiliseront l’interface, avant la première maquette.",
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
-        "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales. En ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
+        "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales.\n\nEn ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
         "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits."
       },
       "design": {
@@ -61,7 +61,7 @@
         "claim": "Une interface qui tient dans la durée : elle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne · 2023",
-        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues. Sur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. En 2026, la marque a changé de couleurs : le thème a suivi, sans retoucher les composants.",
+        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. En 2026, la marque a changé de couleurs : le thème a suivi, sans retoucher les composants.",
         "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
         "linkLabel": "Voir le configurateur en ligne"
       },
@@ -70,7 +70,7 @@
         "claim": "Soumettre son travail à un regard extérieur, et tenir le résultat.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité : le site atteint 69,8 %.",
+        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant.\n\nSeul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité : le site atteint 69,8 %.",
         "credit": "Clint Agency pour la direction artistique, le CTO et l’équipe d’Unflux pour l’architecture, le back-end et une partie des composants.",
         "linkLabel": "Lire la déclaration d’accessibilité",
         "images": {
