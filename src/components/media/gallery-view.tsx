@@ -51,10 +51,10 @@ const tile = cva("relative", {
 });
 
 const SIZES: Record<GalleryLayout, string> = {
-  single: "(min-width: 56rem) 70vw, 92vw",
-  pair: "(min-width: 56rem) 35vw, 92vw",
-  panel: "(min-width: 56rem) 24vw, 92vw",
-  bento: "(min-width: 56rem) 46vw, 92vw",
+  single: "(min-width: 56rem) min(70vw, 64rem), 92vw",
+  pair: "(min-width: 56rem) min(35vw, 32rem), 92vw",
+  panel: "(min-width: 56rem) min(24vw, 22rem), 92vw",
+  bento: "(min-width: 56rem) min(46vw, 42rem), 92vw",
 };
 
 type GalleryViewProps = {
