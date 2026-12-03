@@ -33,7 +33,9 @@ export function StepsSection() {
         <Heading as="h2" size="section" id="steps-title">
           {t("title")}
         </Heading>
-        <Lede className="reveal whitespace-pre-line">{t("intro")}</Lede>
+        <Lede className="reveal whitespace-pre-line">
+          {t.rich("intro", { line: LargeBreak })}
+        </Lede>
         <p className="reveal max-w-[52ch] text-pretty">
           {t.rich("context", { line: LargeBreak })}
         </p>

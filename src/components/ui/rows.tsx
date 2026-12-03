@@ -16,7 +16,7 @@ export type DetailRow = {
 // Rows on the columns of the rail: label, main text, detail.
 export function DetailList({ rows }: { rows: DetailRow[] }) {
   return (
-    <dl className="grid gap-fluid-md lg:gap-fluid-sm">
+    <dl className="grid gap-fluid-md">
       {rows.map(({ label, lead, name, detail }) => (
         <div key={lead} className={ROW}>
           {/* Lowered a little: beside the raised lead, small caps read as too high. */}

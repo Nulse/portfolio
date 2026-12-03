@@ -60,7 +60,7 @@
   --spacing-fluid-md: clamp(2.5rem, 5vw, 4rem);
   --spacing-fluid-lg: clamp(3rem, 8vw, 6.5rem);
   --spacing-fluid-xl: clamp(5rem, 10vw, 9rem);
-  --spacing-section: clamp(4rem, 12vw, 11rem);
+  --spacing-section: clamp(4rem, 12vw, 9rem);
   --spacing-page: calc(var(--spacing-section) + 3rem);
   --spacing-shell: clamp(1rem, 4vw, 3.5rem);
   --spacing-gutter: clamp(1rem, 2vw, 2rem);

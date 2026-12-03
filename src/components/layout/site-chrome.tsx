@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { STEPS } from "@/components/home/steps-section";
 import { LanguageBanner } from "@/components/layout/language-banner";
+import { MenuLinks } from "@/components/layout/mobile-nav/menu-links";
 import { MobileNav } from "@/components/layout/mobile-nav/mobile-nav";
 import { Reveals } from "@/components/layout/reveals";
 import { SectionTones } from "@/components/layout/section-tones";
@@ -90,6 +91,7 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
           close: t("nav.close"),
           contents: t("nav.contents"),
         }}
+        links={<MenuLinks />}
       />
       <main id="content">
         <SectionTones />

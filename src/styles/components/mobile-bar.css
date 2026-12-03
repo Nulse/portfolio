@@ -25,14 +25,20 @@
     }
   }
 
-  /* The names stack in one cell; the frame hides what slides past it. */
+  /* Beside the name, apart from the language. The names stack in one cell;
+     the frame hides what slides past it. */
   .mnav-where {
-    @apply ml-auto grid min-w-0 grid-cols-[minmax(0,auto)] overflow-hidden pl-2 text-muted;
+    @apply ml-2 grid min-w-0 grid-cols-[minmax(0,auto)] overflow-hidden border-l border-rule pl-2 text-muted;
+    transition: border-color var(--duration-sm) var(--ease-out);
+
+    &[data-empty] {
+      border-color: transparent;
+    }
 
     > * {
-      @apply col-start-1 row-start-1 max-w-full justify-self-end truncate;
+      @apply col-start-1 row-start-1 max-w-full truncate;
       /* Tighter than the other labels: the longest name fits on a phone. */
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       animation: where-in var(--duration-md) var(--ease-out) both;
     }
 
@@ -50,7 +56,7 @@
   }
 
   .mnav-language {
-    @apply grid h-11 w-9 flex-none place-items-center;
+    @apply ml-auto grid h-11 w-8 flex-none place-items-center;
   }
 
   /* An ink disc in a ring: the ring fills with the reading of the page. */
@@ -63,13 +69,25 @@
     }
   }
 
+  /* Two lines, the lower one shorter. */
   .mnav-burger {
-    @apply relative block h-px w-4 bg-cream;
-    translate: 0 -0.2rem;
+    @apply relative block size-4;
+
+    &::before,
+    &::after {
+      @apply absolute left-0 h-px bg-cream;
+      content: "";
+      top: calc(50% - 0.5px);
+    }
+
+    &::before {
+      @apply w-4;
+      translate: 0 -0.1875rem;
+    }
 
     &::after {
-      @apply absolute top-1.5 left-0 h-px w-2.5 bg-cream;
-      content: "";
+      @apply w-2.5;
+      translate: 0 0.1875rem;
     }
   }
 
@@ -175,13 +193,44 @@
     padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
   }
 
-  /* Where the bar was: the name, and the close button in place of the menu. */
+  /* The bar again, to the pixel: the name, the language, and the menu
+     button, whose lines meet and cross. Still a cross without motion. */
   .mnav-full-head {
-    @apply -mr-2 flex h-14 items-center justify-between;
+    @apply -mx-2 flex h-14 items-center gap-1 pr-1.5 pl-4;
+
+    > :first-child {
+      @apply flex-none whitespace-nowrap;
+    }
+
+    .mnav-burger {
+      &::before,
+      &::after {
+        @apply -left-0.5 w-5;
+        translate: 0 0;
+      }
+
+      &::before {
+        rotate: 45deg;
+        animation: burger-top var(--duration-md) var(--ease-in-out) both;
+      }
+
+      &::after {
+        rotate: -45deg;
+        animation: burger-bottom var(--duration-md) var(--ease-in-out) both;
+      }
+    }
   }
 
-  .mnav-icon-button {
-    @apply grid size-11 cursor-pointer place-items-center rounded-full;
+  /* Once the menu closes, the cross turns back into the two lines. */
+  .mnav-menu-button[data-state="closed"] .mnav-burger {
+    &::before {
+      animation: burger-top var(--duration-md) var(--ease-in-out) reverse both;
+    }
+
+    &::after {
+      animation: burger-bottom var(--duration-md) var(--ease-in-out) reverse
+        both;
+    }
   }
 
   .mnav-full-nav {
@@ -189,7 +238,7 @@
   }
 
   .mnav-full-foot {
-    @apply border-t border-rule pt-5 text-sm;
+    @apply border-t border-rule pt-5;
   }
 
   .mnav-contents {
@@ -205,9 +254,15 @@
   }
 
   /* The links come in one after the other. */
-  .mnav-sheet[open] :is(.mnav-contents > li, .back-link) {
+  .mnav-sheet[open] :is(.mnav-contents > li, .mnav-back) {
     animation: rise var(--duration-lg) var(--ease-out) both;
     animation-delay: calc(0.1s + var(--index, 0) * var(--stagger));
+  }
+
+  /* Its circle lined up with the names of the sections, past the dot. */
+  .mnav-back {
+    @apply flex items-center gap-3.5;
+    padding-left: calc(0.5rem + 1rem);
   }
 
   .mnav-contents-section {
@@ -303,5 +358,48 @@
   to {
     opacity: 0;
     translate: 0 100%;
+  }
+}
+
+/* From the two lines of the menu to a cross: the lines meet, then turn. */
+@keyframes burger-top {
+  from {
+    left: 0;
+    width: 1rem;
+    translate: 0 -0.1875rem;
+    rotate: 0deg;
+  }
+  50% {
+    left: -0.125rem;
+    width: 1.25rem;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    left: -0.125rem;
+    width: 1.25rem;
+    translate: 0 0;
+    rotate: 45deg;
+  }
+}
+
+@keyframes burger-bottom {
+  from {
+    left: 0;
+    width: 0.625rem;
+    translate: 0 0.1875rem;
+    rotate: 0deg;
+  }
+  50% {
+    left: -0.125rem;
+    width: 1.25rem;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    left: -0.125rem;
+    width: 1.25rem;
+    translate: 0 0;
+    rotate: -45deg;
   }
 }

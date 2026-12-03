@@ -38,7 +38,7 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier, chacun montré par un projet.",
+      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier,<line></line> chacun montré par un projet.",
       "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
