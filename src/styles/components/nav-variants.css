@@ -1,0 +1,451 @@
+/* Navigation of the home page on small screens. TEMPORARY: three variants,
+   one shown at a time, chosen by <NavLab> through html[data-mnav]. */
+@layer components {
+  .mnav-variant {
+    display: none;
+  }
+
+  @variant max-lg {
+    :root[data-mnav="a"] .mnav-variant[data-variant="a"],
+    :root[data-mnav="b"] .mnav-variant[data-variant="b"],
+    :root[data-mnav="c"] .mnav-variant[data-variant="c"] {
+      display: contents;
+    }
+
+    /* A link leaves its section under the bar, not behind it. */
+    :root[data-mnav="a"] main [id] {
+      scroll-margin-top: 4.5rem;
+    }
+    :root[data-mnav="c"] main [id] {
+      scroll-margin-top: 4.25rem;
+    }
+
+    /* While a sheet is open, the page behind stays where it is. */
+    :root:has(.mnav-sheet[open]) {
+      overflow: hidden;
+    }
+  }
+
+  /* --- Shared: sheet ------------------------------------------------------ */
+
+  .mnav-sheet {
+    @apply m-0 max-h-none w-full max-w-none border-0 bg-cream p-0 text-ink;
+    transition:
+      translate var(--duration-md) var(--ease-out),
+      opacity var(--duration-sm) var(--ease-out),
+      display var(--duration-md) allow-discrete,
+      overlay var(--duration-md) allow-discrete;
+
+    &::backdrop {
+      background: color-mix(in oklab, var(--color-ink) 28%, transparent);
+      opacity: 0;
+      transition:
+        opacity var(--duration-sm) var(--ease-out),
+        display var(--duration-md) allow-discrete,
+        overlay var(--duration-md) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
+    &[data-placement="full"] {
+      @apply h-dvh;
+      opacity: 0;
+
+      &[open] {
+        opacity: 1;
+      }
+
+      @starting-style {
+        &[open] {
+          opacity: 0;
+        }
+      }
+    }
+
+    &[data-placement="bottom"] {
+      @apply mt-auto rounded-t-3xl;
+      translate: 0 100%;
+
+      &[open] {
+        translate: 0 0;
+      }
+
+      @starting-style {
+        &[open] {
+          translate: 0 100%;
+        }
+      }
+    }
+
+    &[data-placement="top"] {
+      @apply mb-auto rounded-b-3xl;
+      translate: 0 -100%;
+
+      &[open] {
+        translate: 0 0;
+      }
+
+      @starting-style {
+        &[open] {
+          translate: 0 -100%;
+        }
+      }
+    }
+  }
+
+  .mnav-sheet-body {
+    @apply grid gap-6 px-shell pt-4;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .mnav-sheet[data-placement="full"] .mnav-sheet-body {
+    @apply h-full grid-rows-[auto_1fr_auto] gap-0;
+  }
+
+  .mnav-sheet-foot {
+    @apply flex items-center justify-between border-t border-rule pt-5 text-sm;
+  }
+
+  .mnav-icon-button {
+    @apply -mr-3 grid size-12 cursor-pointer place-items-center rounded-full;
+  }
+
+  .mnav-handle {
+    @apply mx-auto -mb-2 block h-1 w-10 rounded-full;
+    background: var(--color-rule);
+  }
+
+  /* --- Shared: contents --------------------------------------------------- */
+
+  .mnav-contents {
+    @apply grid;
+
+    > li {
+      @apply border-b border-rule;
+    }
+
+    > li:last-child {
+      @apply border-b-0;
+    }
+  }
+
+  .mnav-contents-section {
+    @apply display flex items-baseline gap-4 py-3;
+
+    /* The section in view: its number darkens and a dot of the accent
+       follows it. The accent alone is too light for text. */
+    &[aria-current] .mnav-number {
+      @apply relative text-ink;
+
+      &::after {
+        @apply absolute top-1/2 -right-1 size-1.5 -translate-y-1/2 rounded-full bg-signal;
+        content: "";
+      }
+    }
+  }
+
+  .mnav-contents[data-size="lg"] .mnav-contents-section {
+    @apply text-3xl;
+  }
+
+  .mnav-contents[data-size="md"] .mnav-contents-section {
+    @apply text-2xl;
+  }
+
+  .mnav-number {
+    @apply w-[2.5ch] flex-none font-label text-label text-muted;
+    translate: 0 -0.2em;
+  }
+
+  .mnav-contents-steps {
+    @apply -mt-1 mb-3 grid;
+    padding-left: calc(2.5ch + 1rem);
+
+    a {
+      @apply relative block py-2.5 text-muted;
+      transition: color var(--duration-sm) var(--ease-out);
+
+      /* The step in view, marked like the rail beside it on large screens. */
+      &::before {
+        @apply absolute top-1/2 -left-4 h-5 w-0.5 -translate-y-1/2 bg-signal;
+        content: "";
+        scale: 1 0;
+        transition: scale var(--duration-md) var(--ease-out);
+      }
+
+      &[aria-current] {
+        @apply text-ink;
+
+        &::before {
+          scale: 1 1;
+        }
+      }
+    }
+  }
+
+  /* The full screen menu: the links come in one after the other. */
+  .mnav-sheet[data-placement="full"][open] .mnav-contents > li {
+    animation: rise var(--duration-lg) var(--ease-out) both;
+    animation-delay: calc(0.1s + var(--index) * var(--stagger));
+  }
+
+  /* --- A: bar ------------------------------------------------------------- */
+
+  .mnav-bar {
+    @apply fixed inset-x-0 top-0 z-55 grid justify-items-start gap-1.5 px-3 pt-2;
+    /* Height of the main bar and the gap under it. */
+    --main: 3.375rem;
+    translate: 0 calc(-100% - 1rem);
+    transition: translate var(--duration-md) var(--ease-in-out);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+
+    &[data-main="shown"] {
+      translate: 0 0;
+    }
+
+    &[data-main="hidden"][data-strip="shown"] {
+      translate: 0 calc(var(--main) * -1);
+    }
+
+    &[data-strip="hidden"] .mnav-strip {
+      @apply invisible opacity-0;
+    }
+  }
+
+  .mnav-bar-main {
+    @apply flex h-12 w-full items-center gap-3 rounded-full pr-2 pl-5;
+    --glass-opacity: 80%;
+  }
+
+  .mnav-bar-where {
+    @apply ml-auto truncate text-muted;
+  }
+
+  .mnav-menu-button {
+    @apply flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-ink px-4 text-cream;
+  }
+
+  .mnav-burger {
+    @apply relative block h-px w-4 bg-current;
+
+    &::after {
+      @apply absolute top-1.5 left-0 h-px w-2.5 bg-current;
+      content: "";
+    }
+    translate: 0 -0.15rem;
+  }
+
+  .mnav-strip {
+    @apply rounded-full p-1;
+    --glass-opacity: 80%;
+    transition:
+      opacity var(--duration-sm) var(--ease-out),
+      visibility var(--duration-sm);
+
+    ol {
+      @apply flex;
+    }
+
+    a {
+      @apply flex h-9 items-center rounded-full px-3 font-label text-label text-muted uppercase;
+      transition:
+        background-color var(--duration-sm) var(--ease-out),
+        color var(--duration-sm) var(--ease-out);
+
+      &[aria-current] {
+        @apply bg-ink text-cream;
+      }
+    }
+  }
+
+  /* Only the current step spells its name; the others keep their number. */
+  .mnav-strip-label {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns var(--duration-md) var(--ease-in-out);
+
+    > span {
+      @apply overflow-hidden whitespace-nowrap;
+      padding-left: 0.5em;
+    }
+
+    [aria-current] & {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mnav-full-head {
+    @apply flex h-12 items-center justify-between;
+  }
+
+  .mnav-full-nav {
+    @apply self-center py-8;
+  }
+
+  .mnav-full-foot {
+    @apply border-t border-rule pt-5 text-sm;
+  }
+
+  /* --- B: pill ------------------------------------------------------------ */
+
+  .mnav-pill {
+    @apply fixed inset-x-0 z-55 flex items-center justify-center gap-2 px-3;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    translate: 0 calc(100% + 2rem);
+    transition: translate var(--duration-md) var(--ease-in-out);
+
+    &[data-shown="true"] {
+      translate: 0 0;
+    }
+  }
+
+  /* Above the language banner while it is there. */
+  :root:has(.language-banner) .mnav-pill {
+    bottom: 5rem;
+  }
+
+  .mnav-pill-main {
+    @apply flex h-14 min-w-0 cursor-pointer items-center gap-4 rounded-full pr-4 pl-6 text-left;
+    --glass-opacity: 82%;
+    box-shadow:
+      inset 0 0 0 1px var(--color-rule),
+      0 10px 30px -12px color-mix(in oklab, var(--color-ink) 35%, transparent);
+  }
+
+  .mnav-pill-text {
+    @apply grid min-w-0;
+
+    > * {
+      @apply truncate;
+    }
+
+    .text-label {
+      @apply leading-tight;
+    }
+
+    .display {
+      @apply leading-tight;
+    }
+  }
+
+  .mnav-pill-chevron {
+    @apply grid size-7 flex-none place-items-center rounded-full bg-ink text-cream;
+    rotate: -90deg;
+  }
+
+  .mnav-pill-arrow {
+    @apply grid size-12 flex-none place-items-center rounded-full;
+    --glass-opacity: 82%;
+
+    &[data-direction="back"] svg {
+      rotate: 180deg;
+    }
+
+    &[data-empty] {
+      @apply invisible;
+    }
+  }
+
+  /* --- C: running head ---------------------------------------------------- */
+
+  .mnav-toc {
+    @apply fixed inset-x-0 top-0 z-55 flex h-16 items-center gap-3 pr-2 pl-shell;
+    --glass-opacity: 82%;
+    --glass-edge: transparent;
+    translate: 0 -110%;
+    transition:
+      translate var(--duration-md) var(--ease-in-out),
+      background-color var(--duration-xl) var(--ease-out);
+
+    &[data-shown="true"] {
+      translate: 0 0;
+    }
+  }
+
+  .mnav-toc-button {
+    @apply flex h-full min-w-0 flex-1 cursor-pointer items-center gap-3 text-left;
+  }
+
+  .mnav-toc-text {
+    @apply grid min-w-0;
+
+    > * {
+      @apply truncate leading-tight;
+    }
+  }
+
+  .mnav-toc-chevron {
+    @apply grid size-7 flex-none place-items-center rounded-full border border-rule;
+    rotate: 90deg;
+    transition: rotate var(--duration-md) var(--ease-out);
+
+    &[data-open] {
+      rotate: -90deg;
+    }
+  }
+
+  .mnav-toc-language {
+    @apply grid size-12 flex-none place-items-center;
+  }
+
+  /* Progress through the page, driven by the scroll itself. */
+  .mnav-progress {
+    @apply absolute inset-x-0 bottom-0 h-px origin-left;
+    background: var(--color-rule);
+
+    &::after {
+      @apply absolute inset-0 origin-left bg-signal;
+      content: "";
+      scale: 0 1;
+      animation: mnav-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  .mnav-toc-head {
+    @apply -mb-2 flex h-12 items-center justify-between;
+  }
+
+  /* --- Lab panel ---------------------------------------------------------- */
+
+  .nav-lab {
+    @apply fixed top-1/2 right-0 z-60 grid -translate-y-1/2 justify-items-center gap-1 rounded-l-2xl p-1.5;
+    --glass-opacity: 90%;
+
+    button {
+      @apply grid size-9 cursor-pointer place-items-center rounded-full font-label text-sm text-muted;
+
+      &[aria-pressed="true"] {
+        @apply bg-accent text-ink;
+      }
+    }
+
+    @variant lg {
+      display: none;
+    }
+  }
+
+  .nav-lab-name {
+    @apply pb-1 text-[0.6rem] tracking-wider text-muted;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+}
+
+@keyframes mnav-progress {
+  to {
+    scale: 1 1;
+  }
+}

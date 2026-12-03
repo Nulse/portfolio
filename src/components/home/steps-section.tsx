@@ -15,7 +15,7 @@ import { Visual } from "@/components/ui/visual";
 import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 
-const STEPS = ["understand", "design", "build", "verify"] as const;
+export const STEPS = ["understand", "design", "build", "verify"] as const;
 
 export function StepsSection() {
   const t = useTranslations("Home.steps");
