@@ -21,6 +21,9 @@
       "agents": "AI agents",
       "skills": "Skills",
       "contact": "Contact",
+      "menu": "Menu",
+      "close": "Close",
+      "contents": "Contents",
       "back": {
         "projects": "Back to projects",
         "home": "Back to home"

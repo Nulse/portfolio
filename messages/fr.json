@@ -21,6 +21,9 @@
       "agents": "Agents IA",
       "skills": "Compétences",
       "contact": "Contact",
+      "menu": "Menu",
+      "close": "Fermer",
+      "contents": "Sommaire",
       "back": {
         "projects": "Retour aux projets",
         "home": "Retour à l’accueil"

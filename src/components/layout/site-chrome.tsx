@@ -3,7 +3,6 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { STEPS } from "@/components/home/steps-section";
 import { LanguageBanner } from "@/components/layout/language-banner";
-import { NAV_LABELS } from "@/components/layout/mobile-nav/labels";
 import { MobileNav } from "@/components/layout/mobile-nav/mobile-nav";
 import { Reveals } from "@/components/layout/reveals";
 import { SectionTones } from "@/components/layout/section-tones";
@@ -78,12 +77,19 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
             ? undefined
             : STEPS.map((id) => ({ id, label: t(`steps.${id}.label`) }))
         }
-        unlinked={["top", "others"]}
+        unlinked={[
+          { id: "top", label: "" },
+          { id: "others", label: t("others.title") },
+        ]}
         stepsLabel={t("steps.navLabel")}
         base={base}
         back={backLink}
         language={language}
-        labels={NAV_LABELS[locale === "fr" ? "fr" : "en"]}
+        labels={{
+          menu: t("nav.menu"),
+          close: t("nav.close"),
+          contents: t("nav.contents"),
+        }}
       />
       <main id="content">
         <SectionTones />

@@ -6,6 +6,7 @@ import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useSlidingMarker } from "@/hooks/use-sliding-marker";
+import { linkedSection } from "@/lib/sections";
 
 type NavItem = { id: string; label: string };
 
@@ -23,7 +24,8 @@ type SiteHeaderProps = {
   language: Language;
 };
 
-// Sections without a link: reaching them hides the marker.
+// Sections without a link: the opening screen hides the marker, the others
+// mark the link they belong under.
 const UNLINKED_SECTIONS = ["top", "others"];
 
 // Large screens. The name and the links are fixed one by one, not the header
@@ -38,10 +40,11 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
-  const [current, select] = useScrollSpy([
+  const [section, select] = useScrollSpy([
     ...items.map((item) => item.id),
     ...UNLINKED_SECTIONS,
   ]);
+  const current = linkedSection(section);
   useSlidingMarker({ listRef, markerRef, current, axis: "x" });
 
   return (

@@ -1,9 +1,10 @@
 "use client";
 
 import type { Locale } from "next-intl";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon } from "@/components/icons";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
+import { linkedSection } from "@/lib/sections";
 import { Contents, type NavEntry } from "./contents";
 import { Sheet } from "./sheet";
 
@@ -14,8 +15,8 @@ type MobileNavProps = {
   sections: NavEntry[];
   // The steps of the projects, home page only.
   steps?: NavEntry[];
-  // Sections without a link: the bar names none while they are in view.
-  unlinked?: string[];
+  // Sections without a link, named in the bar while they are in view.
+  unlinked?: NavEntry[];
   stepsLabel?: string;
   // Path of the home page, empty on the home page itself.
   base: string;
@@ -43,13 +44,15 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
   const [section, selectSection] = useScrollSpy([
     ...sections.map((entry) => entry.id),
-    ...unlinked,
+    ...unlinked.map((entry) => entry.id),
   ]);
   const [step, selectStep] = useScrollSpy(
     steps.map((entry) => entry.id),
     steps[0]?.id,
   );
-  const current = sections.find((entry) => entry.id === section);
+  const where =
+    [...sections, ...unlinked].find((entry) => entry.id === section)?.label ??
+    "";
   const inProjects = section === "projects" && steps.length > 0;
 
   const go = (id: string) => {
@@ -69,9 +72,7 @@ export function MobileNav({
         <a className="display text-lg" href={`${base}#top`}>
           {name}
         </a>
-        <span className="mnav-where font-label text-label uppercase">
-          {current?.label}
-        </span>
+        <SectionName label={where} />
         <a
           className="mnav-language font-label text-label uppercase"
           href={language.href}
@@ -98,7 +99,7 @@ export function MobileNav({
 
       {steps.length > 0 && (
         <nav
-          className="mnav-steps glass"
+          className="mnav-steps"
           aria-label={stepsLabel}
           data-shown={inProjects}
           inert={!inProjects}
@@ -142,7 +143,7 @@ export function MobileNav({
           <Contents
             sections={sections}
             steps={steps}
-            section={section}
+            section={linkedSection(section)}
             step={step}
             base={base}
             back={back}
@@ -162,5 +163,55 @@ export function MobileNav({
         </div>
       </Sheet>
     </>
+  );
+}
+
+type Names = {
+  current: string;
+  previous: string;
+  // Where the page went: the new name comes from there.
+  direction: "down" | "up";
+  // Restarts the animations at each change.
+  key: number;
+};
+
+// The name of the section in view. A new name slides in from the side the page
+// scrolls towards, and pushes the previous one out the other side.
+function SectionName({ label }: { label: string }) {
+  const [names, setNames] = useState<Names>({
+    current: label,
+    previous: "",
+    direction: "down",
+    key: 0,
+  });
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    const y = window.scrollY;
+    setNames((names) =>
+      names.current === label
+        ? names
+        : {
+            current: label,
+            previous: names.current,
+            direction: y >= lastY.current ? "down" : "up",
+            key: names.key + 1,
+          },
+    );
+    lastY.current = y;
+  }, [label]);
+
+  return (
+    <span
+      className="mnav-where font-label text-label uppercase"
+      data-direction={names.direction}
+    >
+      {names.previous && (
+        <span key={`out-${names.key}`} data-leaving aria-hidden="true">
+          {names.previous}
+        </span>
+      )}
+      <span key={`in-${names.key}`}>{names.current}</span>
+    </span>
   );
 }

@@ -16,7 +16,7 @@ export function ContactSection() {
       id="contact"
       titleId="contact-title"
       tone={1}
-      className="relative isolate grid gap-8 py-section"
+      className="relative isolate grid gap-8 pt-section pb-fluid-lg lg:pb-section"
     >
       <MotifField className="motif motif-side" seed={4} />
       <Heading as="h2" size="section" id="contact-title">

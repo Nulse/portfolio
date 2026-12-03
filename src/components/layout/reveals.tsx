@@ -22,7 +22,12 @@ export function Reveals() {
 
     const check = () => {
       frame = 0;
-      const line = window.innerHeight * LINE;
+      // At the bottom of the page, what stays under the line can rise no
+      // further: everything on screen comes in.
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      const line = window.innerHeight * (atBottom ? 1 : LINE);
       const reached = pending
         .map((element) => ({ element, rect: element.getBoundingClientRect() }))
         .filter(({ rect }) => rect.top < line);
