@@ -70,7 +70,7 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                 inert={!isOpen}
               >
                 <div className="page-grid gap-y-fluid-sm overflow-hidden *:mb-fluid-sm">
-                  <div className="col-span-full grid content-start gap-4 lg:col-start-4 lg:col-end-8">
+                  <div className="col-span-full grid content-start gap-3 text-sm lg:col-start-4 lg:col-end-8">
                     {project.body.split("\n\n").map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
