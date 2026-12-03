@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PauseIcon, PlayIcon } from "@/components/icons";
 import { Picture } from "@/components/media/picture";
 import type { Media, MediaLabels } from "@/components/media/types";
+import { VideoSources } from "@/components/media/video-sources";
 
 type LoopVideoProps = {
   media: Media;
@@ -66,13 +67,14 @@ export function LoopVideo({
           shareVideo?.(video);
         }}
         className="absolute inset-0 size-full object-cover"
-        src={media.video}
         preload="none"
         muted
         loop
         playsInline
         aria-label={alt}
-      />
+      >
+        <VideoSources media={media} />
+      </video>
       {onOpen && (
         <button
           type="button"

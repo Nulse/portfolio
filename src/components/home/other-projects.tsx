@@ -5,6 +5,7 @@ import { GalleryView } from "@/components/media/gallery-view";
 import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
 import type { Media, MediaLabels } from "@/components/media/types";
+import { VideoSources } from "@/components/media/video-sources";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
 
@@ -156,12 +157,13 @@ function PreviewLoop({ media }: { media: Media }) {
       {!still && (
         <video
           className="absolute inset-0 size-full object-cover"
-          src={media.video}
           autoPlay
           muted
           loop
           playsInline
-        />
+        >
+          <VideoSources media={media} />
+        </video>
       )}
     </>
   );

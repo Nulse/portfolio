@@ -123,7 +123,8 @@
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Site en récit animé · 2026 · arrêté avant sa sortie",
-        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
+        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble.",
+        "alt": "La page d’accueil parcourue de haut en bas : les grands titres, les photos des résidents et les illustrations en collage, jusqu’au pied de page."
       },
       "lusset": {
         "project": "Lusset",

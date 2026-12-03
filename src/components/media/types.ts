@@ -1,7 +1,8 @@
 import type { StaticImageData } from "next/image";
 
-// A screenshot, or the poster of a loop when `video` is set.
-export type Media = StaticImageData & { video?: string };
+// A screenshot, or the poster of a loop when `video` is set: an H.264 file,
+// with an AV1 one beside it when `av1` is set.
+export type Media = StaticImageData & { video?: string; av1?: string };
 
 export type GalleryItem = {
   media: Media;

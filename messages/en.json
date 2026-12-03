@@ -123,7 +123,8 @@
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Animated storytelling site · 2026 · stopped before launch",
-        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together."
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together.",
+        "alt": "The home page scrolled from top to bottom: the large headings, the residents’ photos and the collage illustrations, down to the footer."
       },
       "lusset": {
         "project": "Lusset",

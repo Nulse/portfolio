@@ -1,8 +1,12 @@
 import { useTranslations } from "next-intl";
 import centreSudVideo from "@/assets/others/centre-sud.mp4";
 import centreSud from "@/assets/others/centre-sud.webp";
+import centreSudAv1 from "@/assets/others/centre-sud-av1.mp4";
 import inandfi from "@/assets/others/inandfi.webp";
 import lusset from "@/assets/others/lusset.webp";
+import villaVideo from "@/assets/others/villa.mp4";
+import villa from "@/assets/others/villa.webp";
+import villaAv1 from "@/assets/others/villa-av1.mp4";
 import {
   type OtherProject,
   OtherProjects,
@@ -22,7 +26,11 @@ const PROJECTS: {
   // A screen of the project, or a loop of it in use.
   image?: {
     media: Media;
-    alt: "others.inandfi.alt" | "others.lusset.alt" | "others.centreSud.alt";
+    alt:
+      | "others.inandfi.alt"
+      | "others.villa.alt"
+      | "others.lusset.alt"
+      | "others.centreSud.alt";
   };
 }[] = [
   {
@@ -31,7 +39,14 @@ const PROJECTS: {
     link: { href: LINKS.inandfi, label: "others.inandfi.link" },
     image: { media: inandfi, alt: "others.inandfi.alt" },
   },
-  { key: "villa", steps: ["design", "build"] },
+  {
+    key: "villa",
+    steps: ["design", "build"],
+    image: {
+      media: { ...villa, video: villaVideo, av1: villaAv1 },
+      alt: "others.villa.alt",
+    },
+  },
   {
     key: "lusset",
     steps: ["design", "build"],
@@ -41,7 +56,7 @@ const PROJECTS: {
     key: "centreSud",
     steps: ["build"],
     image: {
-      media: { ...centreSud, video: centreSudVideo },
+      media: { ...centreSud, video: centreSudVideo, av1: centreSudAv1 },
       alt: "others.centreSud.alt",
     },
   },

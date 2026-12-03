@@ -16,6 +16,7 @@ import {
   PlayIcon,
 } from "@/components/icons";
 import type { GalleryItem, MediaLabels } from "@/components/media/types";
+import { VideoSources } from "@/components/media/video-sources";
 import { Label } from "@/components/ui/label";
 
 const SWIPE = 48;
@@ -110,14 +111,15 @@ export function Lightbox({
           key={media.src}
           className="lightbox-picture"
           style={size}
-          src={media.video}
           poster={media.src}
           autoPlay={!stopped}
           muted
           loop
           playsInline
           aria-label={alt}
-        />
+        >
+          <VideoSources media={media} />
+        </video>
       ) : (
         <Image
           key={media.src}
