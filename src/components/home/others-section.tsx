@@ -1,8 +1,10 @@
 import { useTranslations } from "next-intl";
+import lusset from "@/assets/others/lusset.webp";
 import {
   type OtherProject,
   OtherProjects,
 } from "@/components/home/other-projects";
+import type { Media } from "@/components/media/types";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
@@ -14,6 +16,8 @@ const PROJECTS: {
   key: "inandfi" | "villa" | "lusset" | "centreSud";
   steps: ("design" | "build")[];
   link?: { href: ExternalLink; label: "others.inandfi.link" };
+  // A screen of the project, set in a scene.
+  image?: { media: Media; alt: "others.lusset.alt" };
 }[] = [
   {
     key: "inandfi",
@@ -21,20 +25,27 @@ const PROJECTS: {
     link: { href: LINKS.inandfi, label: "others.inandfi.link" },
   },
   { key: "villa", steps: ["design", "build"] },
-  { key: "lusset", steps: ["design", "build"] },
+  {
+    key: "lusset",
+    steps: ["design", "build"],
+    image: { media: lusset, alt: "others.lusset.alt" },
+  },
   { key: "centreSud", steps: ["build"] },
 ];
 
 export function OthersSection() {
   const t = useTranslations("Home");
-  const projects: OtherProject[] = PROJECTS.map(({ key, steps, link }) => ({
-    id: key,
-    label: steps.map((step) => t(`steps.${step}.label`)).join(" · "),
-    project: t(`others.${key}.project`),
-    meta: t(`others.${key}.meta`),
-    body: t(`others.${key}.body`),
-    link: link && <TextLink href={link.href}>{t(link.label)}</TextLink>,
-  }));
+  const projects: OtherProject[] = PROJECTS.map(
+    ({ key, steps, link, image }) => ({
+      id: key,
+      label: steps.map((step) => t(`steps.${step}.label`)).join(" · "),
+      project: t(`others.${key}.project`),
+      meta: t(`others.${key}.meta`),
+      body: t(`others.${key}.body`),
+      link: link && <TextLink href={link.href}>{t(link.label)}</TextLink>,
+      image: image && { media: image.media, alt: t(image.alt) },
+    }),
+  );
 
   return (
     <Section

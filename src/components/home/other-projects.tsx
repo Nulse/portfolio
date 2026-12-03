@@ -1,7 +1,9 @@
 "use client";
 
 import { type ReactNode, useRef, useState } from "react";
+import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
+import type { Media } from "@/components/media/types";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
 
@@ -14,6 +16,7 @@ export type OtherProject = {
   // A link to see the project, rendered on the server: texts are not sent to
   // the client.
   link?: ReactNode;
+  image?: { media: Media; alt: string };
 };
 
 type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
@@ -82,10 +85,21 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                       <p className="font-medium">{project.link}</p>
                     )}
                   </div>
-                  <Visual
-                    label={placeholder}
-                    className="col-span-full self-start lg:col-start-9 lg:-col-end-1"
-                  />
+                  {project.image ? (
+                    <div className="skeleton col-span-full aspect-video self-start lg:col-start-9 lg:-col-end-1">
+                      <Picture
+                        className="size-full object-cover"
+                        src={project.image.media}
+                        alt={project.image.alt}
+                        sizes="(min-width: 56rem) 33vw, 100vw"
+                      />
+                    </div>
+                  ) : (
+                    <Visual
+                      label={placeholder}
+                      className="col-span-full self-start lg:col-start-9 lg:-col-end-1"
+                    />
+                  )}
                 </div>
               </div>
             </li>
@@ -93,10 +107,19 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
         })}
       </ul>
       <PointerPreview areaRef={listRef} isVisible={previewed !== null}>
-        <div className="grid content-between bg-linear-to-b from-surface to-surface p-4 text-muted">
-          <Label>{hovered?.project}</Label>
-          <Label>{placeholder}</Label>
-        </div>
+        {hovered?.image ? (
+          <Picture
+            className="size-full object-cover"
+            src={hovered.image.media}
+            alt=""
+            sizes="24rem"
+          />
+        ) : (
+          <div className="grid content-between bg-linear-to-b from-surface to-surface p-4 text-muted">
+            <Label>{hovered?.project}</Label>
+            <Label>{placeholder}</Label>
+          </div>
+        )}
       </PointerPreview>
     </>
   );

@@ -121,7 +121,8 @@
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
-        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données."
+        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données.",
+        "alt": "Un projet ouvert dans Lusset : les services qu’il utilise, leurs abonnements, leurs renouvellements et leur coût."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",

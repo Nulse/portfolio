@@ -121,7 +121,8 @@
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
-        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer."
+        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer.",
+        "alt": "A project open in Lusset: the services it uses, their subscriptions, renewals and cost."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
