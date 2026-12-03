@@ -1,7 +1,7 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
-import { LoopVideo } from "@/components/media/loop-video";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { GalleryView } from "@/components/media/gallery-view";
 import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
 import type { Media, MediaLabels } from "@/components/media/types";
@@ -95,23 +95,13 @@ export function OtherProjects({
                     )}
                   </div>
                   {project.image ? (
-                    <div className="skeleton col-span-full aspect-video self-start lg:col-start-9 lg:-col-end-1">
-                      {project.image.media.video ? (
-                        <LoopVideo
-                          media={project.image.media}
-                          alt={project.image.alt}
-                          labels={labels}
-                          className="size-full object-cover"
-                          sizes="(min-width: 56rem) 33vw, 100vw"
-                        />
-                      ) : (
-                        <Picture
-                          className="size-full object-cover"
-                          src={project.image.media}
-                          alt={project.image.alt}
-                          sizes="(min-width: 56rem) 33vw, 100vw"
-                        />
-                      )}
+                    // Opens over the page, like the pictures of the projects.
+                    <div className="col-span-full self-start lg:col-start-9 lg:-col-end-1">
+                      <GalleryView
+                        layout="single"
+                        items={[project.image]}
+                        labels={labels}
+                      />
                     </div>
                   ) : (
                     <Visual
@@ -126,7 +116,9 @@ export function OtherProjects({
         })}
       </ul>
       <PointerPreview areaRef={listRef} isVisible={previewed !== null}>
-        {hovered?.image ? (
+        {hovered?.image?.media.video ? (
+          <PreviewLoop media={hovered.image.media} />
+        ) : hovered?.image ? (
           <Picture
             className="size-full object-cover"
             src={hovered.image.media}
@@ -140,6 +132,37 @@ export function OtherProjects({
           </div>
         )}
       </PointerPreview>
+    </>
+  );
+}
+
+// A loop beside the pointer, silent and without controls: it leaves with the
+// pointer. Its first image when motion is reduced.
+function PreviewLoop({ media }: { media: Media }) {
+  const [still, setStill] = useState(true);
+
+  useEffect(() => {
+    setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  return (
+    <>
+      <Picture
+        className="size-full object-cover"
+        src={media}
+        alt=""
+        sizes="24rem"
+      />
+      {!still && (
+        <video
+          className="absolute inset-0 size-full object-cover"
+          src={media.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+      )}
     </>
   );
 }
