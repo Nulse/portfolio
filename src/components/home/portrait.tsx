@@ -13,7 +13,7 @@ export function Portrait({ alt, className = "" }: PortraitProps) {
         className="skeleton block aspect-4/5 h-auto w-full animate-unveil object-cover object-[55%_30%] [animation-delay:var(--stagger)]"
         src={photo}
         alt={alt}
-        sizes="(min-width: 56rem) min(40vw, 35rem), 90vw"
+        sizes="(min-width: 64rem) min(38vw, 35rem), 78vw"
         loading="eager"
         fetchPriority="high"
       />
