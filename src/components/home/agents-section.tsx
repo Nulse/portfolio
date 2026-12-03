@@ -40,7 +40,7 @@ export function AgentsSection() {
       </div>
       {/* Ties the project to the section: made the way the title says. */}
       <div className="grid gap-fluid-md">
-        <Lede size="md" className="reveal max-w-[30ch] text-balance">
+        <Lede size="md" className="step-claim reveal max-w-[30ch] text-balance">
           {t("ludotheque.claim")}
         </Lede>
         <Project

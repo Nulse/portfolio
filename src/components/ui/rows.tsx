@@ -22,8 +22,7 @@ export function DetailList({ rows }: { rows: DetailRow[] }) {
           <Label as="dt" tone="muted" className={LABEL}>
             {label}
           </Label>
-          {/* Raised a little: at this size, caps that line up exactly look lower. */}
-          <dd className="display trim-caps col-span-full text-2xl text-balance lg:col-start-4 lg:col-end-9 lg:-mt-[0.09em]">
+          <dd className="display trim-caps col-span-full text-2xl text-balance lg:col-start-4 lg:col-end-9">
             {lead}
           </dd>
           <dd className="trim-caps col-span-full text-sm text-muted whitespace-pre-line lg:col-start-9 lg:-col-end-1">

@@ -794,7 +794,7 @@
       "tooltip": "Completes the name of a short link. It opens on hover and with the keyboard, closes with Escape, and is still read by screen readers.",
       "actionLink": "The main action of a section. The arrow moves on the way in and on the way out, in three directions.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Rows on the columns of the rail. Three text sizes lined up on the top of the capitals, with an optical correction on the largest.",
+      "detailList": "Rows on the columns of the rail. Three text sizes lined up on the top of the capitals.",
       "gallery": "Screenshots and silent loops. A picture enlarges from its place; Escape, arrows and swipes respond. A loop loads only on screen and can be paused."
     },
     "examples": {
