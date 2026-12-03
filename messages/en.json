@@ -91,9 +91,10 @@
       "designSystemLabel": "See the design system"
     },
     "ludotheque": {
+      "claim": "The same method, on a tool in use.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that never stayed in sync. I watched how they work, designed the bare minimum (loans, returns, tracking) and directed Claude Code, which wrote the code. I reviewed every change and refined the front end. The interface uses shadcn with no visual work: all the effort went into how it is used.",
+      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work and designed the bare minimum: loans, returns, tracking.\n\nClaude Code wrote the code, I reviewed every change. The interface uses shadcn as is: all the effort went into how it is used.",
       "result": "In use since March 2026 by 20 staff across 3 teams."
     },
     "others": {

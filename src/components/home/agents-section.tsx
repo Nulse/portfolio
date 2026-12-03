@@ -38,14 +38,26 @@ export function AgentsSection() {
           </LinkGroup>
         </div>
       </div>
-      <Project
-        title={t("ludotheque.project")}
-        meta={t("ludotheque.meta")}
-        visual={<Visual label={t("steps.placeholder")} />}
-      >
-        <p>{t("ludotheque.body")}</p>
-        <Callout>{t("ludotheque.result")}</Callout>
-      </Project>
+      {/* Ties the project to the section: made the way the title says. */}
+      <div className="grid gap-fluid-md">
+        <Lede size="md" className="reveal max-w-[30ch] text-balance">
+          {t("ludotheque.claim")}
+        </Lede>
+        <Project
+          title={t("ludotheque.project")}
+          meta={t("ludotheque.meta")}
+          visual={<Visual label={t("steps.placeholder")} />}
+        >
+          <div className="grid gap-4">
+            {t("ludotheque.body")
+              .split("\n\n")
+              .map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+          </div>
+          <Callout>{t("ludotheque.result")}</Callout>
+        </Project>
+      </div>
     </Section>
   );
 }

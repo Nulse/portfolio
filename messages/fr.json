@@ -91,9 +91,10 @@
       "designSystemLabel": "Voir le design system"
     },
     "ludotheque": {
+      "claim": "La même méthode, sur un outil en service.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, conçu le strict nécessaire (prêts, retours, suivi) et piloté Claude Code, qui a écrit le code. J’ai relu chaque changement et retouché le front. L’interface reprend shadcn sans travail visuel : tout l’effort est allé à l’usage.",
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
       "result": "En service depuis mars 2026 : 20 professionnels de 3 services."
     },
     "others": {
