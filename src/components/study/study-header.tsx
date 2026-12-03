@@ -18,7 +18,7 @@ type StudyLinks = {
 
 type StudyHeaderProps = {
   title: string;
-  lede: string;
+  lede: ReactNode;
   // What it is, then when.
   summary?: string;
   date?: string;

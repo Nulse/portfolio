@@ -5,6 +5,7 @@ import { LigierBento } from "@/components/home/ligier-bento";
 import { Note, Project } from "@/components/home/project";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
+import { LargeBreak } from "@/components/large-break";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
 import { Heading } from "@/components/ui/heading";
@@ -132,11 +133,6 @@ export function StepsSection() {
       </div>
     </Section>
   );
-}
-
-// A line break on large screens; on small ones, the text runs on.
-function LargeBreak() {
-  return <br className="max-lg:hidden" />;
 }
 
 // A text whose paragraphs are separated by an empty line.

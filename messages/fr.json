@@ -209,7 +209,7 @@
       "title": "Portfolio",
       "metaTitle": "Portfolio fait avec des agents IA",
       "description": "Les règles qui font tenir un site écrit par des agents, ma méthode, et ce que les agents ont raté.",
-      "lede": "J’ai dirigé, Claude Code a écrit le code.\nVoici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
+      "lede": "J’ai dirigé, Claude Code a écrit le code.<line></line> Voici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
       "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
       "facts": [

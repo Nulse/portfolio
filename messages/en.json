@@ -209,7 +209,7 @@
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
       "description": "How a site written by agents holds together: the rules, my method, and what the agents missed.",
-      "lede": "I directed, Claude Code wrote the code.\nHere are the rules that hold the site together, my method, and what the agents missed.",
+      "lede": "I directed, Claude Code wrote the code.<line></line> Here are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
       "facts": [
