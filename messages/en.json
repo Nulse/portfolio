@@ -47,7 +47,13 @@
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
         "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings.\n\nIn workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
-        "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions."
+        "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions.",
+        "images": {
+          "claims": "The extranet open on a laptop, next to folders and envelopes: the open claims, with those waiting on the company first. Demo data.",
+          "payments": "The payment details: a benefit payment, then an overpayment, negative and in red.",
+          "dsn": "Payroll filing (DSN) tracking: the declared contributions, the company’s payments and the gap between them, month by month.",
+          "documents": "A client company’s document library: notices, guides and procedures to download, sorted by type, staff category and risk."
+        }
       },
       "design": {
         "label": "Design",

@@ -47,7 +47,13 @@
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
         "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales.\n\nEn ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
-        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits."
+        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits.",
+        "images": {
+          "claims": "L’extranet ouvert sur un portable, à côté de dossiers et d’enveloppes : les sinistres en cours, ceux qui attendent une action de l’entreprise en tête. Données de démonstration.",
+          "payments": "Le détail des règlements : un paiement d’indemnités, puis un indû, en négatif et en rouge.",
+          "dsn": "Le suivi DSN : les cotisations déclarées, les versements de l’entreprise et l’écart entre les deux, mois par mois.",
+          "documents": "La base documentaire d’une entreprise cliente : notices, guides et procédures à télécharger, triés par type, collège et risque."
+        }
       },
       "design": {
         "label": "Concevoir",

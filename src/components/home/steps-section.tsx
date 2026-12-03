@@ -3,6 +3,7 @@ import cockpit from "@/assets/cockpit/hero.webp";
 import { ArchieBento } from "@/components/home/archie-bento";
 import { LigierBento } from "@/components/home/ligier-bento";
 import { Note, Project } from "@/components/home/project";
+import { SpafBento } from "@/components/home/spaf-bento";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
 import { LargeBreak } from "@/components/large-break";
@@ -12,7 +13,6 @@ import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
-import { Visual } from "@/components/ui/visual";
 import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 
@@ -20,7 +20,6 @@ export const STEPS = ["understand", "design", "build", "verify"] as const;
 
 export function StepsSection() {
   const t = useTranslations("Home.steps");
-  const placeholder = <Visual label={t("placeholder")} />;
   const items = STEPS.map((id) => ({ id, label: t(`${id}.label`) }));
 
   return (
@@ -55,7 +54,7 @@ export function StepsSection() {
             <Project
               title={t("understand.project")}
               meta={t("understand.meta")}
-              visual={placeholder}
+              visual={<SpafBento />}
               notes={
                 <Note label={t("creditLabel")}>{t("understand.credit")}</Note>
               }
