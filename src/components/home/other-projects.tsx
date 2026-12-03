@@ -1,9 +1,10 @@
 "use client";
 
 import { type ReactNode, useRef, useState } from "react";
+import { LoopVideo } from "@/components/media/loop-video";
 import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
-import type { Media } from "@/components/media/types";
+import type { Media, MediaLabels } from "@/components/media/types";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
 
@@ -19,11 +20,19 @@ export type OtherProject = {
   image?: { media: Media; alt: string };
 };
 
-type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
+type OtherProjectsProps = {
+  projects: OtherProject[];
+  placeholder: string;
+  labels: MediaLabels;
+};
 
 // Table of the projects that get no page of their own. Hovering a row shows
 // its image beside the pointer; opening it shows the text and the image.
-export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
+export function OtherProjects({
+  projects,
+  placeholder,
+  labels,
+}: OtherProjectsProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [hovered, setHovered] = useState<OtherProject | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
@@ -87,12 +96,22 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                   </div>
                   {project.image ? (
                     <div className="skeleton col-span-full aspect-video self-start lg:col-start-9 lg:-col-end-1">
-                      <Picture
-                        className="size-full object-cover"
-                        src={project.image.media}
-                        alt={project.image.alt}
-                        sizes="(min-width: 56rem) 33vw, 100vw"
-                      />
+                      {project.image.media.video ? (
+                        <LoopVideo
+                          media={project.image.media}
+                          alt={project.image.alt}
+                          labels={labels}
+                          className="size-full object-cover"
+                          sizes="(min-width: 56rem) 33vw, 100vw"
+                        />
+                      ) : (
+                        <Picture
+                          className="size-full object-cover"
+                          src={project.image.media}
+                          alt={project.image.alt}
+                          sizes="(min-width: 56rem) 33vw, 100vw"
+                        />
+                      )}
                     </div>
                   ) : (
                     <Visual

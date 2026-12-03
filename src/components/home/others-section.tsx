@@ -1,4 +1,6 @@
 import { useTranslations } from "next-intl";
+import centreSudVideo from "@/assets/others/centre-sud.mp4";
+import centreSud from "@/assets/others/centre-sud.webp";
 import lusset from "@/assets/others/lusset.webp";
 import {
   type OtherProject,
@@ -16,8 +18,8 @@ const PROJECTS: {
   key: "inandfi" | "villa" | "lusset" | "centreSud";
   steps: ("design" | "build")[];
   link?: { href: ExternalLink; label: "others.inandfi.link" };
-  // A screen of the project, set in a scene.
-  image?: { media: Media; alt: "others.lusset.alt" };
+  // A screen of the project, or a loop of it in use.
+  image?: { media: Media; alt: "others.lusset.alt" | "others.centreSud.alt" };
 }[] = [
   {
     key: "inandfi",
@@ -30,11 +32,19 @@ const PROJECTS: {
     steps: ["design", "build"],
     image: { media: lusset, alt: "others.lusset.alt" },
   },
-  { key: "centreSud", steps: ["build"] },
+  {
+    key: "centreSud",
+    steps: ["build"],
+    image: {
+      media: { ...centreSud, video: centreSudVideo },
+      alt: "others.centreSud.alt",
+    },
+  },
 ];
 
 export function OthersSection() {
   const t = useTranslations("Home");
+  const media = useTranslations("Media");
   const projects: OtherProject[] = PROJECTS.map(
     ({ key, steps, link, image }) => ({
       id: key,
@@ -57,7 +67,18 @@ export function OthersSection() {
       <Heading as="h2" size="section" id="others-title">
         {t("others.title")}
       </Heading>
-      <OtherProjects projects={projects} placeholder={t("steps.placeholder")} />
+      <OtherProjects
+        projects={projects}
+        placeholder={t("steps.placeholder")}
+        labels={{
+          open: media("open"),
+          close: media("close"),
+          previous: media("previous"),
+          next: media("next"),
+          play: media("play"),
+          pause: media("pause"),
+        }}
+      />
     </Section>
   );
 }

@@ -127,7 +127,8 @@
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Borne tactile de centre commercial",
-        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie."
+        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie.",
+        "alt": "La borne en démonstration : le plan interactif du centre, puis la recherche et ses suggestions."
       }
     },
     "skills": {

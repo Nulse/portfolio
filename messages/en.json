@@ -127,7 +127,8 @@
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Shopping centre touchscreen kiosk",
-        "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library."
+        "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library.",
+        "alt": "The kiosk in use: the centre’s interactive map, then the search and its suggestions."
       }
     },
     "skills": {
