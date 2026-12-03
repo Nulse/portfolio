@@ -16,5 +16,9 @@
     .drawn-rule:not([data-revealed])::before {
       scale: 0 1;
     }
+
+    :root:not([data-reveals]) .drawn-rule:not([data-revealed])::before {
+      animation: reveal-fallback 0s 3s forwards;
+    }
   }
 }

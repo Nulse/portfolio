@@ -70,5 +70,10 @@
       opacity: 0;
       translate: 0 1.5rem;
     }
+
+    /* If the script never runs, the block shows up anyway. */
+    :root:not([data-reveals]) &:not([data-revealed]) {
+      animation: reveal-fallback 0s 3s forwards;
+    }
   }
 }

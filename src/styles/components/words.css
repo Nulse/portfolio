@@ -20,6 +20,10 @@
       opacity: 0;
       translate: 0 0.3em;
     }
+
+    :root:not([data-reveals]) .words:not([data-revealed]) .word {
+      animation: reveal-fallback 0s 3s forwards;
+    }
   }
 
   /* The title of a page: starts with the first paint, without script. */

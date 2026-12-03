@@ -95,6 +95,15 @@
     }
   }
 
+  /* Shows what waits for <Reveals> if its script never runs. */
+  @keyframes reveal-fallback {
+    to {
+      opacity: 1;
+      translate: none;
+      scale: none;
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
