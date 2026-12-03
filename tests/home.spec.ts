@@ -178,7 +178,8 @@ test("other projects open one at a time with the keyboard", async ({
   page,
 }) => {
   await page.goto("/");
-  const buttons = page.locator("#others").getByRole("button");
+  // The rows only: an open row also holds the button of its picture.
+  const buttons = page.locator("#others button[aria-expanded]");
   await expectHydrated(buttons.nth(0));
   await buttons.nth(0).focus();
   await page.keyboard.press("Enter");
@@ -256,7 +257,7 @@ test("a picture opens, changes and closes with the keyboard", async ({
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("1 / 3");
+  await expect(dialog).toContainText("1 / 4");
   const { violations } = await new AxeBuilder({ page })
     .include("dialog")
     .withTags(WCAG)
@@ -264,7 +265,7 @@ test("a picture opens, changes and closes with the keyboard", async ({
   expect(violations.map(({ id }) => id)).toEqual([]);
 
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toContainText("2 / 3");
+  await expect(dialog).toContainText("2 / 4");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(tiles.nth(1)).toBeFocused();

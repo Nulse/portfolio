@@ -7,6 +7,7 @@ import focus from "@/assets/archie/focus.webp";
 import gardenParvis from "@/assets/archie/garden-parvis.webp";
 import motionVideo from "@/assets/archie/motion.mp4";
 import motion from "@/assets/archie/motion.webp";
+import motionAv1 from "@/assets/archie/motion-av1.mp4";
 import screens from "@/assets/archie/screens.webp";
 import type { Media } from "@/components/media/types";
 import { type Round, Rounds } from "@/components/study/rounds";
@@ -26,7 +27,7 @@ const IMAGES: Record<string, Media> = {
   event,
   focus,
   "garden-parvis": gardenParvis,
-  motion: { ...motion, video: motionVideo },
+  motion: { ...motion, video: motionVideo, av1: motionAv1 },
 };
 
 export async function generateMetadata(): Promise<Metadata> {

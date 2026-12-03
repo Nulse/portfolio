@@ -1,8 +1,7 @@
 "use client";
 
 import type { Locale } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
-import { CloseIcon } from "@/components/icons";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { linkedSection } from "@/lib/sections";
 import { Contents, type NavEntry } from "./contents";
@@ -23,12 +22,15 @@ type MobileNavProps = {
   back?: { href: string; label: string };
   language: Language;
   labels: { menu: string; close: string; contents: string };
+  // At the foot of the menu: how to reach me.
+  links: ReactNode;
 };
 
 // Navigation on small screens. A bar stays at the top: the name, the section
 // in view, the other language, and the menu, ringed by the progress through
 // the page. In the projects, the four steps float at the bottom, the current
-// one spelled out. The menu opens over the whole screen.
+// one spelled out. The menu opens over the whole screen; its head is the bar,
+// in the same place, the menu turned into a cross.
 export function MobileNav({
   name,
   sections,
@@ -39,9 +41,12 @@ export function MobileNav({
   back,
   language,
   labels,
+  links,
 }: MobileNavProps) {
   const sheetId = useId();
   const [open, setOpen] = useState(false);
+  // Once closed, the cross turns back into the menu.
+  const [opened, setOpened] = useState(false);
   const [section, selectSection] = useScrollSpy([
     ...sections.map((entry) => entry.id),
     ...unlinked.map((entry) => entry.id),
@@ -64,6 +69,10 @@ export function MobileNav({
       selectSection(id);
     }
   };
+  const show = () => {
+    setOpen(true);
+    setOpened(true);
+  };
   const close = () => setOpen(false);
 
   return (
@@ -73,27 +82,17 @@ export function MobileNav({
           {name}
         </a>
         <SectionName label={where} />
-        <a
-          className="mnav-language font-label text-label uppercase"
-          href={language.href}
-          lang={language.locale}
-          hrefLang={language.locale}
-        >
-          {language.code} <span className="sr-only">{language.name}</span>
-        </a>
+        <LanguageLink language={language} />
         <button
           className="mnav-menu-button"
           type="button"
           aria-label={labels.menu}
           aria-expanded={open}
           aria-controls={sheetId}
-          onClick={() => setOpen(true)}
+          data-state={open ? "open" : opened ? "closed" : undefined}
+          onClick={show}
         >
-          <svg className="mnav-progress" viewBox="0 0 44 44" aria-hidden="true">
-            <circle cx="22" cy="22" r="21" pathLength={1} />
-            <circle cx="22" cy="22" r="21" pathLength={1} />
-          </svg>
-          <span className="mnav-burger" aria-hidden="true" />
+          <MenuMark />
         </button>
       </div>
 
@@ -130,13 +129,14 @@ export function MobileNav({
           <a className="display text-lg" href={`${base}#top`} onClick={close}>
             {name}
           </a>
+          <LanguageLink language={language} />
           <button
-            className="mnav-icon-button"
+            className="mnav-menu-button"
             type="button"
             aria-label={labels.close}
             onClick={close}
           >
-            <CloseIcon />
+            <MenuMark />
           </button>
         </div>
         <nav aria-label={labels.contents} className="mnav-full-nav">
@@ -151,17 +151,35 @@ export function MobileNav({
             onGo={close}
           />
         </nav>
-        <div className="mnav-full-foot">
-          <a
-            className="link"
-            href={language.href}
-            lang={language.locale}
-            hrefLang={language.locale}
-          >
-            {language.name}
-          </a>
-        </div>
+        <div className="mnav-full-foot">{links}</div>
       </Sheet>
+    </>
+  );
+}
+
+function LanguageLink({ language }: { language: Language }) {
+  return (
+    <a
+      className="mnav-language font-label text-label uppercase"
+      href={language.href}
+      lang={language.locale}
+      hrefLang={language.locale}
+    >
+      {language.code} <span className="sr-only">{language.name}</span>
+    </a>
+  );
+}
+
+// An ink disc ringed by the progress through the page, with the two lines of
+// the menu. In the open menu, the lines cross.
+function MenuMark() {
+  return (
+    <>
+      <svg className="mnav-progress" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" pathLength={1} />
+        <circle cx="22" cy="22" r="21" pathLength={1} />
+      </svg>
+      <span className="mnav-burger" aria-hidden="true" />
     </>
   );
 }
@@ -205,6 +223,7 @@ function SectionName({ label }: { label: string }) {
     <span
       className="mnav-where font-label text-label uppercase"
       data-direction={names.direction}
+      data-empty={names.current === "" || undefined}
     >
       {names.previous && (
         <span key={`out-${names.key}`} data-leaving aria-hidden="true">

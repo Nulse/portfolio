@@ -9,9 +9,12 @@
     --page: var(--color-mist);
   }
 
+  /* The canvas follows the tone too: it shows behind a view transition and
+     the browser's own bars, and must never flash the other colour. */
   html {
-    @apply bg-cream text-ink;
+    @apply bg-page text-ink;
     -webkit-text-size-adjust: 100%;
+    transition: background-color var(--duration-xl) var(--ease-out);
   }
 
   @media (prefers-reduced-motion: no-preference) {

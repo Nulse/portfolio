@@ -38,7 +38,7 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier, chacun montré par un projet.",
+      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier,<line></line> chacun montré par un projet.",
       "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
@@ -47,7 +47,13 @@
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
         "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales.\n\nEn ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
-        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits."
+        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits.",
+        "images": {
+          "claims": "L’extranet ouvert sur un portable, à côté de dossiers et d’enveloppes : les sinistres en cours, ceux qui attendent une action de l’entreprise en tête. Données de démonstration.",
+          "dsn": "Le suivi DSN sur un écran : les cotisations déclarées, les versements de l’entreprise et l’écart entre les deux, mois par mois.",
+          "documents": "Deux documents de la base documentaire, avec leur date d’effet, leur type, leur collège et leur risque.",
+          "payments": "Les règlements de prévoyance d’une entreprise, mois par mois : les paiements d’indemnités, et un indû en rouge."
+        }
       },
       "design": {
         "label": "Concevoir",
@@ -102,8 +108,14 @@
       "claim": "La même méthode, sur un outil en service.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
-      "result": "En service depuis mars 2026 : 21 professionnels de 3 services."
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, puis conçu l’outil autour de ce qu’elles font chaque jour : prêter un jeu, le récupérer, savoir qui l’a et depuis quand.\n\nClaude Code a écrit le code, j’ai relu chaque changement. Bénévole et sans budget, j’ai pris les composants shadcn sans les redessiner : accessibles et éprouvés, ils m’ont laissé le temps pour le parcours de prêt.",
+      "result": "En service depuis mars 2026 : 21 professionnels de 3 services.",
+      "images": {
+        "catalogue": "Le catalogue de la ludothèque ouvert sur un portable, à côté d’une pile de jeux : 159 jeux, avec leur type, leur âge, leur état et leur disponibilité.",
+        "lend": "La fenêtre de prêt : choisir un emprunteur existant ou en créer un, puis la date du prêt.",
+        "loans": "Les emprunts en cours sur un écran : le service, la date et la durée de chaque prêt, qui passe du vert au rouge, et le bouton pour enregistrer le retour.",
+        "borrowers": "La page des emprunteurs : le formulaire pour en ajouter un, puis la liste avec leur service et leurs emprunts. Les noms sont fictifs."
+      }
     },
     "others": {
       "title": "Autres projets",
@@ -111,22 +123,26 @@
         "project": "IN&FI Crédits",
         "meta": "Courtier en crédit · 2022 – 2026",
         "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, un questionnaire en plusieurs étapes pour décrire son projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
-        "link": "Voir le questionnaire « Votre projet »"
+        "link": "Voir le questionnaire « Votre projet »",
+        "alt": "La page d’accueil d’IN&FI Crédits : l’accroche, le bouton « Trouver mon prêt » et les quatre types de prêt."
       },
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Site en récit animé · 2026 · arrêté avant sa sortie",
-        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
+        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble.",
+        "alt": "La page d’accueil parcourue de haut en bas : les grands titres, les photos des résidents et les illustrations en collage, jusqu’au pied de page."
       },
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
-        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données."
+        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données.",
+        "alt": "Un projet ouvert dans Lusset : les services qu’il utilise, leurs abonnements, leurs renouvellements et leur coût."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Borne tactile de centre commercial",
-        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie."
+        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie.",
+        "alt": "La borne en démonstration : le plan interactif du centre, puis la recherche et ses suggestions."
       }
     },
     "skills": {
@@ -209,7 +225,7 @@
       "title": "Portfolio",
       "metaTitle": "Portfolio fait avec des agents IA",
       "description": "Les règles qui font tenir un site écrit par des agents, ma méthode, et ce que les agents ont raté.",
-      "lede": "J’ai dirigé, Claude Code a écrit le code.\nVoici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
+      "lede": "J’ai dirigé, Claude Code a écrit le code.<line></line> Voici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
       "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
       "facts": [

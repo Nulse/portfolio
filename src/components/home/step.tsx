@@ -35,7 +35,7 @@ export function Step({ id, number, label, claim, children }: StepProps) {
     <section
       id={id}
       aria-labelledby={headingId}
-      className="grid gap-fluid-md py-fluid-lg"
+      className="grid gap-fluid-md py-fluid-lg lg:py-fluid-md"
     >
       <h2
         id={headingId}

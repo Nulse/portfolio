@@ -38,7 +38,7 @@
     },
     "steps": {
       "title": "How I work",
-      "intro": "Understand, design, build, verify:\nthe four stages of my work, each shown by one project.",
+      "intro": "Understand, design, build, verify:\nthe four stages of my work,<line></line> each shown by one project.",
       "context": "The projects below were done at an agency, Unflux,<line></line> before I started working with AI agents.",
       "creditLabel": "With:",
       "understand": {
@@ -47,7 +47,13 @@
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
         "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings.\n\nIn workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
-        "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions."
+        "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions.",
+        "images": {
+          "claims": "The extranet open on a laptop, next to folders and envelopes: the open claims, with those waiting on the company first. Demo data.",
+          "dsn": "DSN tracking on a screen: the declared contributions, the company’s payments and the gap between them, month by month.",
+          "documents": "Two documents from the library, with their effective date, type, staff category and risk.",
+          "payments": "A company’s benefit payments, month by month: the payments, and an overpayment in red."
+        }
       },
       "design": {
         "label": "Design",
@@ -102,8 +108,14 @@
       "claim": "The same method, on a tool in use.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work and designed the bare minimum: loans, returns, tracking.\n\nClaude Code wrote the code, I reviewed every change. The interface uses shadcn as is: all the effort went into how it is used.",
-      "result": "In use since March 2026 by 21 staff across 3 teams."
+      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code, I reviewed every change. As a volunteer with no budget, I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
+      "result": "In use since March 2026 by 21 staff across 3 teams.",
+      "images": {
+        "catalogue": "The games library catalogue open on a laptop, next to a pile of games: 159 games, with their type, age range, condition and availability.",
+        "lend": "The lending dialog: pick an existing borrower or add a new one, then the date of the loan.",
+        "loans": "Current loans on a screen: the team, the date and the length of each loan, which turns from green to red, and the button to record the return.",
+        "borrowers": "The borrowers page: the form to add one, then the list with their team and their loans. The names are invented."
+      }
     },
     "others": {
       "title": "Other projects",
@@ -111,22 +123,26 @@
         "project": "IN&FI Crédits",
         "meta": "Credit broker · 2022 – 2026",
         "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I evolved it in stages, from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
-        "link": "See the “Your project” questionnaire"
+        "link": "See the “Your project” questionnaire",
+        "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan."
       },
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Animated storytelling site · 2026 · stopped before launch",
-        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together."
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together.",
+        "alt": "The home page scrolled from top to bottom: the large headings, the residents’ photos and the collage illustrations, down to the footer."
       },
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
-        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer."
+        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer.",
+        "alt": "A project open in Lusset: the services it uses, their subscriptions, renewals and cost."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Shopping centre touchscreen kiosk",
-        "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library."
+        "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library.",
+        "alt": "The kiosk in use: the centre’s interactive map, then the search and its suggestions."
       }
     },
     "skills": {
@@ -209,7 +225,7 @@
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
       "description": "How a site written by agents holds together: the rules, my method, and what the agents missed.",
-      "lede": "I directed, Claude Code wrote the code.\nHere are the rules that hold the site together, my method, and what the agents missed.",
+      "lede": "I directed, Claude Code wrote the code.<line></line> Here are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
       "facts": [

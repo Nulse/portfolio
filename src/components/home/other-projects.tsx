@@ -1,7 +1,11 @@
 "use client";
 
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { GalleryView } from "@/components/media/gallery-view";
+import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
+import type { Media, MediaLabels } from "@/components/media/types";
+import { VideoSources } from "@/components/media/video-sources";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
 
@@ -14,13 +18,22 @@ export type OtherProject = {
   // A link to see the project, rendered on the server: texts are not sent to
   // the client.
   link?: ReactNode;
+  image?: { media: Media; alt: string };
 };
 
-type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
+type OtherProjectsProps = {
+  projects: OtherProject[];
+  placeholder: string;
+  labels: MediaLabels;
+};
 
 // Table of the projects that get no page of their own. Hovering a row shows
 // its image beside the pointer; opening it shows the text and the image.
-export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
+export function OtherProjects({
+  projects,
+  placeholder,
+  labels,
+}: OtherProjectsProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [hovered, setHovered] = useState<OtherProject | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
@@ -82,10 +95,21 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                       <p className="font-medium">{project.link}</p>
                     )}
                   </div>
-                  <Visual
-                    label={placeholder}
-                    className="col-span-full self-start lg:col-start-9 lg:-col-end-1"
-                  />
+                  {project.image ? (
+                    // Opens over the page, like the pictures of the projects.
+                    <div className="col-span-full self-start lg:col-start-9 lg:-col-end-1">
+                      <GalleryView
+                        layout="single"
+                        items={[project.image]}
+                        labels={labels}
+                      />
+                    </div>
+                  ) : (
+                    <Visual
+                      label={placeholder}
+                      className="col-span-full self-start lg:col-start-9 lg:-col-end-1"
+                    />
+                  )}
                 </div>
               </div>
             </li>
@@ -93,11 +117,54 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
         })}
       </ul>
       <PointerPreview areaRef={listRef} isVisible={previewed !== null}>
-        <div className="grid content-between bg-linear-to-b from-surface to-surface p-4 text-muted">
-          <Label>{hovered?.project}</Label>
-          <Label>{placeholder}</Label>
-        </div>
+        {hovered?.image?.media.video ? (
+          <PreviewLoop media={hovered.image.media} />
+        ) : hovered?.image ? (
+          <Picture
+            className="size-full object-cover"
+            src={hovered.image.media}
+            alt=""
+            sizes="24rem"
+          />
+        ) : (
+          <div className="grid content-between bg-linear-to-b from-surface to-surface p-4 text-muted">
+            <Label>{hovered?.project}</Label>
+            <Label>{placeholder}</Label>
+          </div>
+        )}
       </PointerPreview>
+    </>
+  );
+}
+
+// A loop beside the pointer, silent and without controls: it leaves with the
+// pointer. Its first image when motion is reduced.
+function PreviewLoop({ media }: { media: Media }) {
+  const [still, setStill] = useState(true);
+
+  useEffect(() => {
+    setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  return (
+    <>
+      <Picture
+        className="size-full object-cover"
+        src={media}
+        alt=""
+        sizes="24rem"
+      />
+      {!still && (
+        <video
+          className="absolute inset-0 size-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        >
+          <VideoSources media={media} />
+        </video>
+      )}
     </>
   );
 }

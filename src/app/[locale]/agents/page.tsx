@@ -7,6 +7,7 @@ import reliefPanelEn from "@/assets/study/relief-panel-en.webp";
 import reliefPanelFr from "@/assets/study/relief-panel-fr.webp";
 import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
+import { LargeBreak } from "@/components/large-break";
 import type { Media } from "@/components/media/types";
 import { type Guardrail, Guardrails } from "@/components/study/guardrails";
 import { type Round, Rounds } from "@/components/study/rounds";
@@ -59,7 +60,7 @@ export default function AgentsPage() {
       page="agents"
       header={{
         title: t("agents.title"),
-        lede: t("agents.lede"),
+        lede: t.rich("agents.lede", { line: LargeBreak }),
         summary: t("agents.summary"),
         date: t("agents.date"),
         facts: t.raw("agents.facts") as Fact[],

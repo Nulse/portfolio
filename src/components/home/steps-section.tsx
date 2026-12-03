@@ -3,15 +3,16 @@ import cockpit from "@/assets/cockpit/hero.webp";
 import { ArchieBento } from "@/components/home/archie-bento";
 import { LigierBento } from "@/components/home/ligier-bento";
 import { Note, Project } from "@/components/home/project";
+import { SpafBento } from "@/components/home/spaf-bento";
 import { Step } from "@/components/home/step";
 import { StepsRail } from "@/components/home/steps-rail";
+import { LargeBreak } from "@/components/large-break";
 import { Quote } from "@/components/ui/callout";
 import { Gallery } from "@/components/ui/gallery";
 import { Heading } from "@/components/ui/heading";
 import { Lede } from "@/components/ui/lede";
 import { Section } from "@/components/ui/section";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
-import { Visual } from "@/components/ui/visual";
 import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
 
@@ -19,7 +20,6 @@ export const STEPS = ["understand", "design", "build", "verify"] as const;
 
 export function StepsSection() {
   const t = useTranslations("Home.steps");
-  const placeholder = <Visual label={t("placeholder")} />;
   const items = STEPS.map((id) => ({ id, label: t(`${id}.label`) }));
 
   return (
@@ -33,7 +33,9 @@ export function StepsSection() {
         <Heading as="h2" size="section" id="steps-title">
           {t("title")}
         </Heading>
-        <Lede className="reveal whitespace-pre-line">{t("intro")}</Lede>
+        <Lede className="reveal whitespace-pre-line">
+          {t.rich("intro", { line: LargeBreak })}
+        </Lede>
         <p className="reveal max-w-[52ch] text-pretty">
           {t.rich("context", { line: LargeBreak })}
         </p>
@@ -52,7 +54,7 @@ export function StepsSection() {
             <Project
               title={t("understand.project")}
               meta={t("understand.meta")}
-              visual={placeholder}
+              visual={<SpafBento />}
               notes={
                 <Note label={t("creditLabel")}>{t("understand.credit")}</Note>
               }
@@ -130,11 +132,6 @@ export function StepsSection() {
       </div>
     </Section>
   );
-}
-
-// A line break on large screens; on small ones, the text runs on.
-function LargeBreak() {
-  return <br className="max-lg:hidden" />;
 }
 
 // A text whose paragraphs are separated by an empty line.

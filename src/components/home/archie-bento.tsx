@@ -4,6 +4,7 @@ import league from "@/assets/archie/league.webp";
 import phones from "@/assets/archie/phones.webp";
 import stripesVideo from "@/assets/archie/stripes.mp4";
 import stripes from "@/assets/archie/stripes.webp";
+import stripesAv1 from "@/assets/archie/stripes-av1.mp4";
 import { Gallery } from "@/components/ui/gallery";
 
 export function ArchieBento() {
@@ -15,7 +16,7 @@ export function ArchieBento() {
       items={[
         { media: gardenParvis, alt: t("gardenParvis") },
         {
-          media: { ...stripes, video: stripesVideo },
+          media: { ...stripes, video: stripesVideo, av1: stripesAv1 },
           alt: t("stripes"),
           span: "narrow",
         },

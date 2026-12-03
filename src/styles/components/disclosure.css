@@ -22,7 +22,11 @@
   }
 
   @media (hover: hover) {
-    .disclosure-list:hover button:not(:hover, [aria-expanded="true"]) {
+    /* The rows only: a picture in an open panel keeps its colour. */
+    .disclosure-list:hover
+      > li
+      > h3
+      > button:not(:hover, [aria-expanded="true"]) {
       opacity: 0.35;
     }
 

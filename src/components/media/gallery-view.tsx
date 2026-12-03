@@ -77,10 +77,8 @@ type GalleryViewProps = {
 // Tiles, and the picture enlarged: it grows from its tile and goes back to it.
 export function GalleryView({ items, layout, labels }: GalleryViewProps) {
   const [current, setCurrent] = useState<number | null>(null);
-  const tiles = useRef<(HTMLImageElement | null)[]>([]);
-  const pictures = items.flatMap(({ media }, index) =>
-    media.video ? [] : [index],
-  );
+  // The picture or the video of each tile: what grows and comes back.
+  const tiles = useRef<(HTMLElement | null)[]>([]);
 
   const open = (index: number) =>
     withMorph({
@@ -95,16 +93,19 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
       to: target,
       update: () => {
         flushSync(() => setCurrent(null));
-        target?.closest("button")?.focus({ preventScroll: true });
+        // The button that opened it: the first of its tile.
+        target
+          ?.closest("figure")
+          ?.querySelector("button")
+          ?.focus({ preventScroll: true });
       },
     });
   };
 
   const move = (step: number) => {
     if (current === null) return;
-    const position = pictures.indexOf(current) + step;
-    const index = pictures.at(position % pictures.length);
-    if (index === undefined || index === current) return;
+    const index = (current + step + items.length) % items.length;
+    if (index === current) return;
     withMorph({
       direction: step > 0 ? "next" : "previous",
       update: () => flushSync(() => setCurrent(index)),
@@ -131,6 +132,10 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
                 labels={labels}
                 className={fill}
                 sizes={sizesOf(layout, span)}
+                onOpen={() => open(index)}
+                videoRef={(video) => {
+                  tiles.current[index] = video;
+                }}
               />
             </div>
           ) : (
@@ -162,9 +167,9 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
         <Lightbox
           item={items[current]}
           // Already in the cache: shown while the large one loads.
-          preview={tiles.current[current]?.currentSrc}
-          position={pictures.indexOf(current) + 1}
-          count={pictures.length}
+          preview={previewOf(tiles.current[current])}
+          position={current + 1}
+          count={items.length}
           labels={labels}
           onClose={close}
           onMove={move}
@@ -173,3 +178,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
     </div>
   );
 }
+
+// The picture a tile shows, already loaded. A video brings its own poster.
+const previewOf = (tile: HTMLElement | null | undefined) =>
+  tile instanceof HTMLImageElement ? tile.currentSrc : undefined;

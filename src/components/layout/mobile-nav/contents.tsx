@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowIcon } from "@/components/icons";
+import { ActionMark } from "@/components/ui/action-link";
 
 export type NavEntry = { id: string; label: string };
 
@@ -37,9 +37,11 @@ export function Contents({
   return (
     <div className="grid gap-8">
       {back && (
-        <a className="back-link" href={back.href} onClick={onGo}>
-          <ArrowIcon size={14} />
-          {back.label}
+        <a className="action-link mnav-back" href={back.href} onClick={onGo}>
+          <ActionMark direction="left" />
+          <span className="font-display text-lg tracking-display">
+            {back.label}
+          </span>
         </a>
       )}
       <ol className="mnav-contents">
