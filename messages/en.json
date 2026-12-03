@@ -61,7 +61,7 @@
         "claim": "An interface that lasts:\nit evolves without everything breaking.",
         "project": "Ligier configurator",
         "meta": "Online microcar sales · 2023",
-        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote nearly all the styles and close to half the components. As on every project, I had prepared the theme for change: colours, spacing and type go through a few variables. In 2026, the brand changed its colours: six lines in a single file updated them everywhere, without touching a component.",
+        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote 97% of the styles and close to half the components. As on every project, I had prepared the theme for change: colours, spacing and type go through a few variables. In 2026, the brand changed its colours: six lines in a single file updated them everywhere, without touching a component.",
         "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
         "linkLabel": "See the live configurator",
         "images": {

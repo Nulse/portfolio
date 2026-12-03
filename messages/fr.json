@@ -61,7 +61,7 @@
         "claim": "Une interface qui tient dans la durée :\nelle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne de voitures sans permis · 2023",
-        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants. Comme sur chaque projet, j’avais préparé le thème au changement : couleurs, espacements et typographie passent par quelques variables. En 2026, la marque a changé de couleurs : six lignes dans un seul fichier les ont changées partout, sans retoucher un composant.",
+        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit 97 % des styles et près de la moitié des composants. Comme sur chaque projet, j’avais préparé le thème au changement : couleurs, espacements et typographie passent par quelques variables. En 2026, la marque a changé de couleurs : six lignes dans un seul fichier les ont changées partout, sans retoucher un composant.",
         "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
         "linkLabel": "Voir le configurateur en ligne",
         "images": {
