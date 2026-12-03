@@ -13,6 +13,10 @@ export const LINKS = {
   linkedin: { url: "https://www.linkedin.com/in/aurelienravier" },
   behance: { url: "https://www.behance.net/Nulse" },
   ligier: { url: "https://store.ligier.fr/" },
+  inandfi: {
+    url: "https://www.inandfi-credits.fr/simulateurs",
+    language: "fr",
+  },
   archie: { url: ARCHIE_URL, language: "fr" },
   archieStatement: { url: `${ARCHIE_URL}accessibilite`, language: "fr" },
   archieArticle: {

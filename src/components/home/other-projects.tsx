@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { PointerPreview } from "@/components/media/pointer-preview";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
@@ -11,6 +11,9 @@ export type OtherProject = {
   project: string;
   meta: string;
   body: string;
+  // A link to see the project, rendered on the server: texts are not sent to
+  // the client.
+  link?: ReactNode;
 };
 
 type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
@@ -71,6 +74,9 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                     {project.body.split("\n\n").map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
+                    {project.link && (
+                      <p className="font-medium">{project.link}</p>
+                    )}
                   </div>
                   <Visual
                     label={placeholder}
