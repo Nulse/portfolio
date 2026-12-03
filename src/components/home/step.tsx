@@ -7,7 +7,7 @@ type StepProps = {
   number: number;
   label: string;
   // What the step means, above the project that shows it.
-  claim: string;
+  claim: ReactNode;
   children: ReactNode;
 };
 
@@ -15,6 +15,19 @@ type StepProps = {
 // chapter: its name, larger than the project under it, and its number, as in
 // the steps at the bottom of the screen. Beside the rail, which
 // carries the step names, it stays for assistive technologies only.
+// In a name of several words, the first one keeps a line to itself on small
+// screens: « Comprendre / un métier ».
+function FirstWordAlone({ label }: { label: string }) {
+  const [first, ...rest] = label.split(" ");
+  if (rest.length === 0) return label;
+  return (
+    <>
+      {first}
+      <br className="lg:hidden" /> {rest.join(" ")}
+    </>
+  );
+}
+
 export function Step({ id, number, label, claim, children }: StepProps) {
   const headingId = `step-${id}`;
 
@@ -28,7 +41,9 @@ export function Step({ id, number, label, claim, children }: StepProps) {
         id={headingId}
         className="flex items-baseline justify-between gap-4 lg:sr-only"
       >
-        <span className="display text-5xl">{label}</span>
+        <span className="display text-5xl">
+          <FirstWordAlone label={label} />
+        </span>
         <span className="font-label text-label text-muted">
           {String(number).padStart(2, "0")}
         </span>

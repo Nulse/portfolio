@@ -34,8 +34,8 @@ export function StepsSection() {
           {t("title")}
         </Heading>
         <Lede className="reveal whitespace-pre-line">{t("intro")}</Lede>
-        <p className="reveal max-w-[52ch] text-pretty whitespace-pre-line">
-          {t("context")}
+        <p className="reveal max-w-[52ch] text-pretty">
+          {t.rich("context", { line: LargeBreak })}
         </p>
       </header>
 
@@ -90,7 +90,7 @@ export function StepsSection() {
             id="build"
             number={3}
             label={t("build.label")}
-            claim={t("build.claim")}
+            claim={t.rich("build.claim", { line: LargeBreak })}
           >
             <Project
               title={t("build.project")}
@@ -130,6 +130,11 @@ export function StepsSection() {
       </div>
     </Section>
   );
+}
+
+// A line break on large screens; on small ones, the text runs on.
+function LargeBreak() {
+  return <br className="max-lg:hidden" />;
 }
 
 // A text whose paragraphs are separated by an empty line.

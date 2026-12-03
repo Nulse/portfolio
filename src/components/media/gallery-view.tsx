@@ -105,7 +105,10 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
     const position = pictures.indexOf(current) + step;
     const index = pictures.at(position % pictures.length);
     if (index === undefined || index === current) return;
-    withMorph({ update: () => flushSync(() => setCurrent(index)) });
+    withMorph({
+      direction: step > 0 ? "next" : "previous",
+      update: () => flushSync(() => setCurrent(index)),
+    });
   };
 
   const fill = layout === "bento" ? "size-full object-cover" : "h-auto w-full";

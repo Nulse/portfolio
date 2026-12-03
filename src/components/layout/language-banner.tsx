@@ -16,7 +16,8 @@ type LanguageBannerProps = {
 };
 
 // Offers the other language to a reader whose browser does not use the language
-// of the page. No redirect: the reader chooses, once.
+// of the page. No redirect: the reader chooses, once. Large screens only: on a
+// phone, the bar at the top already shows the other language.
 export function LanguageBanner({
   locale,
   href,
@@ -42,7 +43,7 @@ export function LanguageBanner({
 
   return (
     <aside
-      className="language-banner glass [--glass-opacity:90%] fixed bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-x-4 rounded-3xl px-6 py-2 text-sm motion-safe:animate-rise"
+      className="glass [--glass-opacity:90%] fixed max-lg:hidden bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-x-4 rounded-3xl px-6 py-2 text-sm motion-safe:animate-rise"
       lang={other}
       aria-label={text}
     >

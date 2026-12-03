@@ -39,7 +39,7 @@
     "steps": {
       "title": "How I work",
       "intro": "Understand, design, build, verify:\nthe four stages of my work, each shown by one project.",
-      "context": "The projects below were done at an agency, Unflux,\nbefore I started working with AI agents.",
+      "context": "The projects below were done at an agency, Unflux,<line></line> before I started working with AI agents.",
       "creditLabel": "With:",
       "understand": {
         "label": "Understand a domain",
@@ -61,7 +61,7 @@
       },
       "build": {
         "label": "Build",
-        "claim": "An interface that lasts:\nit evolves without everything breaking.",
+        "claim": "An interface that lasts:<line></line> it evolves without everything breaking.",
         "project": "Ligier configurator",
         "meta": "Online microcar sales · 2023",
         "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote 97% of the styles and close to half the components. As on every project, I had prepared the theme for change: colours, spacing and type go through a few variables. In 2026, the brand changed its colours: six lines in a single file updated them everywhere, without touching a component.",
@@ -94,7 +94,7 @@
     },
     "agents": {
       "title": "Designing and building with AI agents",
-      "body": "What I delegate to them, what I decide, how I check their work.\nThis site is the example: the case study tells how it was made, failed attempts included.",
+      "body": "What I delegate to them, what I decide, how I check their work.\n\nThis site is the example: the case study tells how it was made, failed attempts included.",
       "linkLabel": "Read the case study of this site",
       "designSystemLabel": "See the design system"
     },

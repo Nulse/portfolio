@@ -36,6 +36,6 @@
     --motif-x: 0.52;
     --motif-y: 0.32;
     --motif-solid: 70%;
-    @apply top-[4%] right-0 -z-1 h-1/2 w-full max-lg:opacity-35 lg:right-[5%] lg:h-[92%] lg:w-[min(44rem,48%)];
+    @apply top-0 right-0 -z-1 h-1/2 w-full max-lg:opacity-35 lg:top-[4%] lg:right-[5%] lg:h-[92%] lg:w-[min(44rem,48%)];
   }
 }

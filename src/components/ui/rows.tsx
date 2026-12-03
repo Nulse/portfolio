@@ -1,7 +1,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { Label } from "@/components/ui/label";
 
-const ROW = "page-grid reveal items-start gap-y-2";
+const ROW = "page-grid reveal items-start gap-y-3";
 const LABEL = "trim-caps col-span-full lg:col-span-3";
 
 export type DetailRow = {

@@ -58,3 +58,69 @@ html[data-morph="open"]::view-transition-new(gallery-picture),
 html[data-morph="close"]::view-transition-old(gallery-picture) {
   animation: none;
 }
+
+/* From one picture to another, always the same move: the next one comes in
+   from the right and pushes the current one left; the previous one, the other
+   way. The box takes the new size at once instead of morphing, and each
+   picture stays whole inside it. */
+html:is([data-morph="next"], [data-morph="previous"])::view-transition-group(
+  gallery-picture
+) {
+  animation: none;
+}
+
+html:is([data-morph="next"], [data-morph="previous"])::view-transition-old(
+  gallery-picture
+),
+html:is([data-morph="next"], [data-morph="previous"])::view-transition-new(
+  gallery-picture
+) {
+  object-fit: contain;
+  animation-duration: var(--duration-md);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+html[data-morph="next"]::view-transition-old(gallery-picture) {
+  animation-name: picture-out-left;
+}
+
+html[data-morph="next"]::view-transition-new(gallery-picture) {
+  animation-name: picture-in-right;
+}
+
+html[data-morph="previous"]::view-transition-old(gallery-picture) {
+  animation-name: picture-out-right;
+}
+
+html[data-morph="previous"]::view-transition-new(gallery-picture) {
+  animation-name: picture-in-left;
+}
+
+@keyframes picture-out-left {
+  to {
+    opacity: 0;
+    translate: -6% 0;
+  }
+}
+
+@keyframes picture-in-right {
+  from {
+    opacity: 0;
+    translate: 6% 0;
+  }
+}
+
+@keyframes picture-out-right {
+  to {
+    opacity: 0;
+    translate: 6% 0;
+  }
+}
+
+@keyframes picture-in-left {
+  from {
+    opacity: 0;
+    translate: -6% 0;
+  }
+}

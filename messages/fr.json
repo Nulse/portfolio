@@ -39,7 +39,7 @@
     "steps": {
       "title": "Comment je travaille",
       "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier, chacun montré par un projet.",
-      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,\navant que je travaille avec des agents IA.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
@@ -61,7 +61,7 @@
       },
       "build": {
         "label": "Construire",
-        "claim": "Une interface qui tient dans la durée :\nelle évolue sans que tout casse.",
+        "claim": "Une interface qui tient dans la durée :<line></line> elle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
         "meta": "Vente en ligne de voitures sans permis · 2023",
         "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit 97 % des styles et près de la moitié des composants. Comme sur chaque projet, j’avais préparé le thème au changement : couleurs, espacements et typographie passent par quelques variables. En 2026, la marque a changé de couleurs : six lignes dans un seul fichier les ont changées partout, sans retoucher un composant.",
@@ -94,7 +94,7 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site",
       "designSystemLabel": "Voir le design system"
     },
