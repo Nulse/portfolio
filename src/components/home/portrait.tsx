@@ -10,7 +10,7 @@ export function Portrait({ alt, className = "" }: PortraitProps) {
     <figure className={`relative ${className}`}>
       <MotifField className="motif motif-portrait" />
       <Image
-        className="skeleton block aspect-4/5 h-auto w-full object-cover object-[55%_30%]"
+        className="skeleton block aspect-4/5 h-auto w-full animate-unveil object-cover object-[55%_30%] [animation-delay:var(--stagger)]"
         src={photo}
         alt={alt}
         sizes="(min-width: 56rem) 40vw, 90vw"

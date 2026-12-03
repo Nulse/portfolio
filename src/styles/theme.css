@@ -84,6 +84,16 @@
   --stagger: 0.12s;
 
   --animate-rise: rise var(--duration-lg) var(--ease-out) both;
+  /* An image uncovered from the bottom while it settles. Opacity stays at 1:
+     the largest element of the page is painted at once. */
+  --animate-unveil: unveil var(--duration-xl) var(--ease-out) both;
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+      scale: 1.06;
+    }
+  }
 
   @keyframes rise {
     from {
