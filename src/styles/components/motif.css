@@ -18,9 +18,9 @@
 
   /* Past the photo on every side: under the header above, towards the text
      and below on the left. */
-  /* Comes in slowly, after the photo. */
+  /* Comes in as the photo settles. */
   .motif-portrait {
-    transition: opacity var(--duration-xl) var(--ease-out) var(--duration-md);
+    transition: opacity var(--duration-lg) var(--ease-out);
     --motif-x: 0.2;
     --motif-y: 0.52;
     --motif-solid: 70%;
