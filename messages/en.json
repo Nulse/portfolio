@@ -95,24 +95,24 @@
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
       "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work and designed the bare minimum: loans, returns, tracking.\n\nClaude Code wrote the code, I reviewed every change. The interface uses shadcn as is: all the effort went into how it is used.",
-      "result": "In use since March 2026 by 20 staff across 3 teams."
+      "result": "In use since March 2026 by 21 staff across 3 teams."
     },
     "others": {
       "title": "Other projects",
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Animated storytelling site · 2026 · stopped before launch",
-        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page. So that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together."
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together."
       },
       "lusset": {
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
-        "body": "The whole UX/UI of an app built around shared workspaces (invitations, onboarding, notifications, subscriptions), and its visual layer in code. The CTO wrote most of the components and the data layer."
+        "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the whole UX/UI and coded its visual layer. The CTO wrote most of the components and the data layer."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Shopping centre touchscreen kiosk",
-        "body": "The centre’s Illustrator map turned into a graph, with Dijkstra’s algorithm to draw the route between two shops, and no mapping library. Art direction by the client."
+        "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library."
       }
     },
     "skills": {

@@ -95,24 +95,24 @@
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
       "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
-      "result": "En service depuis mars 2026 : 20 professionnels de 3 services."
+      "result": "En service depuis mars 2026 : 21 professionnels de 3 services."
     },
     "others": {
       "title": "Autres projets",
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Site en récit animé · 2026 · arrêté avant sa sortie",
-        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. Pour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
+        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
       },
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
-        "body": "Toute l’UX/UI d’une application à espaces de travail partagés (invitations, onboarding, notifications, abonnements), et sa couche visuelle en code. Le CTO a écrit l’essentiel des composants et la couche données."
+        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu toute l’UX/UI et codé sa couche visuelle. Le CTO a écrit l’essentiel des composants et la couche données."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Borne tactile de centre commercial",
-        "body": "Le plan Illustrator du centre transformé en graphe, et l’algorithme de Dijkstra pour tracer l’itinéraire entre deux boutiques, sans bibliothèque de cartographie. Direction artistique fournie par le client."
+        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie."
       }
     },
     "skills": {
