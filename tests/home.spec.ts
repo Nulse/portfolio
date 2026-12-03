@@ -256,7 +256,7 @@ test("a picture opens, changes and closes with the keyboard", async ({
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("1 / 3");
+  await expect(dialog).toContainText("1 / 4");
   const { violations } = await new AxeBuilder({ page })
     .include("dialog")
     .withTags(WCAG)
@@ -264,7 +264,7 @@ test("a picture opens, changes and closes with the keyboard", async ({
   expect(violations.map(({ id }) => id)).toEqual([]);
 
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toContainText("2 / 3");
+  await expect(dialog).toContainText("2 / 4");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(tiles.nth(1)).toBeFocused();

@@ -4,10 +4,17 @@ import Image from "next/image";
 import {
   type KeyboardEvent,
   type PointerEvent,
+  useEffect,
   useLayoutEffect,
   useRef,
+  useState,
 } from "react";
-import { ChevronIcon, CloseIcon } from "@/components/icons";
+import {
+  ChevronIcon,
+  CloseIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@/components/icons";
 import type { GalleryItem, MediaLabels } from "@/components/media/types";
 import { Label } from "@/components/ui/label";
 
@@ -38,7 +45,27 @@ export function Lightbox({
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const startX = useRef(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // A loop waits for the button when motion is reduced. Opened only in the
+  // browser, so the preference can be read at once.
+  const [stopped, setStopped] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const { media, alt, caption } = item;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (stopped) video.pause();
+    // Refused by the browser (low power mode): the poster stays.
+    else video.play().catch(() => setStopped(true));
+  }, [stopped]);
+
+  // Known before it loads, never enlarged past its own size.
+  const size = {
+    width: `min(100%, ${media.width}px, (100dvh - 8rem) * ${media.width / media.height})`,
+    aspectRatio: media.width / media.height,
+  };
 
   useLayoutEffect(() => {
     // Focus on the whole: the arrow keys work, no button looks chosen.
@@ -77,21 +104,35 @@ export function Lightbox({
       }}
       onPointerUp={onPointerUp}
     >
-      <Image
-        key={media.src}
-        className="lightbox-picture"
-        style={{
-          // Known before it loads, never enlarged past its own size.
-          width: `min(100%, ${media.width}px, (100dvh - 8rem) * ${media.width / media.height})`,
-          aspectRatio: media.width / media.height,
-          backgroundImage: preview && `url("${preview}")`,
-        }}
-        src={media}
-        alt={alt}
-        sizes="92vw"
-        loading="eager"
-        draggable={false}
-      />
+      {media.video ? (
+        <video
+          ref={videoRef}
+          key={media.src}
+          className="lightbox-picture"
+          style={size}
+          src={media.video}
+          poster={media.src}
+          autoPlay={!stopped}
+          muted
+          loop
+          playsInline
+          aria-label={alt}
+        />
+      ) : (
+        <Image
+          key={media.src}
+          className="lightbox-picture"
+          style={{
+            ...size,
+            backgroundImage: preview && `url("${preview}")`,
+          }}
+          src={media}
+          alt={alt}
+          sizes="92vw"
+          loading="eager"
+          draggable={false}
+        />
+      )}
       <div className="lightbox-bar">
         <Label as="p" tone="muted" className="min-w-0 grow">
           {caption}
@@ -120,6 +161,16 @@ export function Lightbox({
               <ChevronIcon />
             </button>
           </>
+        )}
+        {media.video && (
+          <button
+            type="button"
+            className={BUTTON}
+            aria-label={stopped ? labels.play : labels.pause}
+            onClick={() => setStopped(!stopped)}
+          >
+            {stopped ? <PlayIcon size={16} /> : <PauseIcon size={16} />}
+          </button>
         )}
         <button
           type="button"

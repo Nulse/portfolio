@@ -11,6 +11,10 @@ type LoopVideoProps = {
   labels: MediaLabels;
   className: string;
   sizes: string;
+  // Opens the loop over the whole screen.
+  onOpen?: () => void;
+  // The video, which the loop grows from and comes back to.
+  videoRef?: (video: HTMLVideoElement | null) => void;
 };
 
 // Short silent loop. Nothing is downloaded before it comes into view, it stops
@@ -21,6 +25,8 @@ export function LoopVideo({
   labels,
   className,
   sizes,
+  onOpen,
+  videoRef: shareVideo,
 }: LoopVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stopped, setStopped] = useState(false);
@@ -55,7 +61,10 @@ export function LoopVideo({
       {/* Stands in for the poster, which browsers load without waiting. */}
       <Picture className={className} src={media} alt="" sizes={sizes} />
       <video
-        ref={videoRef}
+        ref={(video) => {
+          videoRef.current = video;
+          shareVideo?.(video);
+        }}
         className="absolute inset-0 size-full object-cover"
         src={media.video}
         preload="none"
@@ -64,6 +73,14 @@ export function LoopVideo({
         playsInline
         aria-label={alt}
       />
+      {onOpen && (
+        <button
+          type="button"
+          className="gallery-tile absolute inset-0"
+          aria-label={`${labels.open}${alt}`}
+          onClick={onOpen}
+        />
+      )}
       <button
         type="button"
         className="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-full bg-cream text-ink"
