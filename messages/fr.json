@@ -50,9 +50,9 @@
         "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits.",
         "images": {
           "claims": "L’extranet ouvert sur un portable, à côté de dossiers et d’enveloppes : les sinistres en cours, ceux qui attendent une action de l’entreprise en tête. Données de démonstration.",
-          "payments": "Le détail des règlements : un paiement d’indemnités, puis un indû, en négatif et en rouge.",
-          "dsn": "Le suivi DSN : les cotisations déclarées, les versements de l’entreprise et l’écart entre les deux, mois par mois.",
-          "documents": "La base documentaire d’une entreprise cliente : notices, guides et procédures à télécharger, triés par type, collège et risque."
+          "navigation": "Le menu de l’extranet : sinistres, règlements, documents, suivi DSN, journal d’activité, gestion de l’équipe, et le compte connecté avec son rôle.",
+          "documents": "Deux documents de la base documentaire, avec leur date d’effet, leur type, leur collège et leur risque.",
+          "payments": "Les règlements de prévoyance d’une entreprise, mois par mois : les paiements d’indemnités, et un indû en rouge."
         }
       },
       "design": {
