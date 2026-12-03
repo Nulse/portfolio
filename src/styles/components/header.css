@@ -16,24 +16,15 @@
     }
   }
 
-  /* Small screens: four items over two lines would cover the text, so the header
-     stays at the top of the page. */
+  /* Small screens have their own bar, <MobileNav>. */
   @variant max-lg {
     .site-header {
-      @apply absolute inset-x-0 top-0 z-55 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-shell py-5;
-    }
-
-    .site-tools {
-      display: contents;
-    }
-
-    .site-nav {
-      @apply order-last w-full;
+      display: none;
     }
   }
 
-  /* Large screens: the name and the links are fixed one by one, each needs its
-     own blending with the page. */
+  /* The name and the links are fixed one by one, each needs its own blending
+     with the page. */
   @variant lg {
     .site-header {
       --edge: max(

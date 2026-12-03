@@ -5,23 +5,14 @@ import { type ReactNode, useEffect, useRef } from "react";
 type SheetProps = {
   id: string;
   label: string;
-  // Full screen, or sliding from the bottom or the top edge.
-  placement: "full" | "bottom" | "top";
   open: boolean;
   onClose: () => void;
   children: ReactNode;
 };
 
-// A modal dialog: the page behind is inert, focus stays inside, Escape and a
+// A modal dialog over the whole screen: the page behind is inert, focus stays inside, Escape and a
 // tap outside close it.
-export function Sheet({
-  id,
-  label,
-  placement,
-  open,
-  onClose,
-  children,
-}: SheetProps) {
+export function Sheet({ id, label, open, onClose, children }: SheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -38,7 +29,6 @@ export function Sheet({
       id={id}
       aria-label={label}
       className="mnav-sheet"
-      data-placement={placement}
       onClose={onClose}
       onClick={(event) => {
         // The backdrop belongs to the dialog itself, not to its content.

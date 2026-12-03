@@ -26,8 +26,8 @@ type SiteHeaderProps = {
 // Sections without a link: reaching them hides the marker.
 const UNLINKED_SECTIONS = ["top", "others"];
 
-// The name and the links are fixed one by one, not the header around them:
-// each needs its own blending with the page.
+// Large screens. The name and the links are fixed one by one, not the header
+// around them: each needs its own blending with the page.
 export function SiteHeader({
   name,
   items,
@@ -51,13 +51,10 @@ export function SiteHeader({
       </a>
       <div className="site-tools">
         <nav
-          className="site-nav font-label text-label uppercase max-lg:tracking-wider"
+          className="site-nav font-label text-label uppercase"
           aria-label={label}
         >
-          <ul
-            ref={listRef}
-            className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
-          >
+          <ul ref={listRef} className="flex gap-x-8">
             {back && (
               <li>
                 <a className="back-link" href={back.href}>
