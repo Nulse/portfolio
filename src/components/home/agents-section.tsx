@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Claim } from "@/components/home/claim";
 import { Project } from "@/components/home/project";
 import { Callout } from "@/components/ui/callout";
 import { Heading } from "@/components/ui/heading";
@@ -27,7 +28,9 @@ export function AgentsSection() {
           {t("agents.title")}
         </Heading>
         <div className="reveal col-span-full grid gap-6 self-end lg:-col-start-6">
-          <Lede size="md">{t("agents.body")}</Lede>
+          <Lede size="md" className="whitespace-pre-line">
+            {t("agents.body")}
+          </Lede>
           <LinkGroup>
             <TextLink href="/agents">{t("agents.linkLabel")}</TextLink>
             <TextLink href="/design-system">
@@ -36,14 +39,24 @@ export function AgentsSection() {
           </LinkGroup>
         </div>
       </div>
-      <Project
-        title={t("ludotheque.project")}
-        meta={t("ludotheque.meta")}
-        visual={<Visual label={t("steps.placeholder")} />}
-      >
-        <p>{t("ludotheque.body")}</p>
-        <Callout>{t("ludotheque.result")}</Callout>
-      </Project>
+      {/* Ties the project to the section: made the way the title says. */}
+      <div className="grid gap-fluid-md">
+        <Claim>{t("ludotheque.claim")}</Claim>
+        <Project
+          title={t("ludotheque.project")}
+          meta={t("ludotheque.meta")}
+          visual={<Visual label={t("steps.placeholder")} />}
+        >
+          <div className="grid gap-4">
+            {t("ludotheque.body")
+              .split("\n\n")
+              .map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+          </div>
+          <Callout>{t("ludotheque.result")}</Callout>
+        </Project>
+      </div>
     </Section>
   );
 }

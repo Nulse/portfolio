@@ -397,14 +397,23 @@ test.describe("with motion", () => {
       );
     expect(words).toEqual(["0s", "0.06s"]);
 
+    // Jumping past a block reveals it too.
+    await page.goto("/#contact", { waitUntil: "networkidle" });
+    await expect(page.locator("#steps-title")).toHaveAttribute(
+      "data-revealed",
+      "",
+    );
+
     await page.goto("/archie", { waitUntil: "networkidle" });
-    const delays = await page
-      .locator(".drawn-rule[data-revealed]")
-      .evaluateAll((nodes) =>
-        nodes.map((node) =>
-          getComputedStyle(node).getPropertyValue("--reveal-delay"),
-        ),
-      );
+    // The four columns under the lede: they come in once scrolled to.
+    const columns = page.locator("article > header .drawn-rule");
+    await columns.last().scrollIntoViewIfNeeded();
+    await expect(columns.and(page.locator("[data-revealed]"))).toHaveCount(4);
+    const delays = await columns.evaluateAll((nodes) =>
+      nodes.map((node) =>
+        getComputedStyle(node).getPropertyValue("--reveal-delay"),
+      ),
+    );
     expect(delays).toHaveLength(4);
     expect(new Set(delays).size).toBe(4);
   });

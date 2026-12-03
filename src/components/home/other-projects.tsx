@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { PointerPreview } from "@/components/media/pointer-preview";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
@@ -11,6 +11,9 @@ export type OtherProject = {
   project: string;
   meta: string;
   body: string;
+  // A link to see the project, rendered on the server: texts are not sent to
+  // the client.
+  link?: ReactNode;
 };
 
 type OtherProjectsProps = { projects: OtherProject[]; placeholder: string };
@@ -47,7 +50,8 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                   }}
                   onPointerLeave={() => setHovered(null)}
                 >
-                  <Label tone="muted" className="col-span-full lg:col-span-3">
+                  {/* On small screens, the steps wait in the open row. */}
+                  <Label tone="muted" className="lg:col-span-3 max-lg:hidden">
                     {project.label}
                   </Label>
                   <span className="disclosure-name display col-span-full text-3xl lg:col-span-5 lg:whitespace-nowrap">
@@ -67,9 +71,17 @@ export function OtherProjects({ projects, placeholder }: OtherProjectsProps) {
                 inert={!isOpen}
               >
                 <div className="page-grid gap-y-fluid-sm overflow-hidden *:mb-fluid-sm">
-                  <p className="col-span-full lg:col-start-4 lg:col-end-8">
-                    {project.body}
-                  </p>
+                  <div className="col-span-full grid content-start gap-3 text-sm lg:col-start-4 lg:col-end-8">
+                    <Label tone="muted" className="lg:hidden">
+                      {project.label}
+                    </Label>
+                    {project.body.split("\n\n").map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                    {project.link && (
+                      <p className="font-medium">{project.link}</p>
+                    )}
+                  </div>
                   <Visual
                     label={placeholder}
                     className="col-span-full self-start lg:col-start-9 lg:-col-end-1"

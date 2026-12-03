@@ -21,6 +21,9 @@
       "agents": "Agents IA",
       "skills": "Compétences",
       "contact": "Contact",
+      "menu": "Menu",
+      "close": "Fermer",
+      "contents": "Sommaire",
       "back": {
         "projects": "Retour aux projets",
         "home": "Retour à l’accueil"
@@ -35,48 +38,48 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier. Pour chaque étape, des projets récents menés en agence, chez Unflux.",
-      "alsoLabel": "Aussi :",
+      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier, chacun montré par un projet.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
+        "claim": "Apprendre le métier de ceux qui utiliseront l’interface, avant la première maquette.",
         "project": "Extranet Groupe SPAF",
         "meta": "Protection sociale · 2025 – 2026",
-        "body": "SPAF suivait avec ses entreprises clientes les arrêts de travail, l’invalidité et les déclarations sociales par courrier et par tableurs. J’ai appris ce métier en ateliers, avec son responsable des opérations numériques et un gestionnaire. J’ai ensuite supervisé les wireframes et les maquettes, déclinées par un designer freelance, et conçu ce que chaque rôle a le droit de voir.",
-        "also": "construire une partie de la couche visuelle en Next.js (tableaux, badges, combobox), livrée en juin 2026.",
-        "credit": "le CTO pour l’API, l’authentification et les droits."
+        "body": "SPAF échangeait avec ses entreprises clientes par courrier et par tableurs sur les arrêts de travail, l’invalidité et les déclarations sociales.\n\nEn ateliers avec ses équipes, nous avons appris ce métier et défini un extranet complet : le suivi des salariés par les RH, les règlements, les documents, le suivi DSN, et ce que chaque rôle peut voir. J’ai supervisé les maquettes. Courriers et tableurs ont laissé place à cet extranet, livré en juin 2026.",
+        "credit": "un designer freelance pour les maquettes, que j’ai supervisées ; le CTO pour l’API, l’authentification et les droits."
       },
       "design": {
         "label": "Concevoir",
+        "claim": "Garder l’essentiel, et retirer le superflu plutôt qu’ajouter de la complexité.",
         "project": "Cockpit Medical",
         "alt": "Écrans de Cockpit Medical inclinés sur fond prune",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI de l’équipe Medical Data Intelligence. Formé au domaine par les experts qui les utilisent chaque jour, j’ai proposé de revoir aussi la navigation, les libellés et la hiérarchie de l’information. L’équipe a validé la refonte, livrée avec un design system assez précis pour que les développeurs Power BI n’aient rien à deviner.",
-        "also": "comprendre un métier, au fil des séances avec les experts.",
+        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI d’AstraZeneca. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. La refonte a été livrée avec un design system assez précis pour que les développeurs n’aient rien à deviner.",
         "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
       },
       "build": {
         "label": "Construire",
+        "claim": "Une interface qui tient dans la durée :<line></line> elle évolue sans que tout casse.",
         "project": "Configurateur Ligier",
-        "meta": "Vente en ligne · 2023, thème mis à jour en 2026",
-        "body": "Configurer sa voiture sans permis, choisir un concessionnaire sur une carte, payer un acompte, suivre sa commande. Une seule base de code sert 18 pays et une trentaine de langues. Sur les maquettes de l’agence Lonsdale, j’ai écrit presque tous les styles et près de la moitié des composants, puis passé le thème aux nouvelles couleurs de marque en 2026.",
+        "meta": "Vente en ligne de voitures sans permis · 2023",
+        "body": "Configurer sa voiture, choisir un concessionnaire, payer un acompte, suivre sa commande : une seule base de code pour 18 pays et une trentaine de langues.\n\nSur les maquettes de Lonsdale, j’ai écrit 97 % des styles et près de la moitié des composants. Comme sur chaque projet, j’avais préparé le thème au changement : couleurs, espacements et typographie passent par quelques variables. En 2026, la marque a changé de couleurs : six lignes dans un seul fichier les ont changées partout, sans retoucher un composant.",
         "credit": "Lonsdale pour le design, le CTO pour l’architecture, les microservices et les autres composants.",
         "linkLabel": "Voir le configurateur en ligne",
-        "villa": {
-          "project": "Villa Beausoleil",
-          "meta": "Site en récit animé · 2026 · jamais mis en ligne",
-          "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil. J’ai aussi donné des pistes au concepteur-rédacteur pour que le texte suive les animations. Le site n’est pas sorti ; la vidéo est tournée sur ma copie locale.",
-          "also": "concevoir, du concept à la direction artistique."
+        "images": {
+          "showcase": "Le store sur ordinateur et sur téléphone : l’accueil avec la JS50, et le configurateur de la JS60 avec le défilement de ses images",
+          "configurator": "Le configurateur en ligne de la JS60 : la voiture à gauche, les finitions à droite, le prix et la commande dans le bandeau du bas",
+          "dealers": "Le choix du distributeur : la carte et la liste des magasins proches, celui retenu mis en évidence"
         }
       },
       "verify": {
         "label": "Vérifier",
+        "claim": "Soumettre son travail à un regard extérieur, et tenir le résultat.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application web d’événements très animée, soumise à un audit RGAA par un cabinet indépendant. Seul sur le visuel, la performance et l’accessibilité, sur la direction artistique de Clint Agency, j’ai conçu les animations en tenant compte de cet audit. Le premier rapport montrait que la plupart des non-conformités venaient des contenus : j’ai corrigé ces contenus et accompagné les contributeurs. Le taux global est passé de 44,4 % à 69,8 % entre les deux audits ; le site est déclaré partiellement conforme.",
-        "also": "construire les animations GSAP et la couche visuelle de l’application.",
-        "credit": "Clint Agency pour la direction artistique, un collègue pour l’architecture et le back-end.",
+        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant.\n\nSeul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité au RGAA : le site atteint 69,8 %.",
+        "credit": "Clint Agency pour la direction artistique, le CTO et l’équipe d’Unflux pour l’architecture, le back-end et une partie des composants.",
         "linkLabel": "Lire la déclaration d’accessibilité",
         "images": {
           "gardenParvis": "Page de l’événement Garden Parvis sur un ordinateur et un téléphone",
@@ -91,27 +94,39 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail. Ce site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site",
       "designSystemLabel": "Voir le design system"
     },
     "ludotheque": {
+      "claim": "La même méthode, sur un outil en service.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, conçu le strict nécessaire (prêts, retours, suivi) et piloté Claude Code, qui a écrit le code. J’ai relu chaque changement et retouché le front. L’interface reprend shadcn sans travail visuel : tout l’effort est allé à l’usage.",
-      "result": "En service depuis mars 2026 : 20 professionnels de 3 services."
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
+      "result": "En service depuis mars 2026 : 21 professionnels de 3 services."
     },
     "others": {
       "title": "Autres projets",
+      "inandfi": {
+        "project": "IN&FI Crédits",
+        "meta": "Courtier en crédit · 2022 – 2026",
+        "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, un questionnaire en plusieurs étapes pour décrire son projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
+        "link": "Voir le questionnaire « Votre projet »"
+      },
+      "villa": {
+        "project": "Villa Beausoleil",
+        "meta": "Site en récit animé · 2026 · arrêté avant sa sortie",
+        "body": "Direction artistique, concept narratif, animations GSAP et front de la page d’accueil.\n\nPour que le texte suive les animations, j’ai donné au concepteur-rédacteur du client des wireframes avec mes intentions de structure, de titres et de mouvement. Ses textes ont nourri en retour les versions suivantes, jusqu’à une page où les mots et les animations tiennent ensemble."
+      },
       "lusset": {
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
-        "body": "Toute l’UX/UI d’une application à espaces de travail partagés (invitations, onboarding, notifications, abonnements), et sa couche visuelle en code. Le CTO a écrit l’essentiel des composants et la couche données."
+        "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Borne tactile de centre commercial",
-        "body": "Le plan Illustrator du centre transformé en graphe, et l’algorithme de Dijkstra pour tracer l’itinéraire entre deux boutiques, sans bibliothèque de cartographie. Direction artistique fournie par le client."
+        "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie."
       }
     },
     "skills": {
@@ -555,8 +570,8 @@
     "designSystem": "Le design system du site",
     "archie": {
       "title": "Archie",
-      "description": "Étude de cas Archie, Paris La Défense : couleurs par événement, animations GSAP, accessibilité passée de 44,4 % à 69,8 % entre deux audits RGAA.",
-      "lede": "Une application d’événements très animée, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
+      "description": "Étude de cas Archie, Paris La Défense : un système de couleurs par événement, des animations qui passent l’audit, accessibilité de 44,4 % à 69,8 % pour un objectif de 50 %.",
+      "lede": "Une application d’événements pour un quartier d’affaires, soumise à un audit d’accessibilité. J’étais seul sur le visuel, la performance et l’accessibilité : à moi de faire tenir les trois ensemble.",
       "summary": "Application d’événements pour Paris La Défense",
       "date": "Lancée en mai 2024, en moins de trois mois",
       "links": {
@@ -604,7 +619,7 @@
           {
             "label": "Couleurs",
             "title": "Trois couleurs par événement",
-            "body": "Chaque événement arrive avec sa propre affiche. J’ai bâti le système sur trois couleurs qui changent d’une page à l’autre : une principale, une secondaire, une foncée. Les blocs de contenu lisent ces trois variables au lieu de couleurs écrites en dur.",
+            "body": "Chaque événement arrive avec sa propre affiche. Plutôt que de dessiner chaque page, j’ai bâti un système de trois couleurs, principale, secondaire et foncée, que chaque événement redéfinit. Les composants lisent ces couleurs : un nouvel événement prend son identité sans une ligne de code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -620,8 +635,8 @@
           },
           {
             "label": "Mouvement",
-            "title": "Animer seulement pour qui le veut",
-            "body": "Trois bandes montent à l’ouverture de l’accueil, la navigation descend, l’affiche se pose. Un mois avant le lancement, j’ai repris ces animations pour qu’elles n’existent que si le visiteur n’a pas demandé à les réduire. Sans elles, rien n’attend pour s’afficher. J’ai aussi avancé le départ des bandes et sorti la grille d’événements de l’animation, pour alléger le chargement.",
+            "title": "Des animations qui passent l’audit",
+            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Elles ne coûtent rien à l’accessibilité ni à la performance.",
             "figures": [
               {
                 "image": "motion",
@@ -633,7 +648,7 @@
           {
             "label": "Navigation",
             "title": "Le même repère, vu ou entendu",
-            "body": "Sur une page d’événement, un trait glisse d’un lien à l’autre selon la section affichée. Avec les animations réduites, il change de place sans glisser. Dans ma première version, la section en cours n’était connue que du style. Je l’ai corrigé avec aria-current : un lecteur d’écran peut annoncer la section que le trait montre.",
+            "body": "Sur une page d’événement, un trait suit la section affichée. Il est doublé d’aria-current : un lecteur d’écran annonce la section que le trait montre.",
             "figures": [
               {
                 "image": "anchors",
@@ -651,7 +666,7 @@
       },
       "scores": {
         "title": "Les mesures de 2024",
-        "body": "Scores Lighthouse de l’accueil, publiés par Unflux l’année du lancement. Le 100 en accessibilité vient de tests automatiques, qui ne voient qu’une partie des critères : l’audit est allé plus loin.",
+        "body": "Scores Lighthouse de l’accueil en 2024. Le 100 en accessibilité vient de tests automatiques ; l’audit, lui, est allé plus loin.",
         "items": [
           {
             "label": "Performance",
@@ -679,7 +694,7 @@
           {
             "label": "Taux global",
             "lead": "De 44,4 % à 69,8 %",
-            "detail": "Part des critères respectés parmi ceux qui s’appliquent, entre les deux audits. Statut déclaré : partiellement conforme."
+            "detail": "L’objectif du client était 50 %. Part des critères respectés parmi ceux qui s’appliquent. Statut déclaré : partiellement conforme."
           },
           {
             "label": "Moyenne par page",
@@ -694,22 +709,22 @@
         ]
       },
       "lasting": {
-        "title": "Faire durer les corrections",
+        "title": "L’accessibilité ne s’arrête pas au code",
         "items": [
           {
-            "label": "Le problème",
-            "lead": "Un site qui change à chaque événement",
-            "detail": "Le premier rapport portait surtout sur les contenus : images, iframes. Chaque événement en apporte de nouveaux."
+            "label": "En amont",
+            "lead": "Des règles écrites avec le client",
+            "detail": "J’ai participé à formaliser avec lui une matrice d’accessibilité et une matrice d’écoconception (RGESN). Le site respecte 70 % des critères RGESN."
           },
           {
-            "label": "La correction",
-            "lead": "Les contenus déjà en ligne",
-            "detail": "J’ai repris ceux que l’audit avait relevés."
+            "label": "Le constat",
+            "lead": "Les contenus, plus que le code",
+            "detail": "Le premier rapport portait surtout sur les contenus, images et iframes, et chaque événement en apporte de nouveaux."
           },
           {
-            "label": "La suite",
-            "lead": "Des recommandations pour les prochains",
-            "detail": "Données à l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
+            "label": "La réponse",
+            "lead": "Corriger, puis accompagner",
+            "detail": "J’ai corrigé les contenus relevés, puis accompagné l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
           }
         ]
       },
@@ -787,7 +802,7 @@
       "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie, dans trois directions.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande.",
+      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande et sur les étiquettes.",
       "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
     },
     "examples": {

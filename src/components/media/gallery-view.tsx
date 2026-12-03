@@ -33,7 +33,7 @@ const tile = cva("relative", {
       panel: "grid content-start gap-4 max-lg:first:col-span-full",
       bento: "overflow-hidden",
     },
-    span: { wide: "", narrow: "" },
+    span: { wide: "", narrow: "", full: "", half: "" },
   },
   compoundVariants: [
     {
@@ -46,16 +46,27 @@ const tile = cva("relative", {
       span: "narrow",
       className: "max-lg:aspect-square lg:col-span-2",
     },
+    { layout: "bento", span: "full", className: "col-span-2 lg:col-span-6" },
+    { layout: "bento", span: "half", className: "col-span-2 lg:col-span-3" },
   ],
   defaultVariants: { span: "wide" },
 });
 
 const SIZES: Record<GalleryLayout, string> = {
-  single: "(min-width: 56rem) 70vw, 92vw",
-  pair: "(min-width: 56rem) 35vw, 92vw",
-  panel: "(min-width: 56rem) 24vw, 92vw",
-  bento: "(min-width: 56rem) 46vw, 92vw",
+  single: "(min-width: 56rem) min(70vw, 64rem), 92vw",
+  pair: "(min-width: 56rem) min(35vw, 32rem), 92vw",
+  panel: "(min-width: 56rem) min(24vw, 22rem), 92vw",
+  bento: "(min-width: 56rem) min(46vw, 42rem), 92vw",
 };
+
+// A bento tile across the whole row is as wide as a single picture.
+const sizesOf = (layout: GalleryLayout, span: GalleryItem["span"]) =>
+  layout === "bento" && span === "full" ? SIZES.single : SIZES[layout];
+
+// These spans keep the picture whole: the tile takes its proportions.
+const ownRatio = ({ width, height }: GalleryItem["media"]) => ({
+  aspectRatio: `${width} / ${height}`,
+});
 
 type GalleryViewProps = {
   items: GalleryItem[];
@@ -94,7 +105,10 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
     const position = pictures.indexOf(current) + step;
     const index = pictures.at(position % pictures.length);
     if (index === undefined || index === current) return;
-    withMorph({ update: () => flushSync(() => setCurrent(index)) });
+    withMorph({
+      direction: step > 0 ? "next" : "previous",
+      update: () => flushSync(() => setCurrent(index)),
+    });
   };
 
   const fill = layout === "bento" ? "size-full object-cover" : "h-auto w-full";
@@ -102,7 +116,13 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
   return (
     <div className={grid({ layout })}>
       {items.map(({ media, alt, caption, span }, index) => (
-        <figure key={media.src} className={tile({ layout, span })}>
+        <figure
+          key={media.src}
+          className={tile({ layout, span })}
+          style={
+            span === "full" || span === "half" ? ownRatio(media) : undefined
+          }
+        >
           {media.video ? (
             <div className="skeleton size-full">
               <LoopVideo
@@ -110,7 +130,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
                 alt={alt}
                 labels={labels}
                 className={fill}
-                sizes={SIZES[layout]}
+                sizes={sizesOf(layout, span)}
               />
             </div>
           ) : (
@@ -127,7 +147,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
                 className={fill}
                 src={media}
                 alt=""
-                sizes={SIZES[layout]}
+                sizes={sizesOf(layout, span)}
               />
             </button>
           )}

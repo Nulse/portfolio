@@ -12,8 +12,9 @@ import type { GalleryItem, MediaLabels } from "@/components/media/types";
 import { Label } from "@/components/ui/label";
 
 const SWIPE = 48;
+// On hover, the accent: the shade that keeps 3:1 on the page.
 const BUTTON =
-  "grid size-11 cursor-pointer place-items-center text-muted hover:text-ink";
+  "grid size-11 cursor-pointer place-items-center text-muted transition-colors duration-(--duration-sm) ease-out hover:text-signal";
 
 type LightboxProps = {
   item: GalleryItem;

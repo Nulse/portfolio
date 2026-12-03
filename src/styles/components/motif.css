@@ -18,7 +18,9 @@
 
   /* Past the photo on every side: under the header above, towards the text
      and below on the left. */
+  /* Comes in as the photo settles. */
   .motif-portrait {
+    transition: opacity var(--duration-lg) var(--ease-out);
     --motif-x: 0.2;
     --motif-y: 0.52;
     --motif-solid: 70%;
@@ -28,11 +30,12 @@
     height: 151%;
   }
 
-  /* Beside a block of text: contact, page not found. */
+  /* Beside a block of text: contact, page not found. On small screens, behind
+     its title and opening lines, faint enough to leave them readable. */
   .motif-side {
     --motif-x: 0.52;
     --motif-y: 0.32;
     --motif-solid: 70%;
-    @apply right-0 bottom-0 -z-1 h-2/5 w-full max-lg:opacity-50 lg:top-[4%] lg:right-[5%] lg:bottom-auto lg:h-[92%] lg:w-[min(44rem,48%)];
+    @apply top-0 right-0 -z-1 h-1/2 w-full max-lg:opacity-35 lg:top-[4%] lg:right-[5%] lg:h-[92%] lg:w-[min(44rem,48%)];
   }
 }

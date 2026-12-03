@@ -6,6 +6,7 @@ import { ArrowIcon } from "@/components/icons";
 import { Marker } from "@/components/ui/marker";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useSlidingMarker } from "@/hooks/use-sliding-marker";
+import { linkedSection } from "@/lib/sections";
 
 type NavItem = { id: string; label: string };
 
@@ -23,11 +24,12 @@ type SiteHeaderProps = {
   language: Language;
 };
 
-// Sections without a link: reaching them hides the marker.
+// Sections without a link: the opening screen hides the marker, the others
+// mark the link they belong under.
 const UNLINKED_SECTIONS = ["top", "others"];
 
-// The name and the links are fixed one by one, not the header around them:
-// each needs its own blending with the page.
+// Large screens. The name and the links are fixed one by one, not the header
+// around them: each needs its own blending with the page.
 export function SiteHeader({
   name,
   items,
@@ -38,10 +40,11 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
-  const [current, select] = useScrollSpy([
+  const [section, select] = useScrollSpy([
     ...items.map((item) => item.id),
     ...UNLINKED_SECTIONS,
   ]);
+  const current = linkedSection(section);
   useSlidingMarker({ listRef, markerRef, current, axis: "x" });
 
   return (
@@ -51,13 +54,10 @@ export function SiteHeader({
       </a>
       <div className="site-tools">
         <nav
-          className="site-nav font-label text-label uppercase max-lg:tracking-wider"
+          className="site-nav font-label text-label uppercase"
           aria-label={label}
         >
-          <ul
-            ref={listRef}
-            className="flex flex-wrap gap-x-4.5 gap-y-1 lg:gap-x-8"
-          >
+          <ul ref={listRef} className="flex gap-x-8">
             {back && (
               <li>
                 <a className="back-link" href={back.href}>

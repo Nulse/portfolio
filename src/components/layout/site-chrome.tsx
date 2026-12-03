@@ -1,6 +1,9 @@
+import type { Locale } from "next-intl";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { STEPS } from "@/components/home/steps-section";
 import { LanguageBanner } from "@/components/layout/language-banner";
+import { MobileNav } from "@/components/layout/mobile-nav/mobile-nav";
 import { Reveals } from "@/components/layout/reveals";
 import { SectionTones } from "@/components/layout/section-tones";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -19,7 +22,7 @@ type SiteChromeProps = {
 export function SiteChrome({ path, back, children }: SiteChromeProps) {
   const t = useTranslations("Home");
   const locale = useLocale();
-  const other = locale === "fr" ? "en" : "fr";
+  const other: Locale = locale === "fr" ? "en" : "fr";
   const otherHref = getPathname({ href: path, locale: other });
   const home = getPathname({ href: "/", locale });
   const items = back
@@ -30,6 +33,18 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
         { id: "skills", label: t("nav.skills") },
         { id: "contact", label: t("nav.contact") },
       ];
+
+  const language = {
+    href: otherHref,
+    locale: other,
+    code: t("language.code"),
+    name: t("language.name"),
+  };
+  const base = back ? home : "";
+  const backLink = back && {
+    href: `${home}${back.hash ? `#${back.hash}` : ""}`,
+    label: t(`nav.back.${back.to}`),
+  };
 
   return (
     <>
@@ -50,18 +65,30 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
         name={t("hero.name")}
         items={items}
         label={t("nav.label")}
-        base={back ? home : ""}
-        back={
-          back && {
-            href: `${home}${back.hash ? `#${back.hash}` : ""}`,
-            label: t(`nav.back.${back.to}`),
-          }
+        base={base}
+        back={backLink}
+        language={language}
+      />
+      <MobileNav
+        name={t("hero.name")}
+        sections={items}
+        steps={
+          back
+            ? undefined
+            : STEPS.map((id) => ({ id, label: t(`steps.${id}.label`) }))
         }
-        language={{
-          href: otherHref,
-          locale: other,
-          code: t("language.code"),
-          name: t("language.name"),
+        unlinked={[
+          { id: "top", label: "" },
+          { id: "others", label: t("others.title") },
+        ]}
+        stepsLabel={t("steps.navLabel")}
+        base={base}
+        back={backLink}
+        language={language}
+        labels={{
+          menu: t("nav.menu"),
+          close: t("nav.close"),
+          contents: t("nav.contents"),
         }}
       />
       <main id="content">

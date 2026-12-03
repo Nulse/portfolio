@@ -1,0 +1,307 @@
+/* Navigation on small screens, <MobileNav>: a bar at the top, the steps of the
+   projects at the bottom, a menu over the whole screen. */
+@layer components {
+  @variant max-lg {
+    /* A link leaves its section under the bar, not behind it. */
+    main [id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* While the menu is open, the page behind stays where it is. */
+    :root:has(.mnav-sheet[open]) {
+      overflow: hidden;
+    }
+  }
+
+  /* --- Bar --------------------------------------------------------------- */
+
+  .mnav-bar {
+    @apply fixed inset-x-3 top-2 z-55 flex h-14 items-center gap-1 rounded-full pr-1.5 pl-4;
+    --glass-opacity: 80%;
+
+    /* The name keeps its line; the section gives way. */
+    > :first-child {
+      @apply flex-none whitespace-nowrap;
+    }
+  }
+
+  /* The names stack in one cell; the frame hides what slides past it. */
+  .mnav-where {
+    @apply ml-auto grid min-w-0 grid-cols-[minmax(0,auto)] overflow-hidden pl-2 text-muted;
+
+    > * {
+      @apply col-start-1 row-start-1 max-w-full justify-self-end truncate;
+      /* Tighter than the other labels: the longest name fits on a phone. */
+      letter-spacing: 0.08em;
+      animation: where-in var(--duration-md) var(--ease-out) both;
+    }
+
+    > [data-leaving] {
+      animation: where-out var(--duration-md) var(--ease-out) both;
+    }
+
+    &[data-direction="up"] > * {
+      animation-name: where-in-up;
+    }
+
+    &[data-direction="up"] > [data-leaving] {
+      animation-name: where-out-up;
+    }
+  }
+
+  .mnav-language {
+    @apply grid h-11 w-9 flex-none place-items-center;
+  }
+
+  /* An ink disc in a ring: the ring fills with the reading of the page. */
+  .mnav-menu-button {
+    @apply relative grid size-11 flex-none cursor-pointer place-items-center rounded-full;
+
+    &::before {
+      @apply absolute inset-1 rounded-full bg-ink;
+      content: "";
+    }
+  }
+
+  .mnav-burger {
+    @apply relative block h-px w-4 bg-cream;
+    translate: 0 -0.2rem;
+
+    &::after {
+      @apply absolute top-1.5 left-0 h-px w-2.5 bg-cream;
+      content: "";
+    }
+  }
+
+  .mnav-progress {
+    @apply absolute inset-0 size-full;
+    rotate: -90deg;
+    fill: none;
+    stroke-width: 1.5;
+
+    circle:first-child {
+      stroke: var(--color-rule);
+    }
+
+    /* Driven by the scroll itself, without script. */
+    circle:last-child {
+      stroke: var(--color-signal);
+      stroke-dasharray: 0 1;
+      animation: mnav-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* --- Steps ------------------------------------------------------------- */
+
+  /* The glass is applied here, not as a class: its own transition would
+     replace the slide. */
+  .mnav-steps {
+    @apply glass fixed inset-x-0 z-55 mx-auto w-max rounded-full p-1;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    --glass-opacity: 85%;
+    box-shadow:
+      inset 0 0 0 1px var(--color-rule),
+      0 10px 30px -12px color-mix(in oklab, var(--color-ink) 35%, transparent);
+    transition:
+      translate var(--duration-md) var(--ease-in-out),
+      opacity var(--duration-sm) var(--ease-out),
+      background-color var(--duration-xl) var(--ease-out);
+
+    &[data-shown="false"] {
+      @apply opacity-0;
+      translate: 0 calc(100% + 2rem);
+    }
+
+    ol {
+      @apply flex;
+    }
+
+    a {
+      @apply flex h-10 items-center rounded-full px-3.5 font-label text-label text-muted uppercase;
+      transition:
+        background-color var(--duration-sm) var(--ease-out),
+        color var(--duration-sm) var(--ease-out);
+
+      &[aria-current] {
+        @apply bg-ink text-cream;
+      }
+    }
+  }
+
+  /* Only the current step spells its name; the others keep their number. */
+  .mnav-steps-label {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns var(--duration-md) var(--ease-in-out);
+
+    > span {
+      @apply overflow-hidden whitespace-nowrap;
+      padding-left: 0.5em;
+    }
+
+    [aria-current] & {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --- Menu -------------------------------------------------------------- */
+
+  .mnav-sheet {
+    @apply m-0 h-dvh max-h-none w-full max-w-none border-0 bg-cream p-0 text-ink;
+    opacity: 0;
+    transition:
+      opacity var(--duration-sm) var(--ease-out),
+      display var(--duration-sm) allow-discrete,
+      overlay var(--duration-sm) allow-discrete;
+
+    &[open] {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+      }
+    }
+
+    &::backdrop {
+      background: transparent;
+    }
+  }
+
+  .mnav-sheet-body {
+    @apply grid h-full grid-rows-[auto_1fr_auto] px-5 pt-2;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  /* Where the bar was: the name, and the close button in place of the menu. */
+  .mnav-full-head {
+    @apply -mr-2 flex h-14 items-center justify-between;
+  }
+
+  .mnav-icon-button {
+    @apply grid size-11 cursor-pointer place-items-center rounded-full;
+  }
+
+  .mnav-full-nav {
+    @apply self-center py-8;
+  }
+
+  .mnav-full-foot {
+    @apply border-t border-rule pt-5 text-sm;
+  }
+
+  .mnav-contents {
+    @apply grid;
+
+    > li {
+      @apply border-b border-rule;
+    }
+
+    > li:last-child {
+      @apply border-b-0;
+    }
+  }
+
+  /* The links come in one after the other. */
+  .mnav-sheet[open] :is(.mnav-contents > li, .back-link) {
+    animation: rise var(--duration-lg) var(--ease-out) both;
+    animation-delay: calc(0.1s + var(--index, 0) * var(--stagger));
+  }
+
+  .mnav-contents-section {
+    @apply display flex items-center gap-4 py-3 text-3xl;
+  }
+
+  /* A dot of the accent before the section in view, in a place of its own so
+     the names stay aligned. */
+  .mnav-dot {
+    @apply size-2 flex-none rounded-full bg-signal;
+    scale: 0;
+    transition: scale var(--duration-md) var(--ease-out);
+
+    [aria-current] > & {
+      scale: 1;
+    }
+  }
+
+  .mnav-contents-steps {
+    @apply -mt-1 mb-3 grid;
+    /* Lined up with the names, past the place of the dot. */
+    padding-left: calc(0.5rem + 1rem);
+
+    a {
+      @apply relative block py-2.5 text-muted;
+      transition: color var(--duration-sm) var(--ease-out);
+
+      /* The step in view, marked like the rail on large screens. */
+      &::before {
+        @apply absolute top-1/2 -left-4 h-5 w-0.5 -translate-y-1/2 bg-signal;
+        content: "";
+        scale: 1 0;
+        transition: scale var(--duration-md) var(--ease-out);
+      }
+
+      &[aria-current] {
+        @apply text-ink;
+
+        &::before {
+          scale: 1 1;
+        }
+      }
+    }
+  }
+
+  /* Large screens have the header and the rail. Last: it wins over the
+     display set above. */
+  @variant lg {
+    .mnav-bar,
+    .mnav-steps,
+    .mnav-sheet {
+      display: none;
+    }
+  }
+}
+
+/* Nothing drawn at the top. Closed a little before the end: a phone whose
+   toolbars come and go may stop the scroll a few pixels short. */
+@keyframes mnav-progress {
+  from {
+    stroke-dasharray: 0 1;
+  }
+  97%,
+  to {
+    stroke-dasharray: 1 0;
+  }
+}
+
+/* Scrolling down, the new name comes up from below and the old one leaves
+   above; scrolling up, the other way round. */
+@keyframes where-in {
+  from {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+@keyframes where-out {
+  to {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+@keyframes where-in-up {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+@keyframes where-out-up {
+  to {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}

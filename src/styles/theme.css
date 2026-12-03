@@ -60,7 +60,7 @@
   --spacing-fluid-md: clamp(2.5rem, 5vw, 4rem);
   --spacing-fluid-lg: clamp(3rem, 8vw, 6.5rem);
   --spacing-fluid-xl: clamp(5rem, 10vw, 9rem);
-  --spacing-section: clamp(5rem, 12vw, 11rem);
+  --spacing-section: clamp(4rem, 12vw, 11rem);
   --spacing-page: calc(var(--spacing-section) + 3rem);
   --spacing-shell: clamp(1rem, 4vw, 3.5rem);
   --spacing-gutter: clamp(1rem, 2vw, 2rem);
@@ -84,6 +84,27 @@
   --stagger: 0.12s;
 
   --animate-rise: rise var(--duration-lg) var(--ease-out) both;
+  /* An image uncovered from the bottom while it fades in and settles. Its
+     first frames are already slightly visible: the largest element of the
+     page is counted as painted at once. */
+  --animate-unveil: unveil var(--duration-xl) var(--ease-out) both;
+
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+      opacity: 0;
+      scale: 1.06;
+    }
+  }
+
+  /* Shows what waits for <Reveals> if its script never runs. */
+  @keyframes reveal-fallback {
+    to {
+      opacity: 1;
+      translate: none;
+      scale: none;
+    }
+  }
 
   @keyframes rise {
     from {

@@ -12,7 +12,7 @@ export function Hero() {
       id="top"
       titleId="hero-title"
       tone={1}
-      className="page-grid relative items-end gap-y-10 pt-32 pb-fluid-lg lg:min-h-svh lg:pt-24"
+      className="page-grid relative items-end gap-y-10 pt-26 pb-fluid-lg lg:min-h-svh lg:pt-24"
     >
       <div className="relative z-2 col-span-full grid justify-items-start lg:col-span-7">
         <h1
@@ -34,7 +34,7 @@ export function Hero() {
             {t("taglineTail")}
           </span>
         </p>
-        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-14 gap-y-4 font-medium [animation-delay:calc(var(--stagger)*2)]">
+        <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-8 gap-y-4 lg:gap-x-14 font-medium [animation-delay:calc(var(--stagger)*2)]">
           <ActionLink href="#projects" direction="down">
             {t("ctaProjects")}
           </ActionLink>
