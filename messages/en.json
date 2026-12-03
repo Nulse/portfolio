@@ -75,7 +75,7 @@
         "claim": "Put the work in front of outside eyes, and hold the result.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance: the site reaches 69.8%.",
+        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance with RGAA, the French standard built on WCAG: the site reaches 69.8%.",
         "credit": "Clint Agency for the art direction, the CTO and the Unflux team for the architecture, the back end and part of the components.",
         "linkLabel": "Read the accessibility statement",
         "images": {

@@ -75,7 +75,7 @@
         "claim": "Soumettre son travail à un regard extérieur, et tenir le résultat.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant.\n\nSeul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité : le site atteint 69,8 %.",
+        "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant.\n\nSeul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité au RGAA : le site atteint 69,8 %.",
         "credit": "Clint Agency pour la direction artistique, le CTO et l’équipe d’Unflux pour l’architecture, le back-end et une partie des composants.",
         "linkLabel": "Lire la déclaration d’accessibilité",
         "images": {
