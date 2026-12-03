@@ -105,10 +105,10 @@
       "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent et conçu le strict nécessaire : prêts, retours, suivi.\n\nClaude Code a écrit le code, j’ai relu chaque changement. L’interface reprend shadcn telle quelle : tout l’effort est allé à l’usage.",
       "result": "En service depuis mars 2026 : 21 professionnels de 3 services.",
       "images": {
-        "catalogue": "Le catalogue de la ludothèque ouvert sur un portable : 159 jeux, avec leur type, leur âge, leur état et leur disponibilité.",
+        "catalogue": "Le catalogue de la ludothèque ouvert sur un portable, à côté d’une pile de jeux : 159 jeux, avec leur type, leur âge, leur état et leur disponibilité.",
         "lend": "La fenêtre de prêt : choisir un emprunteur existant ou en créer un, puis la date du prêt.",
-        "durations": "Les emprunts en cours : la durée de chaque prêt passe du vert au rouge à mesure qu’il s’allonge.",
-        "add": "Le formulaire d’ajout d’un jeu, par-dessus le catalogue : nom, type, âge, état et lieu de rangement."
+        "loans": "Les emprunts en cours sur un écran : chaque jeu prêté, son emprunteur et son service. Les noms sont fictifs.",
+        "borrowers": "La liste des emprunteurs, avec leur service et leurs emprunts, et le formulaire pour en ajouter un. Les noms sont fictifs."
       }
     },
     "others": {

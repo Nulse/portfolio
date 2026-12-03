@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
-import add from "@/assets/ludotheque/add.webp";
+import borrowers from "@/assets/ludotheque/borrowers.webp";
 import catalogue from "@/assets/ludotheque/catalogue.webp";
-import durations from "@/assets/ludotheque/durations.webp";
 import lend from "@/assets/ludotheque/lend.webp";
+import loans from "@/assets/ludotheque/loans.webp";
 import { Gallery } from "@/components/ui/gallery";
 
-// The tool in place, then the loan, its follow-up and a new game up close.
+// The tool in place, the loan up close, then who borrows what. The names of
+// the borrowers are invented: the real ones belong to the staff.
 export function LudothequeBento() {
   const t = useTranslations("Home.ludotheque.images");
 
@@ -15,8 +16,8 @@ export function LudothequeBento() {
       items={[
         { media: catalogue, alt: t("catalogue") },
         { media: lend, alt: t("lend"), span: "narrow" },
-        { media: durations, alt: t("durations"), span: "narrow" },
-        { media: add, alt: t("add") },
+        { media: loans, alt: t("loans"), span: "narrow" },
+        { media: borrowers, alt: t("borrowers") },
       ]}
     />
   );
