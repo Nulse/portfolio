@@ -50,7 +50,7 @@
         "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions.",
         "images": {
           "claims": "The extranet open on a laptop, next to folders and envelopes: the open claims, with those waiting on the company first. Demo data.",
-          "navigation": "The extranet menu: claims, payments, documents, DSN tracking, activity log, team management, and the signed-in account with its role.",
+          "dsn": "DSN tracking on a screen: the declared contributions, the company’s payments and the gap between them, month by month.",
           "documents": "Two documents from the library, with their effective date, type, staff category and risk.",
           "payments": "A company’s benefit payments, month by month: the payments, and an overpayment in red."
         }
