@@ -111,7 +111,8 @@
         "project": "IN&FI Crédits",
         "meta": "Courtier en crédit · 2022 – 2026",
         "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, un questionnaire en plusieurs étapes pour décrire son projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
-        "link": "Voir le questionnaire « Votre projet »"
+        "link": "Voir le questionnaire « Votre projet »",
+        "alt": "La page d’accueil d’IN&FI Crédits : l’accroche, le bouton « Trouver mon prêt » et les quatre types de prêt."
       },
       "villa": {
         "project": "Villa Beausoleil",

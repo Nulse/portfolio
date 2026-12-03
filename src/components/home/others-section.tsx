@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import centreSudVideo from "@/assets/others/centre-sud.mp4";
 import centreSud from "@/assets/others/centre-sud.webp";
+import inandfi from "@/assets/others/inandfi.webp";
 import lusset from "@/assets/others/lusset.webp";
 import {
   type OtherProject,
@@ -19,12 +20,16 @@ const PROJECTS: {
   steps: ("design" | "build")[];
   link?: { href: ExternalLink; label: "others.inandfi.link" };
   // A screen of the project, or a loop of it in use.
-  image?: { media: Media; alt: "others.lusset.alt" | "others.centreSud.alt" };
+  image?: {
+    media: Media;
+    alt: "others.inandfi.alt" | "others.lusset.alt" | "others.centreSud.alt";
+  };
 }[] = [
   {
     key: "inandfi",
     steps: ["design", "build"],
     link: { href: LINKS.inandfi, label: "others.inandfi.link" },
+    image: { media: inandfi, alt: "others.inandfi.alt" },
   },
   { key: "villa", steps: ["design", "build"] },
   {

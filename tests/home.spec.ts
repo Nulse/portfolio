@@ -178,7 +178,8 @@ test("other projects open one at a time with the keyboard", async ({
   page,
 }) => {
   await page.goto("/");
-  const buttons = page.locator("#others").getByRole("button");
+  // The rows only: an open row also holds the button of its picture.
+  const buttons = page.locator("#others button[aria-expanded]");
   await expectHydrated(buttons.nth(0));
   await buttons.nth(0).focus();
   await page.keyboard.press("Enter");

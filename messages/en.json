@@ -111,7 +111,8 @@
         "project": "IN&FI Crédits",
         "meta": "Credit broker · 2022 – 2026",
         "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I evolved it in stages, from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
-        "link": "See the “Your project” questionnaire"
+        "link": "See the “Your project” questionnaire",
+        "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan."
       },
       "villa": {
         "project": "Villa Beausoleil",
