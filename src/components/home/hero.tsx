@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Portrait } from "@/components/home/portrait";
+import { LargeBreak } from "@/components/large-break";
 import { ActionLink } from "@/components/ui/action-link";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
@@ -30,8 +31,8 @@ export function Hero() {
               line: () => <br className="max-lg:hidden" />,
             })}
           </span>{" "}
-          <span className="mt-fluid-xs block max-w-[52ch] text-base text-balance whitespace-pre-line">
-            {t("taglineTail")}
+          <span className="mt-fluid-xs block max-w-[52ch] text-base text-pretty lg:text-balance">
+            {t.rich("taglineTail", { line: LargeBreak })}
           </span>
         </p>
         <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-8 gap-y-4 lg:gap-x-14 font-medium [animation-delay:calc(var(--stagger)*2)]">
