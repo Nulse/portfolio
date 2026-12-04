@@ -41,7 +41,8 @@ export function Step({ id, number, label, claim, children }: StepProps) {
         id={headingId}
         className="flex items-baseline justify-between gap-4 lg:sr-only"
       >
-        <span className="display text-5xl">
+        {/* On a screen narrowed by a large zoom, the longest word still fits. */}
+        <span className="display text-5xl max-lg:text-[length:min(var(--text-5xl),13.3vw)]">
           <FirstWordAlone label={label} />
         </span>
         <span className="font-label text-label text-muted">

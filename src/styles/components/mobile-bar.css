@@ -18,6 +18,7 @@
   .mnav-bar {
     @apply fixed inset-x-3 top-2 z-55 flex h-14 items-center gap-1 rounded-full pr-1.5 pl-4;
     --glass-opacity: 80%;
+    container-type: inline-size;
 
     /* The name keeps its line; the section gives way. */
     > :first-child {
@@ -52,6 +53,12 @@
 
     &[data-direction="up"] > [data-leaving] {
       animation-name: where-out-up;
+    }
+
+    /* A bar narrowed by a large zoom keeps room for a few letters at most:
+       rather no name than a single one. */
+    @container (width < 18rem) {
+      display: none;
     }
   }
 
@@ -115,7 +122,7 @@
   /* The glass is applied here, not as a class: its own transition would
      replace the slide. */
   .mnav-steps {
-    @apply glass fixed inset-x-0 z-55 mx-auto w-max rounded-full p-1;
+    @apply glass fixed inset-x-0 z-55 mx-auto w-max max-w-[calc(100%-1.5rem)] rounded-full p-1;
     bottom: max(1rem, env(safe-area-inset-bottom));
     --glass-opacity: 85%;
     box-shadow:
@@ -135,8 +142,17 @@
       @apply flex;
     }
 
+    /* Short of room, the current step shortens its name; the numbers stay. */
+    li {
+      @apply flex-none;
+
+      &:has([aria-current]) {
+        @apply min-w-0 shrink;
+      }
+    }
+
     a {
-      @apply flex h-10 items-center rounded-full px-3.5 font-label text-label text-muted uppercase;
+      @apply flex h-10 min-w-0 items-center rounded-full px-3.5 font-label text-label text-muted uppercase;
       transition:
         background-color var(--duration-sm) var(--ease-out),
         color var(--duration-sm) var(--ease-out);
@@ -150,16 +166,17 @@
   /* Only the current step spells its name; the others keep their number. */
   .mnav-steps-label {
     display: grid;
-    grid-template-columns: 0fr;
+    min-width: 0;
+    grid-template-columns: minmax(0, 0fr);
     transition: grid-template-columns var(--duration-md) var(--ease-in-out);
 
     > span {
-      @apply overflow-hidden whitespace-nowrap;
+      @apply truncate;
       padding-left: 0.5em;
     }
 
     [aria-current] & {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
