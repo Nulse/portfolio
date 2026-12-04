@@ -32,7 +32,7 @@ export function AgentsSection() {
             {t("agents.body")}
           </Lede>
           <LinkGroup>
-            <TextLink href="/agents">{t("agents.linkLabel")}</TextLink>
+            <TextLink href="/ai-agents">{t("agents.linkLabel")}</TextLink>
             <TextLink href="/design-system">
               {t("agents.designSystemLabel")}
             </TextLink>

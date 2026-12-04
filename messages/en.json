@@ -62,7 +62,7 @@
         "project": "Cockpit Medical",
         "alt": "Cockpit Medical screens tilted on a plum background",
         "meta": "AstraZeneca France · 2024",
-        "body": "The brief: “a coat of paint” on AstraZeneca’s Power BI dashboards. I proposed rethinking the navigation, the filters and the information hierarchy as well, within the limits of Power BI. The redesign was delivered with a design system precise enough that the developers had nothing to guess.",
+        "body": "The brief: “a coat of paint” on AstraZeneca’s Power BI dashboards. I proposed rethinking the navigation, the filters and the information hierarchy as well, within the limits of Power BI. The redesign was delivered with a design system that spells out colours, spacing and components for the Power BI developers.",
         "quote": "It’s beautiful, distinctive, and the navigation is simple and intuitive. The first user feedback is very good.",
         "quoteSource": "The client, AstraZeneca France, December 2024 (translated from French)"
       },
@@ -109,7 +109,7 @@
       "claim": "The same method, on a tool in use.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code, I reviewed every change. As a volunteer with no budget, I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
+      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code; I reviewed every change. As a volunteer with no budget, I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
       "result": "In use since March 2026 by 21 staff across 3 teams.",
       "images": {
         "catalogue": "The games library catalogue open on a laptop, next to a pile of games: 159 games, with their type, age range, condition and availability.",
@@ -123,14 +123,14 @@
       "inandfi": {
         "project": "IN&FI Crédits",
         "meta": "Credit broker · 2022 – 2026",
-        "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I evolved it in stages, from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
+        "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I kept improving it from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
         "link": "See the “Your project” questionnaire",
         "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan."
       },
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Animated storytelling site · 2026 · stopped before launch",
-        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until a page where words and animations hold together.",
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until words and animations held together on the page.",
         "alt": "The home page scrolled from top to bottom: the large headings, the residents’ photos and the collage illustrations, down to the footer."
       },
       "lusset": {
@@ -141,7 +141,7 @@
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
-        "meta": "Shopping centre touchscreen kiosk",
+        "meta": "Shopping centre touchscreen kiosk · 2021",
         "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library.",
         "alt": "The kiosk in use: the centre’s interactive map, then the search and its suggestions."
       }
@@ -226,9 +226,10 @@
       "title": "Portfolio",
       "metaTitle": "A portfolio made with AI agents",
       "description": "How a site written by agents holds together: the rules, my method, and what the agents missed.",
-      "lede": "I directed, Claude Code wrote the code.<line></line> Here are the rules that hold the site together, my method, and what the agents missed.",
+      "lede": "I directed; Claude Code wrote the code.<line></line> Here are the rules that hold the site together, my method, and what the agents missed.",
       "summary": "Designed and built with AI agents",
       "date": "Since November 2026",
+      "code": "The code on GitHub",
       "facts": [
         {
           "label": "My role",
@@ -310,7 +311,7 @@
           {
             "label": "Compare",
             "title": "In the real page, not in a mockup",
-            "body": "Variants are built on the real text, with a panel to switch between them. My feedback was about pieces of each direction: the settings became independent, to keep the typeface of one and the layout of another.",
+            "body": "Variants are built on the real text, with a panel to switch between them. My feedback mixed directions, so each setting became independent: the typeface of one, the layout of another.",
             "figures": [
               {
                 "image": "variants",
@@ -413,9 +414,30 @@
           "Knowing when to stop: without a rule, an agent adds an effect, an adjective, a section."
         ]
       },
+      "back": {
+        "title": "Looking back",
+        "body": "Eight days of code, from the first commit on 27 November 2026 to launch. Every change goes through a pull request, where CI runs the tests. Three things I would do differently.",
+        "items": [
+          {
+            "label": "History",
+            "lead": "Commit only what I have approved",
+            "detail": "The agents committed each change before I had approved it, so the history records attempts rather than decisions. Now a commit waits for my go-ahead."
+          },
+          {
+            "label": "Art direction",
+            "lead": "Critique the direction as soon as it is set",
+            "detail": "I chose the palette and the typefaces at the start. Only at launch did I notice that cream, a serif and coral have become a common pairing. I kept it: the cobalt ink and the periwinkle sections set it apart. But checked on day one, it would have been a choice made knowingly, not a last-minute doubt."
+          },
+          {
+            "label": "Facts",
+            "lead": "Check a claim at its source",
+            "detail": "An agent told me the live site was 59 commits behind. It had read an outdated copy of the repository: the site was up to date. Since then, a fact goes back to its source before any decision."
+          }
+        ]
+      },
       "team": {
         "title": "In a team",
-        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made on the real thing already held projects together. With agents, these guardrails become essential: they write faster than anyone can review."
+        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made in the real product already held projects together. With agents, these guardrails become essential: they write faster than anyone can review."
       }
     },
     "cockpit": {
@@ -533,7 +555,7 @@
       },
       "powerbi": {
         "title": "Staying within Power BI",
-        "body": "I had never worked with Power BI. I was given access to their online reports to study what existed, and every proposal was checked with the developers who would build it. Two constraints framed everything: each page is a grid of blocks, and the charts are those Power BI already offers. The design worked on the rest: colours, typography, spacing, labels, navigation.",
+        "body": "I had never worked with Power BI. I was given access to their online reports to study what existed, and every proposal was checked with the developers who would build it. Two constraints framed everything: each page is a grid of blocks, and the charts are those Power BI already offers. Everything else was open to design: colours, typography, spacing, labels, navigation.",
         "diagram": "Diagram of a Power BI page: a navigation bar, a header, then four blocks where charts appear in turn"
       },
       "limits": {
@@ -653,7 +675,7 @@
           {
             "label": "Motion",
             "title": "Animations that pass the audit",
-            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. They cost nothing in accessibility or performance.",
+            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. Lighthouse still gives 100 in performance and accessibility.",
             "figures": [
               {
                 "image": "motion",
@@ -807,7 +829,7 @@
     },
     "spacing": {
       "title": "Spacing",
-      "body": "The distances between blocks, between sections and at the edges grow with the screen, from a smallest to a largest size. Fixed distances, inside components, keep Tailwind’s scale."
+      "body": "The distances between blocks, between sections and at the edges grow with the screen, between a minimum and a maximum. Fixed distances, inside components, keep Tailwind’s scale."
     },
     "components": {
       "title": "Components",

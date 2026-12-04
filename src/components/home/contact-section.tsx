@@ -18,7 +18,7 @@ export function ContactSection() {
       tone={1}
       className="relative isolate grid gap-8 pt-section pb-fluid-lg lg:pb-section"
     >
-      <MotifField className="motif motif-side" seed={4} />
+      <MotifField className="motif motif-side max-lg:-top-[2%]" seed={4} />
       <Heading as="h2" size="section" id="contact-title">
         {t("contact.title")}
       </Heading>
@@ -53,7 +53,9 @@ export function ContactSection() {
             <TextLink href={LINKS.behance}>{t("links.behance")}</TextLink>
           </Label>
         </li>
-        <li className="ml-auto">
+        {/* On a phone, on its own line, as far from the links as the links from
+            the address. */}
+        <li className="max-lg:mt-4 max-lg:basis-full lg:ml-auto">
           <TextLink
             href={LEGAL.path}
             className="text-xs text-muted hover:text-ink hover:underline"

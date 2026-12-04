@@ -3,7 +3,7 @@ import { expect, type Locator, test } from "@playwright/test";
 
 const SLUGS = [
   "",
-  "agents",
+  "ai-agents",
   "design-system",
   "cockpit-medical",
   "archie",
@@ -149,7 +149,7 @@ test("search engines stay out before the launch, and of unlisted pages", async (
 
 test("the sections of a study keep the full width", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const path of ["/archie", "/cockpit-medical", "/agents"]) {
+  for (const path of ["/archie", "/cockpit-medical", "/ai-agents"]) {
     await page.goto(path);
     const columns = await page
       .locator("main section[aria-labelledby]")
@@ -190,12 +190,21 @@ test("other projects open one at a time with the keyboard", async ({
   await expect(buttons.nth(1)).toHaveAttribute("aria-expanded", "true");
 });
 
-test("the language link leads to the same page", async ({ page }) => {
+test("the old address of the portfolio study leads to the new one", async ({
+  page,
+}) => {
   await page.goto("/agents");
+  await expect(page).toHaveURL(/\/ai-agents$/);
+  await page.goto("/en/agents");
+  await expect(page).toHaveURL(/\/en\/ai-agents$/);
+});
+
+test("the language link leads to the same page", async ({ page }) => {
+  await page.goto("/ai-agents");
   await page.getByRole("link", { name: "EN English version" }).click();
-  await expect(page).toHaveURL(/\/en\/agents$/);
+  await expect(page).toHaveURL(/\/en\/ai-agents$/);
   await page.getByRole("link", { name: "FR Version française" }).click();
-  await expect(page).toHaveURL(/\/agents$/);
+  await expect(page).toHaveURL(/\/ai-agents$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 });
 

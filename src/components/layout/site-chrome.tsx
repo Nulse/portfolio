@@ -12,7 +12,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { Back } from "@/lib/pages";
 
 type SiteChromeProps = {
-  // Path of the page without its language, as in "/agents".
+  // Path of the page without its language, as in "/ai-agents".
   path: string;
   // Without it, the page is the home page and the links go to its sections.
   back?: Back;

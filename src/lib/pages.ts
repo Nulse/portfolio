@@ -20,7 +20,7 @@ export const PAGES = {
     next: "cockpit",
   },
   agents: {
-    path: "/agents",
+    path: "/ai-agents",
     back: { to: "home", hash: "agents" },
     next: "archie",
   },

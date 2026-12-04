@@ -122,7 +122,7 @@ export default function DesignSystemPage() {
           <Specimen
             name="TextLink, LinkGroup"
             rule={t("components.textLink")}
-            code={`<TextLink href="/agents">…</TextLink>\n<TextLink href={LINKS.archie}>…</TextLink>`}
+            code={`<TextLink href="/ai-agents">…</TextLink>\n<TextLink href={LINKS.archie}>…</TextLink>`}
           >
             <LinkGroup>
               <TextLink href={PAGES.agents.path}>
