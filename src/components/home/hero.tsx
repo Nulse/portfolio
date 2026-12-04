@@ -35,7 +35,7 @@ export function Hero() {
           </span>
         </p>
         <p className="mt-fluid-sm flex animate-rise flex-wrap items-center gap-x-8 gap-y-4 lg:gap-x-14 font-medium [animation-delay:calc(var(--stagger)*2)]">
-          <ActionLink href="#projects" direction="down">
+          <ActionLink href="#agents" direction="down">
             {t("ctaProjects")}
           </ActionLink>
           <TextLink href="#contact">{t("ctaContact")}</TextLink>

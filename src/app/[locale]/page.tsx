@@ -16,8 +16,8 @@ export default function HomePage() {
   return (
     <SiteChrome path="/">
       <Hero />
-      <StepsSection />
       <AgentsSection />
+      <StepsSection />
       <OthersSection />
       <SkillsSection />
       <CareerSection />

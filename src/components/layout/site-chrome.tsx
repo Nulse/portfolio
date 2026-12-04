@@ -29,8 +29,8 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
   const items = back
     ? [{ id: "contact", label: t("nav.contact") }]
     : [
-        { id: "projects", label: t("nav.projects") },
         { id: "agents", label: t("nav.agents") },
+        { id: "projects", label: t("nav.projects") },
         { id: "skills", label: t("nav.skills") },
         { id: "contact", label: t("nav.contact") },
       ];

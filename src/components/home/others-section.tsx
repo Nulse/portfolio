@@ -81,7 +81,7 @@ export function OthersSection() {
     <Section
       id="others"
       titleId="others-title"
-      tone={2}
+      tone={1}
       className="grid gap-fluid-md py-section"
     >
       <Heading as="h2" size="section" id="others-title">
