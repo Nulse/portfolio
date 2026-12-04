@@ -11,7 +11,7 @@
       "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
       "taglineLead": "I learn a line of work<line></line> from the inside, then<line></line> turn it into an interface.",
-      "taglineTail": "I now design and build with AI agents:\nthey write the code, I review it and make the decisions.",
+      "taglineTail": "I now design and build with AI agents:\nI set the rules, review their code and own the result.",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
     },
@@ -31,6 +31,7 @@
     },
     "links": {
       "linkedin": "LinkedIn",
+      "github": "GitHub",
       "behance": "Behance",
       "legal": "Legal notice",
       "newTab": "(new tab)",
@@ -57,7 +58,7 @@
       },
       "design": {
         "label": "Design",
-        "claim": "Keep what matters, and remove the superfluous rather than add complexity.",
+        "claim": "Keep what matters, cut what doesn’t earn its place.",
         "project": "Cockpit Medical",
         "alt": "Cockpit Medical screens tilted on a plum background",
         "meta": "AstraZeneca France · 2024",
@@ -81,7 +82,7 @@
       },
       "verify": {
         "label": "Verify",
-        "claim": "Put the work in front of outside eyes, and hold the result.",
+        "claim": "Put the work in front of outside eyes, and act on what they find.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
         "body": "An events app for Paris La Défense, audited for accessibility by an independent firm.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance with RGAA, the French standard built on WCAG: the site reaches 69.8%.",
@@ -219,7 +220,7 @@
     }
   },
   "Study": {
-    "next": "Next study",
+    "next": "Next case study",
     "links": "See also",
     "agents": {
       "title": "Portfolio",
@@ -744,7 +745,7 @@
           }
         ]
       },
-      "quote": "We are delighted with the result. I think the coordination between Clint and unflux is really very good. […] You are always very responsive when we have a comment, and the schedule is kept.",
+      "quote": "We are delighted with the result. I think the coordination between Clint and Unflux is really very good. […] You are always very responsive when we have a comment, and the schedule is kept.",
       "quoteSource": "Maud Husset, Digital Marketing Manager, Paris La Défense (translated from French)",
       "heroAlt": "Board of Archie screens on a purple background: home page, event pages, ranking, sign-in"
     }
@@ -784,7 +785,7 @@
         "muted": "Secondary text, labels, relief",
         "accent": "Decoration: rules, arrows, dots",
         "signal": "Marks on their own: current section, quotation marks",
-        "ink-negative": "Name in the header, in difference with the page",
+        "ink-negative": "Name in the header, drawn with a difference blend",
         "underline": "Underline of links at rest",
         "rule": "Rules and borders",
         "surface": "Image placeholders, code blocks"
@@ -818,7 +819,6 @@
       "tooltip": "Completes the name of a short link. It opens on hover and with the keyboard, closes with Escape, and is still read by screen readers.",
       "actionLink": "The main action of a section. The arrow moves on the way in and on the way out, in three directions.",
       "callout": "A result, or someone else’s words with their source.",
-      "detailList": "Rows on the columns of the rail. Three text sizes lined up on the top of the capitals, with an optical correction on the largest and on the labels.",
       "gallery": "Screenshots and silent loops. A picture enlarges from its place; Escape, arrows and swipes respond. A loop loads only on screen and can be paused."
     },
     "examples": {
@@ -834,10 +834,7 @@
       "callout": "A result, set apart.",
       "quote": "A short quotation.",
       "quoteLong": "A longer quotation, over two or three lines: the large size, with its decorative mark.",
-      "source": "First Last, role",
-      "lead": "Main text",
-      "detail": "A detail, on one or two lines.",
-      "row": "A line of text, with its label."
+      "source": "First Last, role"
     },
     "motion": {
       "title": "Motion",

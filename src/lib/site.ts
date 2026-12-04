@@ -11,6 +11,7 @@ const ARCHIE_URL = "https://archie.parisladefense.com/";
 
 export const LINKS = {
   linkedin: { url: "https://www.linkedin.com/in/aurelienravier" },
+  github: { url: "https://github.com/Nulse/portfolio" },
   behance: { url: "https://www.behance.net/Nulse" },
   ligier: { url: "https://store.ligier.fr/" },
   inandfi: {

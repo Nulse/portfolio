@@ -25,14 +25,17 @@ type QuoteProps = VariantProps<typeof quote> & {
   children: ReactNode;
 };
 
-// Someone else's words, with their source.
+// Someone else's words, with their source. The large size has its own drawn
+// mark, so it sets the text without quotation marks.
 export function Quote({ size, source, children }: QuoteProps) {
+  const marks =
+    size === "lg"
+      ? undefined
+      : "before:content-[open-quote] after:content-[close-quote]";
   return (
     <figure className={quote({ size })}>
       <blockquote>
-        <p className="before:content-[open-quote] after:content-[close-quote]">
-          {children}
-        </p>
+        <p className={marks}>{children}</p>
       </blockquote>
       <Label as="figcaption" tone="muted" className="font-label">
         {source}

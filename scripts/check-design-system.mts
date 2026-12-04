@@ -2,8 +2,16 @@
 // page. The tokens need no check: the page reads them from theme.css.
 import { globSync, readFileSync } from "node:fs";
 
-// Structure without a look of its own, and the place of a screenshot to come.
-const LEFT_OUT = new Set(["Section", "Marker", "Visual"]);
+// Structure without a look of its own, the place of a screenshot to come, and
+// the rows of the case studies: out of their page, they explain nothing.
+const LEFT_OUT = new Set([
+  "Section",
+  "Marker",
+  "Visual",
+  "DetailList",
+  "TextList",
+  "TextRow",
+]);
 
 const page = readFileSync("src/app/[locale]/design-system/page.tsx", "utf8");
 const shown = new Set(
