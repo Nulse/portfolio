@@ -3,8 +3,6 @@ import { Claim } from "@/components/home/claim";
 
 type StepProps = {
   id: string;
-  // Place among the steps, from 1.
-  number: number;
   label: string;
   // What the step means, above the project that shows it.
   claim: ReactNode;
@@ -12,8 +10,8 @@ type StepProps = {
 };
 
 // A step of the work. On small screens, the heading opens the step like a
-// chapter: its name, larger than the project under it, and its number, as in
-// the steps at the bottom of the screen. Beside the rail, which
+// chapter: its name, larger than the project under it. Its number is in the
+// steps at the bottom of the screen. Beside the rail, which
 // carries the step names, it stays for assistive technologies only.
 // In a name of several words, the first one keeps a line to itself on small
 // screens: « Comprendre / un métier ».
@@ -28,7 +26,7 @@ function FirstWordAlone({ label }: { label: string }) {
   );
 }
 
-export function Step({ id, number, label, claim, children }: StepProps) {
+export function Step({ id, label, claim, children }: StepProps) {
   const headingId = `step-${id}`;
 
   return (
@@ -37,17 +35,12 @@ export function Step({ id, number, label, claim, children }: StepProps) {
       aria-labelledby={headingId}
       className="grid gap-fluid-md py-fluid-lg lg:py-fluid-md"
     >
+      {/* On a screen narrowed by a large zoom, the longest word still fits. */}
       <h2
         id={headingId}
-        className="flex items-baseline justify-between gap-4 lg:sr-only"
+        className="display text-5xl max-lg:text-[length:min(var(--text-5xl),15vw)] lg:sr-only"
       >
-        {/* On a screen narrowed by a large zoom, the longest word still fits. */}
-        <span className="display text-5xl max-lg:text-[length:min(var(--text-5xl),13.3vw)]">
-          <FirstWordAlone label={label} />
-        </span>
-        <span className="font-label text-label text-muted">
-          {String(number).padStart(2, "0")}
-        </span>
+        <FirstWordAlone label={label} />
       </h2>
       <Claim>{claim}</Claim>
       <div className="grid gap-fluid-xl">{children}</div>

@@ -47,7 +47,6 @@ export function StepsSection() {
         <div className="col-span-full lg:col-start-4 lg:[--columns:9]">
           <Step
             id="understand"
-            number={1}
             label={t("understand.label")}
             claim={t("understand.claim")}
           >
@@ -63,12 +62,7 @@ export function StepsSection() {
             </Project>
           </Step>
 
-          <Step
-            id="design"
-            number={2}
-            label={t("design.label")}
-            claim={t("design.claim")}
-          >
+          <Step id="design" label={t("design.label")} claim={t("design.claim")}>
             <Project
               title={t("design.project")}
               meta={t("design.meta")}
@@ -90,7 +84,6 @@ export function StepsSection() {
 
           <Step
             id="build"
-            number={3}
             label={t("build.label")}
             claim={t.rich("build.claim", { line: LargeBreak })}
           >
@@ -107,12 +100,7 @@ export function StepsSection() {
             </Project>
           </Step>
 
-          <Step
-            id="verify"
-            number={4}
-            label={t("verify.label")}
-            claim={t("verify.claim")}
-          >
+          <Step id="verify" label={t("verify.label")} claim={t("verify.claim")}>
             <Project
               title={t("verify.project")}
               meta={t("verify.meta")}
