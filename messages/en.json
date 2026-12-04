@@ -675,7 +675,7 @@
           {
             "label": "Motion",
             "title": "Animations that pass the audit",
-            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. Lighthouse still gives 100 in performance and accessibility.",
+            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. With them, Lighthouse gave the home page 100 in performance and accessibility in 2024.",
             "figures": [
               {
                 "image": "motion",

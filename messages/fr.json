@@ -675,7 +675,7 @@
           {
             "label": "Mouvement",
             "title": "Des animations qui passent l’audit",
-            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Lighthouse donne toujours 100 en performance et en accessibilité.",
+            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Avec elles, Lighthouse donnait 100 à l’accueil en performance et en accessibilité en 2024.",
             "figures": [
               {
                 "image": "motion",
