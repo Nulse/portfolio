@@ -11,7 +11,7 @@
       "roleFront": "Senior front-end developer",
       "portraitAlt": "Portrait of Aurélien Ravier",
       "taglineLead": "I learn a line of work<line></line> from the inside, then<line></line> turn it into an interface.",
-      "taglineTail": "I now design and build with AI agents:\nI set the rules, review their code and own the result.",
+      "taglineTail": "I now design and build with AI agents:<line></line> I set the rules, review their code and own the result.",
       "ctaProjects": "See the projects",
       "ctaContact": "Get in touch"
     },
@@ -106,7 +106,7 @@
       "designSystemLabel": "See the design system"
     },
     "ludotheque": {
-      "claim": "The same method, on a tool in use.",
+      "claim": "Built with AI agents, backed by my method and years of practice.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
       "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code; I reviewed every change. I did it as a volunteer, with no budget, in my free time beside my agency job: development took me less than seven days, spread over three weeks. I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",

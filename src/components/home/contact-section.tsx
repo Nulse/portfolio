@@ -34,7 +34,7 @@ export function ContactSection() {
           href={`mailto:${EMAIL}`}
           className="link display pb-0 text-3xl"
         >
-          {EMAIL}
+          <BreakableEmail />
         </TextLink>
       </p>
       <ul className="reveal flex flex-wrap items-baseline gap-x-8 gap-y-4">
@@ -65,5 +65,17 @@ export function ContactSection() {
         </li>
       </ul>
     </Section>
+  );
+}
+
+// At this size, on a screen narrowed by a large zoom, the address goes onto
+// two lines after the @ instead of running past the edge.
+function BreakableEmail() {
+  const [name, domain] = EMAIL.split("@");
+  return (
+    <>
+      {name}@<wbr />
+      {domain}
+    </>
   );
 }

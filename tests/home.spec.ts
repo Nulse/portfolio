@@ -162,6 +162,44 @@ test("the sections of a study keep the full width", async ({ page }) => {
   }
 });
 
+// A phone set to a large text size zooms the page: the screen is then about
+// 280px wide. The page clips what runs past its edge, so the width of the
+// document says nothing: each text and image is measured instead.
+test("pages fit a phone zoomed for a large text size", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 800 });
+  for (const { name, path } of PAGES) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const past = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      // Inside a frame that scrolls or clips, past its edge is intended.
+      // <main> itself clips: it hides the overflow this test looks for.
+      const framed = (node: Element) => {
+        for (let up = node.parentElement; up && up.tagName !== "MAIN"; ) {
+          if (getComputedStyle(up).overflowX !== "visible") return true;
+          up = up.parentElement;
+        }
+        return false;
+      };
+      const shown = (node: Element) =>
+        node.closest(".sr-only, .tooltip") === null && !framed(node);
+      return [...document.querySelectorAll("main *")]
+        .filter((node) => {
+          const hasText = [...node.childNodes].some(
+            (child) =>
+              child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
+          );
+          return hasText || node instanceof HTMLImageElement;
+        })
+        .filter(
+          (node) =>
+            shown(node) && node.getBoundingClientRect().right > width + 1,
+        )
+        .map((node) => node.textContent?.trim().slice(0, 40) || node.tagName);
+    });
+    expect(past, name).toEqual([]);
+  }
+});
+
 test("rail marks the step chosen with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
