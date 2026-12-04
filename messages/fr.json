@@ -11,7 +11,7 @@
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
       "taglineLead": "Je m’imprègne<line></line> d’un métier, puis<line></line> je le traduis en interface.",
-      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nje fixe les règles, je relis leur code et j’en réponds.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nje fixe les règles, je relis leur code et je décide de ce qui part en ligne.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -39,8 +39,8 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier,<line></line> chacun montré par un projet.",
-      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
+      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
@@ -101,7 +101,7 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nExemple : ce portfolio. Son étude de cas raconte comment je l’ai conçu et construit avec eux, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site",
       "designSystemLabel": "Voir le design system"
     },
@@ -109,8 +109,8 @@
       "claim": "La même méthode, sur un outil en service.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
-      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, puis conçu l’outil autour de ce qu’elles font chaque jour : prêter un jeu, le récupérer, savoir qui l’a et depuis quand.\n\nClaude Code a écrit le code, j’ai relu chaque changement. Bénévole et sans budget, j’ai pris les composants shadcn sans les redessiner : accessibles et éprouvés, ils m’ont laissé le temps pour le parcours de prêt.",
-      "result": "En service depuis mars 2026 : 21 professionnels de 3 services.",
+      "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, puis conçu l’outil autour de ce qu’elles font chaque jour : prêter un jeu, le récupérer, savoir qui l’a et depuis quand.\n\nClaude Code a écrit le code, j’ai relu chaque changement. Je l’ai fait bénévolement, sans budget, sur mon temps libre à côté de mon travail en agence : le développement m’a pris moins de sept jours, étalés sur trois semaines. J’ai pris les composants shadcn sans les redessiner : accessibles et éprouvés, ils m’ont laissé le temps pour le parcours de prêt.",
+      "result": "Utilisé depuis mars 2026 par 21 professionnels de 3 services.",
       "images": {
         "catalogue": "Le catalogue de la ludothèque ouvert sur un portable, à côté d’une pile de jeux : 159 jeux, avec leur type, leur âge, leur état et leur disponibilité.",
         "lend": "La fenêtre de prêt : choisir un emprunteur existant ou en créer un, puis la date du prêt.",
@@ -345,6 +345,11 @@
             "label": "Choisir",
             "title": "Sur pièce, détail par détail",
             "body": "Les guillemets des citations, les accents des filets, l’animation d’un schéma : chaque détail qui compte passe par un petit panneau de variantes dans la page. Je choisis, le panneau disparaît, il ne reste que le choix."
+          },
+          {
+            "label": "Mettre en scène",
+            "title": "Le décor généré, l’écran réel",
+            "body": "Les mises en situation de l’accueil partent d’un décor généré par un modèle d’image, choisi sur fal.ai pour la tâche. Chaque décor est décrit pour son projet, des boîtes de jeux pour la Ludothèque par exemple, dans des tons crème accordés au site. Ces modèles redessinent mal les interfaces : celui-ci rend donc des appareils aux écrans verts, qu’un script remplace au pixel par les vraies captures. Ce qu’on voit sur les écrans vient du vrai produit, pas du modèle."
           }
         ]
       },
