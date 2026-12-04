@@ -39,8 +39,8 @@
     },
     "steps": {
       "title": "How I work",
-      "intro": "Understand, design, build, verify:\nthe four stages of my work,<line></line> each shown by one project.",
-      "context": "The projects below were done at an agency, Unflux,<line></line> before I started working with AI agents.",
+      "intro": "Understand, design, build, verify:\nthe four stages of my work.",
+      "context": "The projects below were done at an agency, Unflux.",
       "creditLabel": "With:",
       "understand": {
         "label": "Understand a domain",
@@ -101,7 +101,7 @@
     },
     "agents": {
       "title": "Designing and building with AI agents",
-      "body": "What I delegate to them, what I decide, how I check their work.\n\nThis site is the example: the case study tells how it was made, failed attempts included.",
+      "body": "What I delegate to them, what I decide, how I check their work.\n\nExample: this portfolio. Its case study tells how I designed and built it with them, failed attempts included.",
       "linkLabel": "Read the case study of this site",
       "designSystemLabel": "See the design system"
     },

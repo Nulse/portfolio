@@ -11,7 +11,7 @@
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
       "taglineLead": "Je m’imprègne<line></line> d’un métier, puis<line></line> je le traduis en interface.",
-      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nje fixe les règles, je relis leur code et j’en réponds.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nje fixe les règles, je relis leur code et je décide de ce qui part en ligne.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -39,8 +39,8 @@
     },
     "steps": {
       "title": "Comment je travaille",
-      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier,<line></line> chacun montré par un projet.",
-      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux,<line></line> avant que je travaille avec des agents IA.",
+      "intro": "Comprendre, concevoir, construire, vérifier :\nles quatre temps de mon métier.",
+      "context": "Les projets ci-dessous ont été menés en agence, chez Unflux.",
       "creditLabel": "Avec :",
       "understand": {
         "label": "Comprendre un métier",
@@ -101,7 +101,7 @@
     },
     "agents": {
       "title": "Concevoir et construire avec des agents IA",
-      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nCe site sert d’exemple : l’étude de cas raconte sa fabrication, essais ratés compris.",
+      "body": "Ce que je leur confie, ce que je décide, comment je vérifie leur travail.\n\nExemple : ce portfolio. Son étude de cas raconte comment je l’ai conçu et construit avec eux, essais ratés compris.",
       "linkLabel": "Lire l’étude de cas du site",
       "designSystemLabel": "Voir le design system"
     },
