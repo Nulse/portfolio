@@ -345,6 +345,11 @@
             "label": "Choisir",
             "title": "Sur pièce, détail par détail",
             "body": "Les guillemets des citations, les accents des filets, l’animation d’un schéma : chaque détail qui compte passe par un petit panneau de variantes dans la page. Je choisis, le panneau disparaît, il ne reste que le choix."
+          },
+          {
+            "label": "Mettre en scène",
+            "title": "Le décor généré, l’écran réel",
+            "body": "Les mises en situation de l’accueil partent d’un décor généré par un modèle d’image, choisi sur fal.ai pour la tâche. Chaque décor est décrit pour son projet, des boîtes de jeux pour la Ludothèque par exemple, dans des tons crème accordés au site. Ces modèles redessinent mal les interfaces : celui-ci rend donc des appareils aux écrans verts, qu’un script remplace au pixel par les vraies captures. Ce qu’on voit sur les écrans vient du vrai produit, pas du modèle."
           }
         ]
       },
