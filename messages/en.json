@@ -109,7 +109,7 @@
       "claim": "The same method, on a tool in use.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code; I reviewed every change. As a volunteer with no budget, I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
+      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code; I reviewed every change. I did it as a volunteer, with no budget, in my free time beside my agency job: development took me less than seven days, spread over three weeks. I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
       "result": "In use since March 2026 by 21 staff across 3 teams.",
       "images": {
         "catalogue": "The games library catalogue open on a laptop, next to a pile of games: 159 games, with their type, age range, condition and availability.",
