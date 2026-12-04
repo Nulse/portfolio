@@ -2,7 +2,7 @@
 
 Personal site of Aurélien Ravier, design engineer and senior front-end developer, in French and English.
 
-I directed it: goals, facts, choices and refusals. Claude Code wrote the code. The `/agents` page tells how, including what went wrong, and the commit history keeps the co-author lines.
+I directed it: goals, facts, choices and refusals. Claude Code wrote the code. The `/ai-agents` page tells how, including what went wrong, and the commit history keeps the co-author lines.
 
 ## Stack
 

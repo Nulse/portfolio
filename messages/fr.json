@@ -11,7 +11,7 @@
       "roleFront": "Développeur front-end senior",
       "portraitAlt": "Portrait d’Aurélien Ravier",
       "taglineLead": "Je m’imprègne<line></line> d’un métier, puis<line></line> je le traduis en interface.",
-      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nils écrivent le code, je vérifie et je décide.",
+      "taglineTail": "Je conçois et construis aujourd’hui avec des agents IA :\nje fixe les règles, je relis leur code et j’en réponds.",
       "ctaProjects": "Voir les projets",
       "ctaContact": "Me contacter"
     },
@@ -31,6 +31,7 @@
     },
     "links": {
       "linkedin": "LinkedIn",
+      "github": "GitHub",
       "behance": "Behance",
       "legal": "Mentions légales",
       "newTab": "(nouvel onglet)",
@@ -57,11 +58,11 @@
       },
       "design": {
         "label": "Concevoir",
-        "claim": "Garder l’essentiel, et retirer le superflu plutôt qu’ajouter de la complexité.",
+        "claim": "Garder l’essentiel, retirer ce qui n’apporte rien.",
         "project": "Cockpit Medical",
         "alt": "Écrans de Cockpit Medical inclinés sur fond prune",
         "meta": "AstraZeneca France · 2024",
-        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI d’AstraZeneca. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. La refonte a été livrée avec un design system assez précis pour que les développeurs n’aient rien à deviner.",
+        "body": "La demande : « une couche de peinture » sur les tableaux de bord Power BI d’AstraZeneca. J’ai proposé de revoir aussi la navigation, les filtres et la hiérarchie de l’information, dans les limites de Power BI. La refonte a été livrée avec un design system qui fixe couleurs, espacements et composants pour les intégrateurs Power BI.",
         "quote": "C’est beau, différenciant et la navigation est simple et intuitive. Les premiers retours utilisateurs sont très bons.",
         "quoteSource": "Le client, AstraZeneca France, décembre 2024"
       },
@@ -81,7 +82,7 @@
       },
       "verify": {
         "label": "Vérifier",
-        "claim": "Soumettre son travail à un regard extérieur, et tenir le résultat.",
+        "claim": "Soumettre son travail à un regard extérieur, et agir sur ce qu’il relève.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
         "body": "Une application d’événements pour Paris La Défense, auditée en accessibilité par un cabinet indépendant.\n\nSeul sur le visuel, la performance et l’accessibilité, j’ai conçu des animations qui passent l’audit, puis corrigé les contenus relevés par le premier rapport. Le client visait 50 % de conformité au RGAA : le site atteint 69,8 %.",
@@ -140,7 +141,7 @@
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
-        "meta": "Borne tactile de centre commercial",
+        "meta": "Borne tactile de centre commercial · 2021",
         "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie.",
         "alt": "La borne en démonstration : le plan interactif du centre, puis la recherche et ses suggestions."
       }
@@ -228,6 +229,7 @@
       "lede": "J’ai dirigé, Claude Code a écrit le code.<line></line> Voici les règles qui font tenir le site, ma méthode, et ce que les agents ont raté.",
       "summary": "Conçu et construit avec des agents IA",
       "date": "Depuis novembre 2026",
+      "code": "Le code sur GitHub",
       "facts": [
         {
           "label": "Mon rôle",
@@ -410,6 +412,27 @@
           "La vérité sur les faits : il faut une source écrite, et quelqu’un pour la contredire.",
           "Le jugement sur leur propre travail : la plupart des erreurs ci-dessus passaient les vérifications du moment.",
           "Savoir s’arrêter : sans consigne, un agent ajoute un effet, un adjectif, une section."
+        ]
+      },
+      "back": {
+        "title": "Avec le recul",
+        "body": "Huit jours de code, du premier commit, le 27 novembre 2026, à la mise en ligne. Chaque modification passe par une pull request, où la CI lance les tests. Trois choses que je ferais autrement.",
+        "items": [
+          {
+            "label": "Historique",
+            "lead": "Un commit après mon accord, pas avant",
+            "detail": "Les agents faisaient un commit à chaque modification, avant que je l’aie validée : l’historique garde des essais plutôt que des décisions. Désormais, un commit attend mon feu vert."
+          },
+          {
+            "label": "Direction artistique",
+            "lead": "Critiquer la direction dès qu’elle est posée",
+            "detail": "J’ai choisi la palette et les polices au début. C’est seulement au lancement que j’ai vu que le crème, une police à empattements et le corail forment désormais une association courante. Je l’ai gardée : l’encre bleu cobalt et les sections pervenche la distinguent. Mais vérifiée dès le premier jour, la palette aurait été un choix fait en connaissance de cause, pas un doute de dernière minute."
+          },
+          {
+            "label": "Faits",
+            "lead": "Vérifier une affirmation à la source",
+            "detail": "Un agent m’a affirmé que le site en ligne avait 59 commits de retard. Il avait lu une copie périmée du dépôt : le site était à jour. Depuis, un fait remonte à sa source avant toute décision."
+          }
         ]
       },
       "team": {
@@ -652,7 +675,7 @@
           {
             "label": "Mouvement",
             "title": "Des animations qui passent l’audit",
-            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Elles ne coûtent rien à l’accessibilité ni à la performance.",
+            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Avec elles, Lighthouse donnait 100 à l’accueil en performance et en accessibilité en 2024.",
             "figures": [
               {
                 "image": "motion",
@@ -784,7 +807,7 @@
         "muted": "Texte secondaire, étiquettes, relief",
         "accent": "Décor : filets, flèches, points",
         "signal": "Repère seul : section en cours, guillemets",
-        "ink-negative": "Nom dans l’en-tête, en différence avec la page",
+        "ink-negative": "Nom dans l’en-tête, en mode de fusion différence",
         "underline": "Soulignement des liens au repos",
         "rule": "Filets et bordures",
         "surface": "Fond d’attente des images, blocs de code"
@@ -818,7 +841,6 @@
       "tooltip": "Complète le nom d’un lien court. Il s’ouvre au survol et au clavier, se ferme avec Échap, et reste lu par les lecteurs d’écran.",
       "actionLink": "L’action principale d’une section. La flèche avance à l’entrée comme à la sortie, dans trois directions.",
       "callout": "Un résultat, ou les mots de quelqu’un d’autre avec leur source.",
-      "detailList": "Lignes sur les colonnes du rail. Trois tailles de texte alignées sur le haut des capitales, avec une correction optique sur la plus grande et sur les étiquettes.",
       "gallery": "Captures et boucles muettes. Une image s’agrandit depuis sa place ; Échap, flèches et glissement du doigt répondent. Une boucle ne se charge qu’à l’écran et se met en pause."
     },
     "examples": {
@@ -834,10 +856,7 @@
       "callout": "Un résultat mis en avant.",
       "quote": "Une citation courte.",
       "quoteLong": "Une citation plus longue, sur deux ou trois lignes : la grande taille, avec son guillemet en décor.",
-      "source": "Prénom Nom, fonction",
-      "lead": "Texte principal",
-      "detail": "Un détail, sur une ou deux lignes.",
-      "row": "Une ligne de texte, avec son étiquette."
+      "source": "Prénom Nom, fonction"
     },
     "motion": {
       "title": "Mouvement",

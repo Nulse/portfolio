@@ -19,6 +19,7 @@ type CountUpProps = {
 };
 
 // Number that comes in and counts from zero, once, when it comes into view.
+// Only the number has to be seen: a long note would hold it back.
 export function CountUp({ value, order, note, children }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [isSeen, setIsSeen] = useState(false);
@@ -40,12 +41,11 @@ export function CountUp({ value, order, note, children }: CountUpProps) {
 
   return (
     <span
-      ref={ref}
       className="count"
       data-seen={isSeen}
       style={{ "--value": value, "--order": order } as CSSProperties}
     >
-      <span className="count-body">
+      <span ref={ref} className="count-body">
         <span className="count-number display text-5xl">
           <span>{value}</span>
         </span>

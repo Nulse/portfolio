@@ -25,6 +25,11 @@ export function MenuLinks() {
         </li>
         <li>
           <Label>
+            <TextLink href={LINKS.github}>{t("links.github")}</TextLink>
+          </Label>
+        </li>
+        <li>
+          <Label>
             <TextLink href={LINKS.behance}>{t("links.behance")}</TextLink>
           </Label>
         </li>

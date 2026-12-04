@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/rows";
 import { pageMetadata } from "@/lib/metadata";
 import { PAGES } from "@/lib/pages";
+import { LINKS } from "@/lib/site";
 
 type Miss = { label: string; body: string };
 
@@ -66,7 +67,10 @@ export default function AgentsPage() {
         facts: t.raw("agents.facts") as Fact[],
         links: {
           label: t("links"),
-          items: [{ href: PAGES.designSystem.path, label: t("designSystem") }],
+          items: [
+            { href: LINKS.github, label: t("agents.code") },
+            { href: PAGES.designSystem.path, label: t("designSystem") },
+          ],
         },
       }}
     >
@@ -118,6 +122,14 @@ export default function AgentsPage() {
             items={t.raw("agents.limits.fails") as string[]}
           />
         </div>
+      </StudySection>
+
+      <StudySection
+        id="back"
+        title={t("agents.back.title")}
+        intro={t("agents.back.body")}
+      >
+        <DetailList rows={t.raw("agents.back.items") as DetailRow[]} />
       </StudySection>
 
       <StudySection

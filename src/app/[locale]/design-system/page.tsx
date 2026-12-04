@@ -17,12 +17,7 @@ import { Callout, Quote } from "@/components/ui/callout";
 import { Heading } from "@/components/ui/heading";
 import { Label } from "@/components/ui/label";
 import { Lede } from "@/components/ui/lede";
-import {
-  DetailList,
-  type DetailRow,
-  TextList,
-  TextRow,
-} from "@/components/ui/rows";
+import { DetailList, type DetailRow } from "@/components/ui/rows";
 import { LinkGroup, TextLink } from "@/components/ui/text-link";
 import { Tooltip } from "@/components/ui/tooltip";
 import { pageMetadata } from "@/lib/metadata";
@@ -127,7 +122,7 @@ export default function DesignSystemPage() {
           <Specimen
             name="TextLink, LinkGroup"
             rule={t("components.textLink")}
-            code={`<TextLink href="/agents">…</TextLink>\n<TextLink href={LINKS.archie}>…</TextLink>`}
+            code={`<TextLink href="/ai-agents">…</TextLink>\n<TextLink href={LINKS.archie}>…</TextLink>`}
           >
             <LinkGroup>
               <TextLink href={PAGES.agents.path}>
@@ -180,28 +175,6 @@ export default function DesignSystemPage() {
           >
             <div className="w-full">
               <ArchieBento />
-            </div>
-          </Specimen>
-          <Specimen
-            name="DetailList, TextList, TextRow"
-            rule={t("components.detailList")}
-            code={`<DetailList rows={[{ label, lead, detail }]} />\n<TextList>\n  <TextRow label="…">…</TextRow>\n</TextList>`}
-          >
-            <div className="w-full">
-              <DetailList
-                rows={[
-                  {
-                    label: example("label"),
-                    lead: example("lead"),
-                    detail: example("detail"),
-                  },
-                ]}
-              />
-            </div>
-            <div className="w-full">
-              <TextList>
-                <TextRow label={example("label")}>{example("row")}</TextRow>
-              </TextList>
             </div>
           </Specimen>
         </ul>

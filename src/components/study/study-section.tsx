@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Heading } from "@/components/ui/heading";
+import { tieLastWords } from "@/lib/text";
 
 type StudySectionProps = {
   id: string;
@@ -29,7 +30,9 @@ export function StudySection({
         {title}
       </Heading>
       {intro && (
-        <p className="max-w-[60ch] text-pretty whitespace-pre-line">{intro}</p>
+        <p className="max-w-[52ch] text-pretty whitespace-pre-line">
+          {tieLastWords(intro)}
+        </p>
       )}
     </header>
   );
