@@ -19,7 +19,7 @@ export function CareerSection() {
   return (
     <Section
       titleId="career-title"
-      tone={2}
+      tone={1}
       className="grid gap-fluid-md pt-section"
     >
       <Heading as="h2" size="title" id="career-title" className="reveal">
