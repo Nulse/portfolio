@@ -106,7 +106,7 @@
       "designSystemLabel": "Voir le design system"
     },
     "ludotheque": {
-      "claim": "La même méthode, sur un outil en service.",
+      "claim": "Construit avec des agents IA, guidé par ma méthode et mes années de métier.",
       "project": "Ludothèque",
       "meta": "Aide sociale à l’enfance d’Annecy · bénévole · 2025 – 2026",
       "body": "Les équipes géraient leurs prêts de jeux dans plusieurs tableurs jamais synchronisés. J’ai observé comment elles travaillent, puis conçu l’outil autour de ce qu’elles font chaque jour : prêter un jeu, le récupérer, savoir qui l’a et depuis quand.\n\nClaude Code a écrit le code, j’ai relu chaque changement. Je l’ai fait bénévolement, sans budget, sur mon temps libre à côté de mon travail en agence : le développement m’a pris moins de sept jours, étalés sur trois semaines. J’ai pris les composants shadcn sans les redessiner : accessibles et éprouvés, ils m’ont laissé le temps pour le parcours de prêt.",
