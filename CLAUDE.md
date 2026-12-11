@@ -26,7 +26,7 @@ Personal site of a senior front-end developer and design engineer. French at the
 - A change to a token or a primitive updates the `/design-system` page in the same commit: demos, code samples and rules, in both languages (`check-design-system` only sees missing components)
 - After a change to the styles, compare screenshots: the tests do not see a lost position
 - A change takes its dead code with it: no unused variant, style, text or dependency left behind
-- Texts in `messages/` and `content/` are not changed without Aurélien's approval
+- Texts in `messages/` are not changed without Aurélien's approval
 - Accessibility: WCAG 2.2 AA target, keyboard and screen reader checked, `prefers-reduced-motion` respected
 - Conventional commits, `feature/` `fix/` `chore/` branches, rebase, never push automatically
 - Keep the `Co-Authored-By` line in commits: the history shows how the site was made
