@@ -259,7 +259,7 @@
           {
             "label": "Me",
             "lead": "I decide",
-            "detail": "The goal, the facts, the choices, the refusals. On this portfolio, I review only what renders: it affects no one but me. When a project reaches users or other developers, I also review the sensitive changes and the test results."
+            "detail": "The goal, the facts, the choices, the refusals. On this portfolio, I review what renders and how the code is structured: no repetition, nothing more complex than needed. When a project reaches users or other developers, I also review the sensitive changes and the test results."
           },
           {
             "label": "Claude Code",
