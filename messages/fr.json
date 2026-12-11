@@ -259,7 +259,7 @@
           {
             "label": "Moi",
             "lead": "Je décide",
-            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis uniquement le rendu : le site n’engage que moi. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
+            "detail": "Le but, les faits, les choix, les refus. Sur ce portfolio, je relis le rendu et la structure du code : pas de répétition, rien de plus compliqué que nécessaire. Quand un projet touche des utilisateurs ou d’autres développeurs, je relis aussi les changements sensibles et les résultats des tests."
           },
           {
             "label": "Claude Code",
@@ -442,7 +442,7 @@
       },
       "team": {
         "title": "En équipe",
-        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit."
+        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit. Ils écrivent aussi une part croissante du code, et la valeur passe avant et après lui : comprendre le métier, concevoir, vérifier."
       }
     },
     "cockpit": {
