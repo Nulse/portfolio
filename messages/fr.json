@@ -442,7 +442,7 @@
       },
       "team": {
         "title": "En équipe",
-        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit. Les agents écrivent une part croissante du code, et la valeur passe avant et après lui : comprendre le métier, concevoir, vérifier."
+        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit. Ils écrivent aussi une part croissante du code, et la valeur passe avant et après lui : comprendre le métier, concevoir, vérifier."
       }
     },
     "cockpit": {

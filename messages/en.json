@@ -442,7 +442,7 @@
       },
       "team": {
         "title": "In a team",
-        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made in the real product already held projects together. With agents, these guardrails become essential: they write faster than anyone can review. Agents write more and more of the code, and the value moves to what comes before and after it: understanding the work, designing, verifying."
+        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made in the real product already held projects together. With agents, these guardrails become essential: they write faster than anyone can review. They also write more and more of the code, and the value moves to what comes before and after it: understanding the work, designing, verifying."
       }
     },
     "cockpit": {
