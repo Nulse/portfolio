@@ -125,7 +125,9 @@
         "meta": "Courtier en crédit · 2022 – 2026",
         "body": "Le site d’un réseau de courtiers en crédit : des simulateurs, un questionnaire en plusieurs étapes pour décrire son projet, une page pour chaque agence. Je l’ai fait évoluer par étapes, de 2022 à 2026.\n\nJ’avais la charge des interactions, des styles et de l’enchaînement des étapes : où en est l’utilisateur, ce qui se passe s’il se trompe, comment il reprend. Les calculs financiers et l’architecture étaient ceux du CTO.",
         "link": "Voir le questionnaire « Votre projet »",
-        "alt": "La page d’accueil d’IN&FI Crédits : l’accroche, le bouton « Trouver mon prêt » et les quatre types de prêt."
+        "alt": "La page d’accueil d’IN&FI Crédits : l’accroche, le bouton « Trouver mon prêt » et les quatre types de prêt.",
+        "altForm": "Une étape du questionnaire « Votre projet » : le type de projet et de logement, le montant, l’apport, l’avancement, les emprunteurs et leurs revenus.",
+        "altCalculator": "La calculette de mensualités : le montant, la durée, les taux d’intérêt et d’assurance, et la mensualité calculée à côté."
       },
       "villa": {
         "project": "Villa Beausoleil",
@@ -137,13 +139,17 @@
         "project": "Lusset",
         "meta": "Outil interne de suivi de licences · 2023 – 2024",
         "body": "Un outil interne pour suivre les licences et abonnements des clients de l’agence : espaces de travail partagés, invitations, onboarding, notifications.\n\nJ’ai conçu l’UX avec le CTO, puis l’interface : explorée dans Figma, puis construite en code avec shadcn et Radix. Le CTO a écrit l’essentiel des composants et la couche données.",
-        "alt": "Un projet ouvert dans Lusset : les services qu’il utilise, leurs abonnements, leurs renouvellements et leur coût."
+        "alt": "Un projet ouvert dans Lusset : les services qu’il utilise, leurs abonnements, leurs renouvellements et leur coût.",
+        "altRenewals": "Les renouvellements et les expirations à venir, mois par mois, avec chaque service et son prix. Données de démonstration.",
+        "altSearch": "La recherche globale, qui s’ouvre au clavier, avec un raccourci vers chaque section."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Borne tactile de centre commercial · 2021",
         "body": "Une borne tactile qui trace l’itinéraire entre deux boutiques. Le client fournissait un plan Illustrator du centre et la direction artistique.\n\nJ’ai transformé ce plan en graphe et codé l’algorithme de Dijkstra pour trouver le plus court chemin, sans bibliothèque de cartographie.",
-        "alt": "La borne en démonstration : le plan interactif du centre, puis la recherche et ses suggestions."
+        "alt": "La borne en démonstration : le plan interactif du centre, puis la recherche et ses suggestions.",
+        "altWelcome": "L’écran d’accueil de la borne : « Bienvenue sur la borne Centre Sud », toucher l’écran pour commencer.",
+        "altRoute": "L’itinéraire jusqu’à la boutique Claire’s, tracé sur le plan du rez-de-chaussée depuis la borne."
       }
     },
     "skills": {

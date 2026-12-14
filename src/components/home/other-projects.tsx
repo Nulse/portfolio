@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { GalleryView } from "@/components/media/gallery-view";
 import { Picture } from "@/components/media/picture";
 import { PointerPreview } from "@/components/media/pointer-preview";
-import type { Media, MediaLabels } from "@/components/media/types";
+import type { GalleryItem, Media, MediaLabels } from "@/components/media/types";
 import { VideoSources } from "@/components/media/video-sources";
 import { Label } from "@/components/ui/label";
 import { Visual } from "@/components/ui/visual";
@@ -18,7 +18,8 @@ export type OtherProject = {
   // A link to see the project, rendered on the server: texts are not sent to
   // the client.
   link?: ReactNode;
-  image?: { media: Media; alt: string };
+  // The first one also follows the pointer.
+  images?: GalleryItem[];
 };
 
 type OtherProjectsProps = {
@@ -28,7 +29,7 @@ type OtherProjectsProps = {
 };
 
 // Table of the projects that get no page of their own. Hovering a row shows
-// its image beside the pointer; opening it shows the text and the image.
+// its first image beside the pointer; opening it shows the text and the images.
 export function OtherProjects({
   projects,
   placeholder,
@@ -39,6 +40,7 @@ export function OtherProjects({
   const [opened, setOpened] = useState<string | null>(null);
 
   const previewed = hovered && hovered.id !== opened ? hovered : null;
+  const cover = hovered?.images?.[0];
 
   return (
     <>
@@ -95,12 +97,16 @@ export function OtherProjects({
                       <p className="font-medium">{project.link}</p>
                     )}
                   </div>
-                  {project.image ? (
+                  {project.images ? (
                     // Opens over the page, like the pictures of the projects.
+                    // More than one: the first across, the others in pairs.
                     <div className="col-span-full self-start lg:col-start-9 lg:-col-end-1">
                       <GalleryView
-                        layout="single"
-                        items={[project.image]}
+                        layout={project.images.length > 1 ? "bento" : "single"}
+                        items={project.images.map((image, index) => ({
+                          ...image,
+                          span: index === 0 ? "full" : "half",
+                        }))}
                         labels={labels}
                       />
                     </div>
@@ -117,12 +123,12 @@ export function OtherProjects({
         })}
       </ul>
       <PointerPreview areaRef={listRef} isVisible={previewed !== null}>
-        {hovered?.image?.media.video ? (
-          <PreviewLoop media={hovered.image.media} />
-        ) : hovered?.image ? (
+        {cover?.media.video ? (
+          <PreviewLoop media={cover.media} />
+        ) : cover ? (
           <Picture
             className="size-full object-cover"
-            src={hovered.image.media}
+            src={cover.media}
             alt=""
             sizes="24rem"
           />
