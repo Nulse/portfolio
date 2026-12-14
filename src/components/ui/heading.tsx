@@ -24,8 +24,9 @@ type HeadingProps = VariantProps<typeof heading> & {
 // headings come in word by word: split on the server, so the HTML, the search
 // engines and the first paint already have them, and moved by CSS only. The
 // title of a page starts at once (.words-now); the others wait to be seen
-// (.words). The heading keeps its whole text as its name, the words are hidden
-// from assistive technologies.
+// (.words). Screen readers get the whole text from a hidden copy: VoiceOver
+// reads an aria-label on a heading badly, and the words from assistive
+// technologies are hidden.
 export function Heading({
   as: Tag,
   size,
@@ -42,10 +43,16 @@ export function Heading({
   return (
     <Tag
       id={id}
-      aria-label={byWord ? children : undefined}
       className={heading({ size, className: [byWord && motion, className] })}
     >
-      {byWord ? <Words text={children} /> : children}
+      {byWord ? (
+        <>
+          <span className="sr-only">{children}</span>
+          <Words text={children} />
+        </>
+      ) : (
+        children
+      )}
     </Tag>
   );
 }

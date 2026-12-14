@@ -93,7 +93,9 @@ export function SiteChrome({ path, back, children }: SiteChromeProps) {
         }}
         links={<MenuLinks />}
       />
-      <main id="content">
+      {/* Focusable by the skip link only: Safari moves the focus, and VoiceOver
+          with it, to an element that can take it. */}
+      <main id="content" tabIndex={-1} className="outline-none">
         <SectionTones />
         <Reveals />
         {children}
