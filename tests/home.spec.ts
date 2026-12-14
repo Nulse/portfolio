@@ -249,12 +249,12 @@ test("the language link leads to the same page", async ({ page }) => {
 test("an unknown address answers 404 in its language", async ({ page }) => {
   const french = await page.goto("/nulle-part");
   expect(french?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "Rien par ici…",
   );
   const english = await page.goto("/en/nowhere/at/all");
   expect(english?.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "Nothing here…",
   );
   await expect(
@@ -360,7 +360,7 @@ test("a study leads to the next one", async ({ page }) => {
     .getByRole("link")
     .click();
   await expect(page).toHaveURL(/\/cockpit-medical$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "Cockpit Medical",
   );
 });
@@ -412,8 +412,11 @@ test.describe("without JavaScript, as a search engine reads the HTML", () => {
         .locator(":is(.words, .words-now)")
         .evaluateAll((nodes) =>
           nodes.map((node) => ({
-            text: (node.textContent ?? "").replace(/\s+/g, " ").trim(),
-            name: node.getAttribute("aria-label"),
+            text: [...node.querySelectorAll(".word")]
+              .map((word) => word.textContent)
+              .join(" ")
+              .replace(/- /g, "-"),
+            name: node.querySelector(".sr-only")?.textContent,
           })),
         );
       for (const { text, name } of headings) {
