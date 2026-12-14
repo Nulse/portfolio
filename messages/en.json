@@ -517,6 +517,11 @@
             "label": "Inventory",
             "lead": "Ten types of chart",
             "detail": "Sorted to handle the most frequent first."
+          },
+          {
+            "label": "In hindsight",
+            "lead": "Test with MSLs",
+            "detail": "I learned the trade from the data experts. Today I would also have MSLs try the mockups, on a tablet, before delivery."
           }
         ]
       },
@@ -526,7 +531,7 @@
           {
             "label": "Navigation",
             "title": "One colour per block",
-            "body": "Resources, Execution, Impact, Landmarks: each block has its colour, carried into its charts. You know where you are without reading the title.",
+            "body": "Charts used to take their colours with no overall logic, on the app’s original blue. Resources, Execution, Impact, Landmarks: each block now has its own palette, carried into its charts. You know where you are without reading the title. Each palette holds seven colours that go together, not seven shades of one: I had counted the most series any chart showed in the old reports, and kept a margin.",
             "figures": [
               {
                 "image": "nav",
@@ -537,7 +542,7 @@
           {
             "label": "Roles",
             "title": "One view per role",
-            "body": "Director, MSL lead, MSL (scientists who meet doctors): each page comes in three views, one click apart.",
+            "body": "Director, MSL lead, MSL (scientists who meet doctors): each page comes in three views. An MSL sees their own, their lead opens two, the director all three, one click apart. The idea came to me while iterating on the mockups, from what the workshops had settled.",
             "figures": [
               {
                 "image": "views",
@@ -548,7 +553,7 @@
           {
             "label": "Filters",
             "title": "Untangled filters",
-            "body": "Each page used to stack drop-down lists that overlapped, some of them twice: getting back to the same result meant redoing several selections. Categories move to the left, filters into a panel opened on demand, and the active ones stay listed at the top.",
+            "body": "Each page used to stack drop-down lists that overlapped, some of them twice: getting back to the same result meant redoing several selections. Categories move to the left, filters into a panel opened on demand, and the active ones stay listed at the top. The panel can stay closed: users often keep the same filters for a while, and they are remembered.",
             "figures": [
               {
                 "image": "filters",
@@ -574,7 +579,7 @@
           {
             "label": "Colours",
             "lead": "One palette per block",
-            "detail": "Built from the aubergine of the AstraZeneca logo and its gold, made brighter so that text and icons stay readable on it. For data experts, a pretty palette is not enough: distinct shades, contrast and readable legends, so that no chart is misread."
+            "detail": "Built from the aubergine of the AstraZeneca logo and its gold, made brighter so that text and icons stay readable on it. For data experts, a pretty palette is not enough: distinct colours, contrast and readable legends, so that no chart is misread."
           },
           {
             "label": "Typography",
@@ -663,7 +668,7 @@
           {
             "label": "Colours",
             "title": "Three colours per event",
-            "body": "Each event comes with its own poster. Rather than design every page, I built a system of three colours, main, secondary and dark, that each event redefines. Components read these colours: a new event takes on its identity without a line of code.",
+            "body": "Each event comes with its own poster. Clint’s mockups designed a few of them, one by one; building every event that way would have meant a developer for each new one. I turned them into a system of three colours, main, secondary and dark, that each event redefines. Components read these colours, and text always takes the dark one so it stays readable. A new event takes on its identity without a line of code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -680,7 +685,7 @@
           {
             "label": "Motion",
             "title": "Animations that pass the audit",
-            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. With them, Lighthouse gave the home page 100 in performance and accessibility in 2024.",
+            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. They only animate transform and opacity, which the browser can move without recomputing the page. A GSAP timeline chains the bands. With them, Lighthouse gave the home page 100 in performance and accessibility in 2024.",
             "figures": [
               {
                 "image": "motion",
@@ -769,6 +774,11 @@
             "label": "The response",
             "lead": "Fix, then guide",
             "detail": "I fixed the content the audit flagged, then guided the Paris La Défense team throughout the project, so that a new page starts on the right footing."
+          },
+          {
+            "label": "In hindsight",
+            "lead": "Train before launch",
+            "detail": "Today I would train the Paris La Défense team before launch, not after the first report. I would also add automated accessibility tests (axe) on every code change, from day one."
           }
         ]
       },
