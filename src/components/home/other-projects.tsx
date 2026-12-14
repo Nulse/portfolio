@@ -20,6 +20,8 @@ export type OtherProject = {
   link?: ReactNode;
   // The first one also follows the pointer.
   images?: GalleryItem[];
+  // How many there are, when only the first one is on the page.
+  more?: string;
 };
 
 type OtherProjectsProps = {
@@ -105,6 +107,7 @@ export function OtherProjects({
                         layout="single"
                         items={project.images}
                         shown={1}
+                        more={project.more}
                         labels={labels}
                       />
                     </div>

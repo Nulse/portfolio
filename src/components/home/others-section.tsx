@@ -91,16 +91,14 @@ export function OthersSection() {
       link: "link" in rest && (
         <TextLink href={rest.link.href}>{t(rest.link.label)}</TextLink>
       ),
-      // The number of screens under the first one: the others are seen
-      // enlarged.
-      images: images.map((image, index) => ({
+      images: images.map((image) => ({
         media: image.media,
         alt: t(image.alt),
-        caption:
-          index === 0 && images.length > 1
-            ? media("count", { count: images.length })
-            : undefined,
       })),
+      more:
+        images.length > 1
+          ? media("count", { count: images.length })
+          : undefined,
     }),
   );
 

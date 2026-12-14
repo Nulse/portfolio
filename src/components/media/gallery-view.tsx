@@ -75,6 +75,8 @@ type GalleryViewProps = {
   // Tiles on the page, the first ones; enlarged, the picture goes through all
   // the items.
   shown?: number;
+  // On the first tile, when some pictures are only seen enlarged.
+  more?: string;
 };
 
 // Tiles, and the picture enlarged: it grows from its tile and goes back to it.
@@ -83,6 +85,7 @@ export function GalleryView({
   layout,
   labels,
   shown = items.length,
+  more,
 }: GalleryViewProps) {
   const [current, setCurrent] = useState<number | null>(null);
   // The picture or the video of each tile: what grows and comes back.
@@ -164,6 +167,11 @@ export function GalleryView({
                 sizes={sizesOf(layout, span)}
               />
             </button>
+          )}
+          {index === 0 && more && (
+            <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-cream px-2.5 py-1 font-label text-label tracking-normal text-ink">
+              {more}
+            </span>
           )}
           {caption && (
             <Label as="figcaption" tone="muted">
