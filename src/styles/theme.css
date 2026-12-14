@@ -9,6 +9,9 @@
   --color-*: initial;
   --color-cream: oklch(96.27% 0.015 68);
   --color-mist: oklch(94.6% 0.023 270);
+  /* Panels set on the page: a shade deeper than cream, and than mist. */
+  --color-sand: oklch(94.83% 0.019 68);
+  --color-haze: oklch(92.9% 0.03 271);
   --color-ink: oklch(31.18% 0.159 267);
   --color-muted: oklch(45.43% 0.114 274);
   --color-accent: oklch(67.66% 0.216 37);

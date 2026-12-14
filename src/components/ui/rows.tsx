@@ -1,4 +1,4 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Label } from "@/components/ui/label";
 
 const ROW = "page-grid reveal items-start gap-y-3";
@@ -60,15 +60,5 @@ export function TextRow({ label, children }: TextRowProps) {
         {children}
       </p>
     </div>
-  );
-}
-
-export function TextList({ children }: { children: ReactNode }) {
-  return (
-    <ul className="grid gap-fluid-sm">
-      {Children.map(children, (child) =>
-        isValidElement(child) ? <li key={child.key}>{child}</li> : null,
-      )}
-    </ul>
   );
 }

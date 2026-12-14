@@ -10,8 +10,8 @@ export type Guardrail = {
 
 type GuardrailsProps = { label: string; rules: Guardrail[] };
 
-// Rules of a project, each with the check that enforces it: two by two, under
-// a rule whose accent is drawn in turn.
+// Rules of a project, each with the check that enforces it set apart on the
+// panel tint: two by two, under a rule whose accent is drawn in turn.
 export function Guardrails({ label, rules }: GuardrailsProps) {
   return (
     <ul className="grid gap-x-gutter gap-y-fluid-md lg:grid-cols-2">
@@ -21,10 +21,10 @@ export function Guardrails({ label, rules }: GuardrailsProps) {
             {title}
           </Heading>
           <p className="max-w-[52ch] text-pretty">{body}</p>
-          <p className="grid max-w-[52ch] gap-1.5 text-sm text-pretty text-muted">
+          <div className="panel grid gap-2 rounded-lg p-5 text-sm text-pretty text-muted">
             <Label tone="muted">{label}</Label>
-            {guard}
-          </p>
+            <p className="whitespace-pre-line">{guard}</p>
+          </div>
         </li>
       ))}
     </ul>

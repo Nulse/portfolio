@@ -1,0 +1,8 @@
+/* A block set apart on the page: one shade deeper than the tone in view, and
+   following it when the page changes tone. */
+@layer components {
+  .panel {
+    background-color: var(--panel);
+    transition: background-color var(--duration-xl) var(--ease-out);
+  }
+}
