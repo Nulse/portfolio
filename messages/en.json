@@ -125,7 +125,9 @@
         "meta": "Credit broker · 2022 – 2026",
         "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I kept improving it from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
         "link": "See the “Your project” questionnaire",
-        "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan."
+        "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan.",
+        "altForm": "A step of the “Votre projet” questionnaire: the type of project and home, the amount, the deposit, the progress, the borrowers and their income.",
+        "altCalculator": "The monthly payment calculator: the amount, the length, the interest and insurance rates, and the monthly payment worked out beside them."
       },
       "villa": {
         "project": "Villa Beausoleil",
@@ -137,13 +139,17 @@
         "project": "Lusset",
         "meta": "Internal licence-tracking tool · 2023 – 2024",
         "body": "An internal tool to track the licences and subscriptions of the agency’s clients: shared workspaces, invitations, onboarding, notifications.\n\nI designed the UX with the CTO, then the interface: explored in Figma, then built in code with shadcn and Radix. The CTO wrote most of the components and the data layer.",
-        "alt": "A project open in Lusset: the services it uses, their subscriptions, renewals and cost."
+        "alt": "A project open in Lusset: the services it uses, their subscriptions, renewals and cost.",
+        "altRenewals": "Upcoming renewals and expiries, month by month, with each service and its price. Demo data.",
+        "altSearch": "The global search, opened from the keyboard, with a shortcut to each section."
       },
       "centreSud": {
         "project": "Centre Sud Le Mans",
         "meta": "Shopping centre touchscreen kiosk · 2021",
         "body": "A touch screen kiosk that draws the route between two shops. The client provided an Illustrator plan of the centre and the art direction.\n\nI turned that plan into a graph and coded Dijkstra’s algorithm to find the shortest path, without a mapping library.",
-        "alt": "The kiosk in use: the centre’s interactive map, then the search and its suggestions."
+        "alt": "The kiosk in use: the centre’s interactive map, then the search and its suggestions.",
+        "altWelcome": "The kiosk’s welcome screen: “Bienvenue sur la borne Centre Sud”, touch the screen to start.",
+        "altRoute": "The route to the Claire’s shop, drawn on the ground floor map from the kiosk."
       }
     },
     "skills": {
@@ -898,6 +904,7 @@
     "previous": "Previous image",
     "next": "Next image",
     "play": "Play the video",
-    "pause": "Pause the video"
+    "pause": "Pause the video",
+    "count": "{count} screens"
   }
 }

@@ -72,10 +72,21 @@ type GalleryViewProps = {
   items: GalleryItem[];
   layout: GalleryLayout;
   labels: MediaLabels;
+  // Tiles on the page, the first ones; enlarged, the picture goes through all
+  // the items.
+  shown?: number;
+  // On the first tile, when some pictures are only seen enlarged.
+  more?: string;
 };
 
 // Tiles, and the picture enlarged: it grows from its tile and goes back to it.
-export function GalleryView({ items, layout, labels }: GalleryViewProps) {
+export function GalleryView({
+  items,
+  layout,
+  labels,
+  shown = items.length,
+  more,
+}: GalleryViewProps) {
   const [current, setCurrent] = useState<number | null>(null);
   // The picture or the video of each tile: what grows and comes back.
   const tiles = useRef<(HTMLElement | null)[]>([]);
@@ -93,8 +104,9 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
       to: target,
       update: () => {
         flushSync(() => setCurrent(null));
-        // The button that opened it: the first of its tile.
-        target
+        // The button that opened it: the first of its tile, or of the first
+        // tile when the picture has none on the page.
+        (target ?? tiles.current[0])
           ?.closest("figure")
           ?.querySelector("button")
           ?.focus({ preventScroll: true });
@@ -116,7 +128,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
 
   return (
     <div className={grid({ layout })}>
-      {items.map(({ media, alt, caption, span }, index) => (
+      {items.slice(0, shown).map(({ media, alt, caption, span }, index) => (
         <figure
           key={media.src}
           className={tile({ layout, span })}
@@ -155,6 +167,11 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
                 sizes={sizesOf(layout, span)}
               />
             </button>
+          )}
+          {index === 0 && more && (
+            <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-cream px-2.5 py-1 font-label text-label tracking-normal text-ink">
+              {more}
+            </span>
           )}
           {caption && (
             <Label as="figcaption" tone="muted">
