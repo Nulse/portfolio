@@ -1,16 +1,12 @@
 import { useTranslations } from "next-intl";
+import {
+  type CareerItem,
+  CareerTimeline,
+} from "@/components/home/career-timeline";
 import { ActionLink } from "@/components/ui/action-link";
 import { Heading } from "@/components/ui/heading";
-import { DetailList } from "@/components/ui/rows";
 import { Section } from "@/components/ui/section";
 import { EMAIL } from "@/lib/site";
-
-type CareerItem = {
-  label: string;
-  lead: string;
-  name: string;
-  detail: string;
-};
 
 export function CareerSection() {
   const t = useTranslations("Home");
@@ -25,7 +21,7 @@ export function CareerSection() {
       <Heading as="h2" size="title" id="career-title" className="reveal">
         {t("career.title")}
       </Heading>
-      <DetailList rows={t.raw("career.items") as CareerItem[]} />
+      <CareerTimeline items={t.raw("career.items") as CareerItem[]} />
       <p className="page-grid">
         <ActionLink
           href={`mailto:${EMAIL}?subject=${subject}`}
