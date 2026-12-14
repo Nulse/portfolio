@@ -894,6 +894,7 @@
     "previous": "Image précédente",
     "next": "Image suivante",
     "play": "Lire la vidéo",
-    "pause": "Mettre la vidéo en pause"
+    "pause": "Mettre la vidéo en pause",
+    "count": "{count} écrans : agrandissez pour les parcourir"
   }
 }

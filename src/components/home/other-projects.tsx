@@ -99,14 +99,12 @@ export function OtherProjects({
                   </div>
                   {project.images ? (
                     // Opens over the page, like the pictures of the projects.
-                    // More than one: the first across, the others in pairs.
+                    // The first one only: the others are seen enlarged.
                     <div className="col-span-full self-start lg:col-start-9 lg:-col-end-1">
                       <GalleryView
-                        layout={project.images.length > 1 ? "bento" : "single"}
-                        items={project.images.map((image, index) => ({
-                          ...image,
-                          span: index === 0 ? "full" : "half",
-                        }))}
+                        layout="single"
+                        items={project.images}
+                        shown={1}
                         labels={labels}
                       />
                     </div>

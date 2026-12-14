@@ -72,10 +72,18 @@ type GalleryViewProps = {
   items: GalleryItem[];
   layout: GalleryLayout;
   labels: MediaLabels;
+  // Tiles on the page, the first ones; enlarged, the picture goes through all
+  // the items.
+  shown?: number;
 };
 
 // Tiles, and the picture enlarged: it grows from its tile and goes back to it.
-export function GalleryView({ items, layout, labels }: GalleryViewProps) {
+export function GalleryView({
+  items,
+  layout,
+  labels,
+  shown = items.length,
+}: GalleryViewProps) {
   const [current, setCurrent] = useState<number | null>(null);
   // The picture or the video of each tile: what grows and comes back.
   const tiles = useRef<(HTMLElement | null)[]>([]);
@@ -93,8 +101,9 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
       to: target,
       update: () => {
         flushSync(() => setCurrent(null));
-        // The button that opened it: the first of its tile.
-        target
+        // The button that opened it: the first of its tile, or of the first
+        // tile when the picture has none on the page.
+        (target ?? tiles.current[0])
           ?.closest("figure")
           ?.querySelector("button")
           ?.focus({ preventScroll: true });
@@ -116,7 +125,7 @@ export function GalleryView({ items, layout, labels }: GalleryViewProps) {
 
   return (
     <div className={grid({ layout })}>
-      {items.map(({ media, alt, caption, span }, index) => (
+      {items.slice(0, shown).map(({ media, alt, caption, span }, index) => (
         <figure
           key={media.src}
           className={tile({ layout, span })}

@@ -894,6 +894,7 @@
     "previous": "Previous image",
     "next": "Next image",
     "play": "Play the video",
-    "pause": "Pause the video"
+    "pause": "Pause the video",
+    "count": "{count} screens: enlarge to browse them"
   }
 }
