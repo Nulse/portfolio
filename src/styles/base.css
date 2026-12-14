@@ -2,11 +2,13 @@
   :root {
     color-scheme: light;
     --page: var(--color-cream);
+    --panel: var(--color-sand);
   }
 
   /* Tone of the section in view, set by <SectionTones>. */
   html[data-tone="2"] {
     --page: var(--color-mist);
+    --panel: var(--color-haze);
   }
 
   /* The canvas follows the tone too: it shows behind a view transition and

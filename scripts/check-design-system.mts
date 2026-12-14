@@ -9,7 +9,6 @@ const LEFT_OUT = new Set([
   "Marker",
   "Visual",
   "DetailList",
-  "TextList",
   "TextRow",
 ]);
 

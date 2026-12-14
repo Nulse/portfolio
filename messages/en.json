@@ -302,7 +302,7 @@
           {
             "title": "Nothing ships without proof",
             "body": "An agent says “done” before it is true.",
-            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test: I ran one with VoiceOver in Safari. It found two defects the tests had missed: the skip link did not move the focus, and the large headings, split into words for their animation, were read badly. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
+            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe for the part of accessibility that can be automated. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change.\n\nThe rest needs a human test, run with VoiceOver in Safari. It found two defects: the skip link did not move the focus, and the large headings, split into words for their animation, were read badly."
           },
           {
             "title": "A bug seen once becomes a test",
@@ -365,12 +365,14 @@
         "items": [
           {
             "label": "Art direction",
-            "lead": "12 issues found",
+            "value": 12,
+            "unit": "issues found",
             "detail": "Eight fixed at once, including a menu that covered the text on mobile. One refused: I liked the effect."
           },
           {
             "label": "Facts",
-            "lead": "14 points to fix",
+            "value": 14,
+            "unit": "points to fix",
             "detail": "Including two sentences that credited me with other developers’ work. No test could have seen them."
           }
         ],
@@ -448,7 +450,8 @@
       },
       "team": {
         "title": "In a team",
-        "body": "This method predates the agents. At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made in the real product already held projects together. With agents, these guardrails become essential: they write faster than anyone can review. They also write more and more of the code, and the value moves to what comes before and after it: understanding the work, designing, verifying."
+        "lead": "This method predates the agents. I apply it the same way with them.",
+        "body": "At the agency, and as part of a product team, shared rules, review by someone other than the author, and choices made in the real product already held projects together. With agents, these guardrails become essential: they write faster than anyone can review. They also write more and more of the code, and the value moves to what comes before and after it: understanding the work, designing, verifying."
       }
     },
     "cockpit": {

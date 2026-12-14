@@ -9,23 +9,21 @@ import variantsEn from "@/assets/study/variants-en.webp";
 import variantsFr from "@/assets/study/variants-fr.webp";
 import { LargeBreak } from "@/components/large-break";
 import type { Media } from "@/components/media/types";
+import { Closing } from "@/components/study/closing";
+import { type Count, Counts } from "@/components/study/counts";
 import { type Guardrail, Guardrails } from "@/components/study/guardrails";
+import { type Role, RoleLoop } from "@/components/study/role-loop";
 import { type Round, Rounds } from "@/components/study/rounds";
+import { type RuledList, RuledLists } from "@/components/study/ruled-lists";
 import type { Fact } from "@/components/study/study-header";
 import { StudyPage } from "@/components/study/study-page";
 import { StudySection } from "@/components/study/study-section";
+import { type Miss, Witnesses } from "@/components/study/witnesses";
 import { Heading } from "@/components/ui/heading";
-import {
-  DetailList,
-  type DetailRow,
-  TextList,
-  TextRow,
-} from "@/components/ui/rows";
+import { DetailList, type DetailRow } from "@/components/ui/rows";
 import { pageMetadata } from "@/lib/metadata";
 import { PAGES } from "@/lib/pages";
 import { LINKS } from "@/lib/site";
-
-type Miss = { label: string; body: string };
 
 const IMAGES: Record<Locale, Record<string, Media>> = {
   fr: {
@@ -55,6 +53,16 @@ export default function AgentsPage() {
   const images = IMAGES[useLocale()];
   const rounds = t.raw("agents.method.items") as Round[];
   const misses = t.raw("agents.reviewers.misses") as Miss[];
+  const lists: RuledList[] = [
+    {
+      title: t("agents.limits.helpsTitle"),
+      items: t.raw("agents.limits.helps") as string[],
+    },
+    {
+      title: t("agents.limits.failsTitle"),
+      items: t.raw("agents.limits.fails") as string[],
+    },
+  ];
 
   return (
     <StudyPage
@@ -75,7 +83,7 @@ export default function AgentsPage() {
       }}
     >
       <StudySection id="roles" title={t("agents.roles.title")}>
-        <DetailList rows={t.raw("agents.roles.items") as DetailRow[]} />
+        <RoleLoop roles={t.raw("agents.roles.items") as Role[]} />
       </StudySection>
 
       <StudySection
@@ -97,31 +105,17 @@ export default function AgentsPage() {
         id="reviewers"
         title={t("agents.reviewers.title")}
         intro={t("agents.reviewers.body")}
+        aside={<Counts counts={t.raw("agents.reviewers.items") as Count[]} />}
+        asidePlace="top"
       >
-        <DetailList rows={t.raw("agents.reviewers.items") as DetailRow[]} />
         <Heading as="h3" size="item" className="mt-fluid-sm">
           {t("agents.reviewers.missesTitle")}
         </Heading>
-        <TextList>
-          {misses.map(({ label, body }) => (
-            <TextRow key={body} label={label}>
-              {body}
-            </TextRow>
-          ))}
-        </TextList>
+        <Witnesses misses={misses} />
       </StudySection>
 
       <StudySection id="limits" title={t("agents.limits.title")}>
-        <div className="grid gap-x-gutter gap-y-12 lg:grid-cols-2">
-          <List
-            title={t("agents.limits.helpsTitle")}
-            items={t.raw("agents.limits.helps") as string[]}
-          />
-          <List
-            title={t("agents.limits.failsTitle")}
-            items={t.raw("agents.limits.fails") as string[]}
-          />
-        </div>
+        <RuledLists lists={lists} />
       </StudySection>
 
       <StudySection
@@ -132,26 +126,9 @@ export default function AgentsPage() {
         <DetailList rows={t.raw("agents.back.items") as DetailRow[]} />
       </StudySection>
 
-      <StudySection
-        id="team"
-        title={t("agents.team.title")}
-        intro={t("agents.team.body")}
-      />
+      <StudySection id="team" title={t("agents.team.title")}>
+        <Closing lead={t("agents.team.lead")} body={t("agents.team.body")} />
+      </StudySection>
     </StudyPage>
-  );
-}
-
-function List({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className="grid content-start gap-6">
-      <Heading as="h3" size="item">
-        {title}
-      </Heading>
-      <ul className="grid max-w-[46ch] gap-4">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
   );
 }

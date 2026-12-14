@@ -302,7 +302,7 @@
           {
             "title": "Rien ne part sans preuve",
             "body": "Un agent annonce « c’est fait » avant que ce soit vrai.",
-            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain : je l’ai fait avec VoiceOver dans Safari. Il a révélé deux défauts que les tests ne voyaient pas : le lien « Aller au contenu » ne déplaçait pas le focus, et les grands titres, découpés en mots pour leur animation, étaient mal lus. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
+            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe pour la part automatisable de l’accessibilité. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification.\n\nLe reste demande un essai humain, fait avec VoiceOver dans Safari. Il a révélé deux défauts : le lien « Aller au contenu » ne déplaçait pas le focus, et les grands titres, découpés en mots pour leur animation, étaient mal lus."
           },
           {
             "title": "Un bug vu une fois devient un test",
@@ -365,12 +365,14 @@
         "items": [
           {
             "label": "Direction artistique",
-            "lead": "12 défauts relevés",
+            "value": 12,
+            "unit": "défauts relevés",
             "detail": "Huit corrigés aussitôt, dont un menu qui couvrait le texte sur mobile. Un refusé : j’aimais l’effet."
           },
           {
             "label": "Faits",
-            "lead": "14 points à corriger",
+            "value": 14,
+            "unit": "points à corriger",
             "detail": "Dont deux phrases qui m’attribuaient le travail d’autres développeurs. Aucun test n’aurait pu les voir."
           }
         ],
@@ -448,7 +450,8 @@
       },
       "team": {
         "title": "En équipe",
-        "body": "Cette méthode vient d’avant les agents. En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit. Ils écrivent aussi une part croissante du code, et la valeur passe avant et après lui : comprendre le métier, concevoir, vérifier."
+        "lead": "Cette méthode vient d’avant les agents. Avec eux, je l’applique de la même façon.",
+        "body": "En agence comme intégré à une équipe produit, des règles partagées, une relecture par quelqu’un d’autre que l’auteur et des choix faits sur pièce tenaient déjà les projets. Avec des agents, ces garde-fous deviennent indispensables : ils écrivent plus vite qu’on ne relit. Ils écrivent aussi une part croissante du code, et la valeur passe avant et après lui : comprendre le métier, concevoir, vérifier."
       }
     },
     "cockpit": {
