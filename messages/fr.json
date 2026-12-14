@@ -517,6 +517,11 @@
             "label": "Inventaire",
             "lead": "Dix types de graphiques",
             "detail": "Classés pour traiter d’abord les plus fréquents."
+          },
+          {
+            "label": "Avec le recul",
+            "lead": "Tester avec des MSL",
+            "detail": "J’ai appris le métier avec les experts de la donnée. Aujourd’hui, je ferais aussi tester les maquettes par des MSL, sur tablette, avant la livraison."
           }
         ]
       },
@@ -526,7 +531,7 @@
           {
             "label": "Navigation",
             "title": "Une couleur par bloc",
-            "body": "Ressources, Exécution, Impact, Landmarks : chaque bloc a sa couleur, reprise dans ses graphiques. On sait où l’on est sans lire le titre.",
+            "body": "Avant, les graphiques prenaient leurs couleurs sans logique d’ensemble, sur le bleu d’origine de l’application. Ressources, Exécution, Impact, Landmarks : chaque bloc a désormais sa palette, reprise dans ses graphiques. On sait où l’on est sans lire le titre. Chaque palette compte sept couleurs qui s’accordent entre elles, et non sept nuances d’une seule : j’avais compté, dans les anciens rapports, le plus grand nombre de séries d’un graphique, puis gardé une marge.",
             "figures": [
               {
                 "image": "nav",
@@ -537,7 +542,7 @@
           {
             "label": "Rôles",
             "title": "Une vue par rôle",
-            "body": "Directeur, responsable des MSL, MSL (scientifiques au contact des médecins) : chaque page existe en trois vues, à un clic l’une de l’autre.",
+            "body": "Directeur, responsable des MSL, MSL (scientifiques au contact des médecins) : chaque page existe en trois vues. Un MSL voit la sienne, son responsable en ouvre deux, le directeur les trois, à un clic l’une de l’autre. L’idée m’est venue en itérant sur les maquettes, à partir de ce que les ateliers avaient fixé.",
             "figures": [
               {
                 "image": "views",
@@ -548,7 +553,7 @@
           {
             "label": "Filtres",
             "title": "Des filtres démêlés",
-            "body": "Avant, chaque page empilait des listes déroulantes qui se croisaient, parfois en double : pour retrouver un même résultat, il fallait refaire plusieurs sélections. Les catégories passent à gauche, les filtres dans un panneau ouvert à la demande, et ceux qui sont actifs restent affichés en haut.",
+            "body": "Avant, chaque page empilait des listes déroulantes qui se croisaient, parfois en double : pour retrouver un même résultat, il fallait refaire plusieurs sélections. Les catégories passent à gauche, les filtres dans un panneau ouvert à la demande, et ceux qui sont actifs restent affichés en haut. Le panneau peut rester fermé : un utilisateur garde souvent les mêmes filtres un moment, et ils restent en mémoire.",
             "figures": [
               {
                 "image": "filters",
@@ -574,7 +579,7 @@
           {
             "label": "Couleurs",
             "lead": "Une palette par bloc",
-            "detail": "Partie de l’aubergine du logo d’AstraZeneca et de son doré, rendu plus lumineux pour que textes et icônes restent lisibles dessus. Pour des experts de la donnée, une jolie palette ne suffit pas : nuances distinctes, contrastes et légendes lisibles, pour qu’aucun graphique ne soit mal lu."
+            "detail": "Partie de l’aubergine du logo d’AstraZeneca et de son doré, rendu plus lumineux pour que textes et icônes restent lisibles dessus. Pour des experts de la donnée, une jolie palette ne suffit pas : couleurs distinctes, contrastes et légendes lisibles, pour qu’aucun graphique ne soit mal lu."
           },
           {
             "label": "Typographie",
