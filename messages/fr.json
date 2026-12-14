@@ -663,7 +663,7 @@
           {
             "label": "Couleurs",
             "title": "Trois couleurs par événement",
-            "body": "Chaque événement arrive avec sa propre affiche. Plutôt que de dessiner chaque page, j’ai bâti un système de trois couleurs, principale, secondaire et foncée, que chaque événement redéfinit. Les composants lisent ces couleurs : un nouvel événement prend son identité sans une ligne de code.",
+            "body": "Chaque événement arrive avec sa propre affiche. Les maquettes de Clint en dessinaient quelques-uns, un par un ; les intégrer ainsi aurait demandé un développeur à chaque nouvel événement. J’en ai tiré un système de trois couleurs, principale, secondaire et foncée, que chaque événement redéfinit. Les composants lisent ces couleurs, et le texte prend toujours la foncée pour rester lisible. Un nouvel événement prend son identité sans une ligne de code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -680,7 +680,7 @@
           {
             "label": "Mouvement",
             "title": "Des animations qui passent l’audit",
-            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Avec elles, Lighthouse donnait 100 à l’accueil en performance et en accessibilité en 2024.",
+            "body": "Trois bandes qui montent, une affiche qui se pose : l’exigence créative était forte. Ces animations n’existent que pour qui n’a pas demandé à réduire le mouvement, et aucun contenu n’attend leur fin pour s’afficher. Elles ne touchent qu’à transform et opacity : le navigateur les anime sans recalculer la page. Une timeline GSAP enchaîne les bandes. Avec elles, Lighthouse donnait 100 à l’accueil en performance et en accessibilité en 2024.",
             "figures": [
               {
                 "image": "motion",
@@ -769,6 +769,11 @@
             "label": "La réponse",
             "lead": "Corriger, puis accompagner",
             "detail": "J’ai corrigé les contenus relevés, puis accompagné l’équipe de Paris La Défense au fil du projet, pour qu’une nouvelle page parte sur de bonnes bases."
+          },
+          {
+            "label": "Avec le recul",
+            "lead": "Former avant la mise en ligne",
+            "detail": "Aujourd’hui, je formerais l’équipe de Paris La Défense avant la mise en ligne, et non après le premier rapport. J’ajouterais aussi, dès le premier jour, des tests d’accessibilité automatiques (axe) à chaque modification du code."
           }
         ]
       },

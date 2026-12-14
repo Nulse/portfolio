@@ -663,7 +663,7 @@
           {
             "label": "Colours",
             "title": "Three colours per event",
-            "body": "Each event comes with its own poster. Rather than design every page, I built a system of three colours, main, secondary and dark, that each event redefines. Components read these colours: a new event takes on its identity without a line of code.",
+            "body": "Each event comes with its own poster. Clint’s mockups designed a few of them, one by one; building every event that way would have meant a developer for each new one. I turned them into a system of three colours, main, secondary and dark, that each event redefines. Components read these colours, and text always takes the dark one so it stays readable. A new event takes on its identity without a line of code.",
             "figures": [
               {
                 "image": "garden-parvis",
@@ -680,7 +680,7 @@
           {
             "label": "Motion",
             "title": "Animations that pass the audit",
-            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. With them, Lighthouse gave the home page 100 in performance and accessibility in 2024.",
+            "body": "Three bands rising, a poster settling in: the creative brief was demanding. These animations exist only for visitors who have not asked for reduced motion, and no content waits for them to finish before it shows. They only animate transform and opacity, which the browser can move without recomputing the page. A GSAP timeline chains the bands. With them, Lighthouse gave the home page 100 in performance and accessibility in 2024.",
             "figures": [
               {
                 "image": "motion",
@@ -769,6 +769,11 @@
             "label": "The response",
             "lead": "Fix, then guide",
             "detail": "I fixed the content the audit flagged, then guided the Paris La Défense team throughout the project, so that a new page starts on the right footing."
+          },
+          {
+            "label": "In hindsight",
+            "lead": "Train before launch",
+            "detail": "Today I would train the Paris La Défense team before launch, not after the first report. I would also add automated accessibility tests (axe) on every code change, from day one."
           }
         ]
       },
