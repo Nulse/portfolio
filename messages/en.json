@@ -47,7 +47,7 @@
         "claim": "Learn the work of the people who will use the interface, before the first mockup.",
         "project": "Groupe SPAF extranet",
         "meta": "Employee benefits · 2025 – 2026",
-        "body": "SPAF dealt with its client companies by letter and spreadsheet on sick leave, disability and payroll filings.\n\nIn workshops with its teams, we learned the trade and defined a complete extranet: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups. Letters and spreadsheets gave way to this extranet, delivered in June 2026.",
+        "body": "An extranet delivered in June 2026. It replaces letters and spreadsheets for sick leave, disability and payroll filings.\n\nIn workshops with the SPAF teams, we learned the trade and defined what the extranet covers: HR tracking of employees, benefit payments, documents, payroll filing (DSN) tracking, and what each role can see. I supervised the mockups.",
         "credit": "a freelance designer for the mockups, which I supervised; the CTO for the API, authentication and permissions.",
         "images": {
           "claims": "The extranet open on a laptop, next to folders and envelopes: the open claims, with those waiting on the company first. Demo data.",
@@ -71,7 +71,7 @@
         "claim": "An interface that lasts:<line></line> it evolves without everything breaking.",
         "project": "Ligier configurator",
         "meta": "Online microcar sales · 2023",
-        "body": "Configure your car, pick a dealer, pay a deposit, track your order: one codebase for 18 countries and some thirty languages.\n\nOn Lonsdale’s mockups, I wrote 97% of the styles and close to half the components. As on every project, I had prepared the theme for change: colours, spacing and type go through a few variables. In 2026, the brand changed its colours: six lines in a single file updated them everywhere, without touching a component.",
+        "body": "I wrote 97% of the styles and close to half the components of this configurator: one codebase for 18 countries and some thirty languages.\n\nAs on every project, I had prepared the theme for change: colours, spacing and type go through a few variables. In 2026, the brand changed its colours: six lines in a single file updated them everywhere, without touching a component.",
         "credit": "Lonsdale for the design, the CTO for the architecture, the microservices and the other components.",
         "linkLabel": "See the live configurator",
         "images": {
@@ -85,7 +85,7 @@
         "claim": "Put the work in front of outside eyes, and act on what they find.",
         "project": "Archie",
         "meta": "Paris La Défense · 2024",
-        "body": "An events app for Paris La Défense, audited for accessibility by an independent firm.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged. The client aimed for 50% compliance with RGAA, the French standard built on WCAG: the site reaches 69.8%.",
+        "body": "An events app for Paris La Défense. The client aimed for 50% compliance with RGAA, the French standard built on WCAG, in an independent firm’s audit: the site reaches 69.8%.\n\nIn sole charge of the visual layer, performance and accessibility, I designed animations that pass the audit, then fixed the content the first report flagged.",
         "credit": "Clint Agency for the art direction, the CTO and the Unflux team for the architecture, the back end and part of the components.",
         "linkLabel": "Read the accessibility statement",
         "images": {
@@ -109,7 +109,7 @@
       "claim": "Built with AI agents, backed by my method and years of practice.",
       "project": "Ludothèque",
       "meta": "Child protection service, Annecy · pro bono · 2025 – 2026",
-      "body": "The teams tracked their game loans in several spreadsheets that were never in sync. I watched how they work, then designed the tool around what they do every day: lend a game, get it back, know who has it and since when.\n\nClaude Code wrote the code; I reviewed every change. I did it as a volunteer, with no budget, in my free time beside my agency job: development took me less than seven days, spread over three weeks. I used the shadcn components without redrawing them: accessible and proven, they left my time for the lending flow.",
+      "body": "I designed this game-lending tool after watching the teams at work: lend a game, get it back, know who has it and since when. It replaces several spreadsheets that were never in sync.\n\nClaude Code wrote the code; I reviewed every change. Development took me less than seven days of my free time, spread over three weeks. I kept the shadcn components as they are: accessible and proven, they left my time for the lending flow.",
       "result": "In use since March 2026 by 21 staff across 3 teams.",
       "images": {
         "catalogue": "The games library catalogue open on a laptop, next to a pile of games: 159 games, with their type, age range, condition and availability.",
@@ -123,7 +123,7 @@
       "inandfi": {
         "project": "IN&FI Crédits",
         "meta": "Credit broker · 2022 – 2026",
-        "body": "The website of a network of credit brokers: simulators, a multi-step questionnaire to describe your project, a page for each agency. I kept improving it from 2022 to 2026.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
+        "body": "The website of a network of credit brokers, which I kept improving: simulators, a multi-step questionnaire, a page for each agency.\n\nI was in charge of the interactions, the styles and the flow between steps: where users are, what happens when they make a mistake, how they pick up again. The financial calculations and the architecture were the CTO’s.",
         "link": "See the “Your project” questionnaire",
         "alt": "The IN&FI Crédits home page: the headline, the “Find my loan” button and the four kinds of loan.",
         "altForm": "A step of the “Votre projet” questionnaire: the type of project and home, the amount, the deposit, the progress, the borrowers and their income.",
@@ -132,7 +132,7 @@
       "villa": {
         "project": "Villa Beausoleil",
         "meta": "Animated storytelling site · 2026 · stopped before launch",
-        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions, until words and animations held together on the page.",
+        "body": "Art direction, narrative concept, GSAP animations and the front end of the home page.\n\nSo that the text would follow the animations, I gave the client’s copywriter wireframes with my intentions for structure, headings and motion. In return, his copy fed the next versions.",
         "alt": "The home page scrolled from top to bottom: the large headings, the residents’ photos and the collage illustrations, down to the footer."
       },
       "lusset": {
