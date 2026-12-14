@@ -15,6 +15,7 @@ import {
   PauseIcon,
   PlayIcon,
 } from "@/components/icons";
+import { Picture } from "@/components/media/picture";
 import type { GalleryItem, MediaLabels } from "@/components/media/types";
 import { VideoSources } from "@/components/media/video-sources";
 import { Label } from "@/components/ui/label";
@@ -120,20 +121,31 @@ export function Lightbox({
         >
           <VideoSources media={media} />
         </video>
-      ) : (
+      ) : preview ? (
+        // The tile's picture, already loaded, under the large one.
         <Image
           key={media.src}
           className="lightbox-picture"
-          style={{
-            ...size,
-            backgroundImage: preview && `url("${preview}")`,
-          }}
+          style={{ ...size, backgroundImage: `url("${preview}")` }}
           src={media}
           alt={alt}
           sizes="92vw"
           loading="eager"
           draggable={false}
         />
+      ) : (
+        // Never shown on the page: the ground of a loading tile until it
+        // arrives.
+        <div key={media.src} className="skeleton" style={size}>
+          <Picture
+            className="lightbox-picture size-full"
+            src={media}
+            alt={alt}
+            sizes="92vw"
+            loading="eager"
+            draggable={false}
+          />
+        </div>
       )}
       <div className="lightbox-bar">
         <Label as="p" tone="muted" className="min-w-0 grow">
