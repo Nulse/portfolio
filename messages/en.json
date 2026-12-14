@@ -296,7 +296,7 @@
           {
             "title": "Nothing ships without proof",
             "body": "An agent says “done” before it is true.",
-            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test with a screen reader (not done yet). The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
+            "guard": "Over 70 tests in Chrome, on 12 pages at 4 widths, with axe checking the part of accessibility that can be automated. The rest needs a human test: I ran one with VoiceOver in Safari, and it found two defects the tests had missed. The agent cannot end its turn while the checks fail; GitHub reruns everything on every change."
           },
           {
             "title": "A bug seen once becomes a test",

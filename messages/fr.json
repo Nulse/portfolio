@@ -296,7 +296,7 @@
           {
             "title": "Rien ne part sans preuve",
             "body": "Un agent annonce « c’est fait » avant que ce soit vrai.",
-            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain au lecteur d’écran (pas encore fait). L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
+            "guard": "Plus de 70 tests dans Chrome, sur 12 pages et 4 largeurs, avec axe, qui vérifie la part automatisable de l’accessibilité. Le reste demande un essai humain : je l’ai fait avec VoiceOver dans Safari, et il a révélé deux défauts que les tests ne voyaient pas. L’agent ne peut pas finir son tour si les contrôles échouent ; GitHub refait tout à chaque modification."
           },
           {
             "title": "Un bug vu une fois devient un test",
