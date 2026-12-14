@@ -15,7 +15,7 @@ export function ContactSection() {
     <Section
       id="contact"
       titleId="contact-title"
-      tone={1}
+      tone={2}
       className="relative isolate grid gap-8 pt-section pb-fluid-lg lg:pb-section"
     >
       <MotifField className="motif motif-side max-lg:-top-[2%]" seed={4} />
