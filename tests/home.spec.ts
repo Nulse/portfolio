@@ -127,6 +127,25 @@ test("each page tells its addresses and has a link preview", async ({
   }
 });
 
+test("the home page tells search engines who it is about", async ({
+  page,
+  request,
+}) => {
+  for (const path of ["/", "/en"]) {
+    await page.goto(path);
+    const json = await page
+      .locator('script[type="application/ld+json"]')
+      .textContent();
+    const person = JSON.parse(json ?? "{}");
+
+    expect(person["@type"]).toBe("Person");
+    expect(person.name).toBe("Aurélien Ravier");
+    expect(person.url).toBe(new URL(path, "https://ravier.dev").href);
+    const photo = await request.get(new URL(person.image).pathname);
+    expect(photo.headers()["content-type"]).toBe("image/jpeg");
+  }
+});
+
 test("search engines stay out before the launch, and of unlisted pages", async ({
   page,
   request,
