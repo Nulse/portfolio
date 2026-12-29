@@ -315,6 +315,11 @@
         "title": "The method",
         "items": [
           {
+            "label": "Frame",
+            "title": "First, the agent interviews me",
+            "body": "Before the first commit, an agent asked me 33 questions to set the brief for the site: who it is for, the four steps of the trade, what it leaves out. Each decision in it is dated."
+          },
+          {
             "label": "Compare",
             "title": "In the real page, not in a mockup",
             "body": "Variants are built on the real text, with a panel to switch between them. My feedback mixed directions, so each setting became independent: the typeface of one, the layout of another.",

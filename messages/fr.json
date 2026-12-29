@@ -315,6 +315,11 @@
         "title": "La méthode",
         "items": [
           {
+            "label": "Cadrer",
+            "title": "D’abord, l’agent m’interroge",
+            "body": "Avant le premier commit, un agent m’a posé 33 questions pour fixer le cadrage du site : le lecteur visé, les quatre étapes du métier, ce que le site ne dit pas. Chaque décision y est datée."
+          },
+          {
             "label": "Comparer",
             "title": "Dans la vraie page, pas dans une maquette",
             "body": "Les variantes sont construites sur le vrai texte, avec un panneau pour passer de l’une à l’autre. Mes retours portaient sur des morceaux de chaque piste : les réglages sont devenus indépendants, pour garder la police de l’une et la composition d’une autre.",
